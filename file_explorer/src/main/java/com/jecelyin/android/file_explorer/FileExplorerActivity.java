@@ -1,329 +1,70 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.android.file_explorer;
+import android.app.Activity; import android.content.Intent; import android.os.Bundle;
+import android.support.annotation.*; import android.support.v4.view.ViewPager; import android.support.v7.widget.Toolbar;
+import android.text.TextUtils; import android.view.*; import android.widget.*;
+import com.afollestad.materialdialogs.MaterialDialog; import com.jecelyin.android.file_explorer.adapter.FileListPagerAdapter;
+import com.jecelyin.android.file_explorer.io.*; import com.jecelyin.android.file_explorer.listener.OnClipboardDataChangedListener;
+import com.jecelyin.android.file_explorer.util.FileListSorter; import com.jecelyin.common.app.JecApp;
+import com.jecelyin.common.utils.*; import com.jecelyin.common.utils.command.ShellDaemon;
+import com.jecelyin.editor.v2.*; import java.io.File; import java.nio.charset.Charset; import java.util.*;
 
-import android.app.Activity;
-import android.content.Intent;
-import android.databinding.DataBindingUtil;
-import android.os.Bundle;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
-import android.text.TextUtils;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
-
-import com.afollestad.materialdialogs.MaterialDialog;
-import com.jecelyin.android.file_explorer.adapter.FileListPagerAdapter;
-import com.jecelyin.android.file_explorer.databinding.FileExplorerActivityBinding;
-import com.jecelyin.android.file_explorer.io.JecFile;
-import com.jecelyin.android.file_explorer.io.LocalFile;
-import com.jecelyin.android.file_explorer.listener.OnClipboardDataChangedListener;
-import com.jecelyin.android.file_explorer.util.FileListSorter;
-import com.jecelyin.common.app.JecApp;
-import com.jecelyin.common.utils.IOUtils;
-import com.jecelyin.common.utils.SysUtils;
-import com.jecelyin.common.utils.UIUtils;
-import com.jecelyin.common.utils.command.ShellDaemon;
-import com.jecelyin.editor.v2.FullScreenActivity;
-import com.jecelyin.editor.v2.Pref;
-
-import java.io.File;
-import java.nio.charset.Charset;
-import java.util.Iterator;
-import java.util.Set;
-import java.util.SortedMap;
-
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class FileExplorerActivity extends FullScreenActivity implements View.OnClickListener, OnClipboardDataChangedListener {
-    private FileExplorerActivityBinding binding;
-    private FileListPagerAdapter adapter;
-    private static final int MODE_PICK_FILE = 1;
-    private static final int MODE_PICK_PATH = 2;
-    private int mode;
-    private String fileEncoding = null;
-    private String lastPath;
-    private FileClipboard fileClipboard;
-    private MenuItem pasteMenu;
-
-    public static void startPickFileActivity(Activity activity, String destFile, int requestCode) {
-        Intent it = new Intent(activity, FileExplorerActivity.class);
-        it.putExtra("mode", MODE_PICK_FILE);
-        it.putExtra("dest_file", destFile);
-        activity.startActivityForResult(it, requestCode);
-    }
-
-    public static void startPickPathActivity(Activity activity, String destFile, String filename, String encoding, int requestCode) {
-        Intent it = new Intent(activity, FileExplorerActivity.class);
-        it.putExtra("mode", MODE_PICK_PATH);
-        it.putExtra("dest_file", destFile);
-        it.putExtra("filename", filename);
-        it.putExtra("encoding", encoding);
-        activity.startActivityForResult(it, requestCode);
-    }
-
-    @NonNull
-    public static String getFile(Intent it) {
-        return it.getStringExtra("file");
-    }
-
-    /**
-     *
-     * @param it
-     * @return null时为自动检测
-     */
-    @Nullable
-    public static String getFileEncoding(Intent it) {
-        return it.getStringExtra("encoding");
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        ((JecApp)getApplication()).watch(this);
-
-        ShellDaemon.getShell().reset();
-    }
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
-        binding = DataBindingUtil.setContentView(this, R.layout.file_explorer_activity);
-
-        Intent it = getIntent();
-        mode = it.getIntExtra("mode", MODE_PICK_FILE);
-
-        setSupportActionBar(binding.toolbar);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+    private EditText fnEt; private TextView encTv; private ViewPager vp;
+    private static final int MODE_PICK_FILE = 1, MODE_PICK_PATH = 2;
+    private int mode; private String fileEncoding, lastPath; private FileClipboard fc; private MenuItem pasteMenu;
+    public static void startPickFileActivity(Activity a, String d, int r) { a.startActivityForResult(new Intent(a, FileExplorerActivity.class).putExtra("mode", MODE_PICK_FILE).putExtra("dest_file", d), r); }
+    public static void startPickPathActivity(Activity a, String d, String f, String e, int r) { a.startActivityForResult(new Intent(a, FileExplorerActivity.class).putExtra("mode", MODE_PICK_PATH).putExtra("dest_file", d).putExtra("filename", f).putExtra("encoding", e), r); }
+    @NonNull public static String getFile(Intent it) { return it.getStringExtra("file"); }
+    @Nullable public static String getFileEncoding(Intent it) { return it.getStringExtra("encoding"); }
+    @Override protected void onDestroy() { super.onDestroy(); ((JecApp)getApplication()).watch(this); ShellDaemon.getShell().reset(); }
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b); setContentView(R.layout.file_explorer_activity);
+        fnEt = (EditText) findViewById(R.id.filename_editText); encTv = (TextView) findViewById(R.id.file_encoding_textView); vp = (ViewPager) findViewById(R.id.viewPager);
+        Intent it = getIntent(); mode = it.getIntExtra("mode", MODE_PICK_FILE);
+        setSupportActionBar((Toolbar) findViewById(R.id.toolbar)); getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setTitle(mode == MODE_PICK_FILE ? R.string.open_file : R.string.save_file);
-        lastPath = Pref.getInstance(this).getLastOpenPath();
-        if(TextUtils.isEmpty(lastPath)) {
-            lastPath = SysUtils.getInternalStorageDirectory();
-        }
-
-        String destPath = it.getStringExtra("dest_file");
-        String filename = it.getStringExtra("filename");
-
-        if(!TextUtils.isEmpty(destPath)) {
-            File dest = new File(destPath);
-            lastPath = dest.isFile() ? dest.getParent() : dest.getPath();
-            binding.filenameEditText.setText(dest.getName());
-        } else {
-            binding.filenameEditText.setText(TextUtils.isEmpty(filename) ? getString(R.string.untitled_file_name) : filename + ".txt");
-        }
-
-        initPager();
-        binding.saveBtn.setOnClickListener(this);
-        binding.fileEncodingTextView.setOnClickListener(this);
-
-        String encoding = it.getStringExtra("encoding");
-        fileEncoding = encoding;
-        if(TextUtils.isEmpty(encoding)) {
-            encoding = getString(R.string.auto_detection_encoding);
-        }
-        binding.fileEncodingTextView.setText(encoding);
-
-        binding.filenameLayout.setVisibility(mode == MODE_PICK_FILE ? View.GONE : View.VISIBLE);
-
+        lastPath = Pref.getInstance(this).getLastOpenPath(); if (TextUtils.isEmpty(lastPath)) lastPath = SysUtils.getInternalStorageDirectory();
+        String dp = it.getStringExtra("dest_file"), fn = it.getStringExtra("filename");
+        if (!TextUtils.isEmpty(dp)) { File d = new File(dp); lastPath = d.isFile() ? d.getParent() : d.getPath(); fnEt.setText(d.getName()); }
+        else fnEt.setText(TextUtils.isEmpty(fn) ? getString(R.string.untitled_file_name) : fn + ".txt");
+        FileListPagerAdapter ad = new FileListPagerAdapter(getSupportFragmentManager()); ad.addPath(new LocalFile(lastPath)); vp.setAdapter(ad);
+        findViewById(R.id.save_btn).setOnClickListener(this); encTv.setOnClickListener(this);
+        fileEncoding = it.getStringExtra("encoding"); encTv.setText(TextUtils.isEmpty(fileEncoding) ? getString(R.string.auto_detection_encoding) : fileEncoding);
+        findViewById(R.id.filename_layout).setVisibility(mode == MODE_PICK_FILE ? View.GONE : View.VISIBLE);
         getFileClipboard().setOnClipboardDataChangedListener(this);
     }
-
-    private void initPager() {
-        adapter = new FileListPagerAdapter(getSupportFragmentManager());
-
-        JecFile path = new LocalFile(lastPath);
-        adapter.addPath(path);
-        binding.viewPager.setAdapter(adapter);
+    @Override public boolean onCreateOptionsMenu(Menu m) {
+        getMenuInflater().inflate(R.menu.explorer_menu, m); Pref p = Pref.getInstance(this);
+        m.findItem(R.id.show_hidden_files_menu).setChecked(p.isShowHiddenFiles()); pasteMenu = m.findItem(R.id.paste_menu);
+        int s = p.getFileSortType();
+        m.findItem(s == FileListSorter.SORT_DATE ? R.id.sort_by_datetime_menu : s == FileListSorter.SORT_SIZE ? R.id.sort_by_size_menu : s == FileListSorter.SORT_TYPE ? R.id.sort_by_type_menu : R.id.sort_by_name_menu).setChecked(true);
+        return super.onCreateOptionsMenu(m);
     }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.explorer_menu, menu);
-
-        Pref pref = Pref.getInstance(this);
-        menu.findItem(R.id.show_hidden_files_menu).setChecked(pref.isShowHiddenFiles());
-        pasteMenu = menu.findItem(R.id.paste_menu);
-
-        int sortId;
-        switch (pref.getFileSortType()) {
-            case FileListSorter.SORT_DATE:
-                sortId = R.id.sort_by_datetime_menu;
-                break;
-            case FileListSorter.SORT_SIZE:
-                sortId = R.id.sort_by_size_menu;
-                break;
-            case FileListSorter.SORT_TYPE:
-                sortId = R.id.sort_by_type_menu;
-                break;
-            default:
-                sortId = R.id.sort_by_name_menu;
-                break;
-        }
-
-        menu.findItem(sortId).setChecked(true);
-
-        return super.onCreateOptionsMenu(menu);
+    @Override public boolean onOptionsItemSelected(MenuItem i) {
+        Pref p = Pref.getInstance(this); int id = i.getItemId();
+        if (id == R.id.show_hidden_files_menu) { i.setChecked(!i.isChecked()); p.setShowHiddenFiles(i.isChecked()); }
+        else if (id == R.id.sort_by_name_menu) { i.setChecked(true); p.setFileSortType(FileListSorter.SORT_NAME); }
+        else if (id == R.id.sort_by_datetime_menu) { i.setChecked(true); p.setFileSortType(FileListSorter.SORT_DATE); }
+        else if (id == R.id.sort_by_size_menu) { i.setChecked(true); p.setFileSortType(FileListSorter.SORT_SIZE); }
+        else if (id == R.id.sort_by_type_menu) { i.setChecked(true); p.setFileSortType(FileListSorter.SORT_TYPE); }
+        return super.onOptionsItemSelected(i);
     }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        Pref pref = Pref.getInstance(this);
-        int id = item.getItemId();
-        if (id == R.id.show_hidden_files_menu) {
-            item.setChecked(!item.isChecked());
-            pref.setShowHiddenFiles(item.isChecked());
-        } else if (id == R.id.sort_by_name_menu) {
-            item.setChecked(true);
-            pref.setFileSortType(FileListSorter.SORT_NAME);
-        } else if (id == R.id.sort_by_datetime_menu) {
-            item.setChecked(true);
-            pref.setFileSortType(FileListSorter.SORT_DATE);
-        } else if (id == R.id.sort_by_size_menu) {
-            item.setChecked(true);
-            pref.setFileSortType(FileListSorter.SORT_SIZE);
-        } else if (id == R.id.sort_by_type_menu) {
-            item.setChecked(true);
-            pref.setFileSortType(FileListSorter.SORT_TYPE);
-        }
-        return super.onOptionsItemSelected(item);
+    boolean onSelectFile(JecFile f) {
+        if (f.isFile()) { if (mode == MODE_PICK_FILE) { setResult(RESULT_OK, new Intent().putExtra("file", f.getPath()).putExtra("encoding", fileEncoding)); finish(); } else fnEt.setText(f.getName()); return true; }
+        else if (f.isDirectory()) lastPath = f.getPath(); return false;
     }
-
-    boolean onSelectFile(JecFile file) {
-        if(file.isFile()) {
-            if (mode == MODE_PICK_FILE) {
-                Intent it = new Intent();
-                it.putExtra("file", file.getPath());
-                it.putExtra("encoding", fileEncoding);
-                setResult(RESULT_OK, it);
-                finish();
-            } else {
-                binding.filenameEditText.setText(file.getName());
-            }
-
-            return true;
-        } else if(file.isDirectory()) {
-            lastPath = file.getPath();
-        }
-
-        return false;
-    }
-
-    @Override
-    public void onClick(View v) {
-        int id = v.getId();
-        if(id == R.id.save_btn) {
-            onSave();
-        } else if(id == R.id.file_encoding_textView) {
-            onShowEncodingList();
-        }
-    }
-
+    @Override public void onClick(View v) { if (v.getId() == R.id.save_btn) onSave(); else if (v.getId() == R.id.file_encoding_textView) onShowEncodingList(); }
     private void onShowEncodingList() {
-        SortedMap m = Charset.availableCharsets();
-        Set k = m.keySet();
-
-        int selected = 0;
-        String[] names = new String[m.size() + 1];
-        names[0] = getString(R.string.auto_detection_encoding);
-        Iterator iterator = k.iterator();
-        int i = 1;
-        while (iterator.hasNext()) {
-            String n = (String) iterator.next();
-            if(n.equals(fileEncoding))
-                selected = i;
-            names[i++] = n;
-        }
-
-        try {
-            new MaterialDialog.Builder(this)
-                    .items(names)
-                    .itemsCallbackSingleChoice(selected, new MaterialDialog.ListCallbackSingleChoice() {
-                        @Override
-                        public boolean onSelection(MaterialDialog materialDialog, View view, int i, CharSequence charSequence) {
-                            binding.fileEncodingTextView.setText(charSequence);
-                            if(i > 0)
-                                fileEncoding = charSequence.toString();
-                            return true;
-                        }
-                    })
-                    .show();
-        } catch (Exception e) {
-            // android.view.WindowLeaked: Activity com.jecelyin.android.file_explorer.FileExplorerActivity has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{65b370e8 V.E..... R.....ID 0,0-684,1280} that was originally added here
-        }
+        SortedMap m = Charset.availableCharsets(); int sel = 0, i = 1; String[] ns = new String[m.size() + 1]; ns[0] = getString(R.string.auto_detection_encoding);
+        for (Object k : m.keySet()) { String n = (String) k; if (n.equals(fileEncoding)) sel = i; ns[i++] = n; }
+        try { new MaterialDialog.Builder(this).items(ns).itemsCallbackSingleChoice(sel, (d, v, idx, cs) -> { encTv.setText(cs); if (idx > 0) fileEncoding = cs.toString(); return true; }).show(); } catch (Exception e) {}
     }
-
     private void onSave() {
-        String fileName = binding.filenameEditText.getText().toString().trim();
-        if(TextUtils.isEmpty(fileName)) {
-            binding.filenameEditText.setError(getString(R.string.can_not_be_empty));
-            return;
-        }
-        if(IOUtils.isInvalidFilename(fileName)) {
-            binding.filenameEditText.setError(getString(R.string.illegal_filename));
-            return;
-        }
-        if(TextUtils.isEmpty(lastPath)) {
-            binding.filenameEditText.setError(getString(R.string.unknown_path));
-            return;
-        }
-
-        File f = new File(lastPath);
-        if(f.isFile()) {
-            f = f.getParentFile();
-        }
-
-        final File newFile = new File(f, fileName);
-        if (newFile.exists()) {
-            UIUtils.showConfirmDialog(getContext(), getString(R.string.override_file_prompt, fileName), new UIUtils.OnClickCallback() {
-                @Override
-                public void onOkClick() {
-                    saveAndFinish(newFile);
-                }
-            });
-        } else {
-            saveAndFinish(newFile);
-        }
+        String fn = fnEt.getText().toString().trim(); if (TextUtils.isEmpty(fn) || IOUtils.isInvalidFilename(fn) || TextUtils.isEmpty(lastPath)) return;
+        File f = new File(lastPath); if (f.isFile()) f = f.getParentFile(); final File nf = new File(f, fn);
+        if (nf.exists()) UIUtils.showConfirmDialog(getContext(), getString(R.string.override_file_prompt, fn), new UIUtils.OnClickCallback() { @Override public void onOkClick() { saveAndFinish(nf); } }); else saveAndFinish(nf);
     }
-
-    private void saveAndFinish(File file) {
-        Intent it = new Intent();
-        it.putExtra("file", file.getPath());
-        it.putExtra("encoding", fileEncoding);
-        setResult(RESULT_OK, it);
-        finish();
-    }
-
-    public FileClipboard getFileClipboard() {
-        if (fileClipboard == null)
-            fileClipboard = new FileClipboard();
-
-        return fileClipboard;
-    }
-
-    @Override
-    public void onClipboardDataChanged() {
-        if (pasteMenu == null)
-            return;
-
-        pasteMenu.setVisible(getFileClipboard().canPaste());
-    }
+    private void saveAndFinish(File f) { setResult(RESULT_OK, new Intent().putExtra("file", f.getPath()).putExtra("encoding", fileEncoding)); finish(); }
+    public FileClipboard getFileClipboard() { if (fc == null) fc = new FileClipboard(); return fc; }
+    @Override public void onClipboardDataChanged() { if (pasteMenu != null) pasteMenu.setVisible(getFileClipboard().canPaste()); }
 }

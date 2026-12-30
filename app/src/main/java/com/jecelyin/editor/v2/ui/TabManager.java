@@ -31,7 +31,6 @@ import com.jecelyin.common.utils.DBHelper;
 import com.jecelyin.editor.v2.utils.ExtGrep;
 import com.jecelyin.editor.v2.view.EditorView;
 import com.jecelyin.editor.v2.view.TabViewPager;
-import com.yqritc.recyclerviewflexibledivider.HorizontalDividerItemDecoration;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -61,7 +60,6 @@ public class TabManager implements TabViewPager.OnPageChangeListener {
 //                mainActivity.tabDrawable.setText(String.valueOf(tabAdapter.getItemCount()));
 //            }
 //        });
-        mainActivity.mTabRecyclerView.addItemDecoration(new HorizontalDividerItemDecoration.Builder(activity.getContext()).build());
         mainActivity.mTabRecyclerView.setAdapter(tabAdapter);
 
         initEditor();

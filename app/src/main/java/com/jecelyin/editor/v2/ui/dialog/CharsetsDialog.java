@@ -25,7 +25,6 @@ import android.view.View;
 import com.afollestad.materialdialogs.MaterialDialog;
 import com.jecelyin.editor.v2.R;
 import com.jecelyin.editor.v2.common.Command;
-import com.yqritc.recyclerviewflexibledivider.HorizontalDividerItemDecoration;
 
 import java.nio.charset.Charset;
 import java.util.Iterator;
@@ -90,6 +89,5 @@ public class CharsetsDialog extends AbstractDialog {
         int dividerColor = a.getColor(0, 0);
         a.recycle();
 
-        dlg.getRecyclerView().addItemDecoration(new HorizontalDividerItemDecoration.Builder(getMainActivity()).build());
     }
 }

@@ -101,10 +101,7 @@ public class EditAreaView extends WebView implements SharedPreferences.OnSharedP
         ws.setLoadWithOverviewMode(false);
 
         ws.setJavaScriptEnabled(true);
-        ws.setAppCacheEnabled(false);
         ws.setDomStorageEnabled(true);
-        ws.setAppCacheMaxSize(1024*1024*80);
-        ws.setAppCachePath(context.getCacheDir().getPath());
 //        ws.setAllowFileAccess(true);
         ws.setCacheMode(WebSettings.LOAD_DEFAULT);
 

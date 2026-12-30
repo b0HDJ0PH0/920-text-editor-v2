@@ -20,7 +20,6 @@ package com.jecelyin.android.file_explorer;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.databinding.DataBindingUtil;
 import android.os.Bundle;
 import android.os.Environment;
 import android.support.annotation.Nullable;
@@ -39,7 +38,6 @@ import android.view.ViewGroup;
 
 import com.jecelyin.android.file_explorer.adapter.FileListItemAdapter;
 import com.jecelyin.android.file_explorer.adapter.PathButtonAdapter;
-import com.jecelyin.android.file_explorer.databinding.FileExplorerFragmentBinding;
 import com.jecelyin.android.file_explorer.io.JecFile;
 import com.jecelyin.android.file_explorer.io.LocalFile;
 import com.jecelyin.android.file_explorer.io.RootFile;
@@ -57,7 +55,6 @@ import com.jecelyin.common.utils.RootShellRunner;
 import com.jecelyin.common.utils.UIUtils;
 import com.jecelyin.common.utils.command.ShellDaemon;
 import com.jecelyin.editor.v2.Pref;
-import com.yqritc.recyclerviewflexibledivider.HorizontalDividerItemDecoration;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -70,7 +67,7 @@ import java.util.List;
 public class FileListPagerFragment extends JecFragment implements SwipeRefreshLayout.OnRefreshListener, OnItemClickListener, FileExplorerView, ExplorerContext, SharedPreferences.OnSharedPreferenceChangeListener {
     private FileListItemAdapter adapter;
     private JecFile path;
-    private FileExplorerFragmentBinding binding;
+    private View rootView; private View emptyLayout; private RecyclerView pathScrollView, recyclerView; private SwipeRefreshLayout swipeLayout; private android.widget.EditText nameFilterEt; private View recentPathBtn;
     private PathButtonAdapter pathAdapter;
     private boolean isRoot;
     private ScanFilesTask task;
@@ -88,8 +85,7 @@ public class FileListPagerFragment extends JecFragment implements SwipeRefreshLa
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         path = (JecFile) getArguments().getParcelable("path");
-        binding = DataBindingUtil.inflate(inflater, R.layout.file_explorer_fragment, container, false);
-        return binding.getRoot();
+        rootView = inflater.inflate(R.layout.file_explorer_fragment, container, false); emptyLayout = rootView.findViewById(R.id.emptyLayout); pathScrollView = (RecyclerView) rootView.findViewById(R.id.pathScrollView); recyclerView = (RecyclerView) rootView.findViewById(R.id.recyclerView); swipeLayout = (SwipeRefreshLayout) rootView.findViewById(R.id.explorer_swipe_refresh_layout); nameFilterEt = (android.widget.EditText) rootView.findViewById(R.id.nameFilterEditText); recentPathBtn = rootView.findViewById(R.id.recentPathBtn); return rootView;
     }
 
     @Override
@@ -101,22 +97,22 @@ public class FileListPagerFragment extends JecFragment implements SwipeRefreshLa
         adapter.registerAdapterDataObserver(new RecyclerView.AdapterDataObserver() {
             @Override
             public void onChanged() {
-                binding.emptyLayout.post(new Runnable() {
+                emptyLayout.post(new Runnable() {
                     @Override
                     public void run() {
-                        binding.emptyLayout.setVisibility(adapter.getItemCount() > 0 ? View.GONE : View.VISIBLE);
+                        emptyLayout.setVisibility(adapter.getItemCount() > 0 ? View.GONE : View.VISIBLE);
                     }
                 });
 
             }
         });
 
-        binding.pathScrollView.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
+        pathScrollView.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
         pathAdapter = new PathButtonAdapter();
         pathAdapter.registerAdapterDataObserver(new RecyclerView.AdapterDataObserver() {
             @Override
             public void onChanged() {
-                binding.pathScrollView.scrollToPosition(pathAdapter.getItemCount() - 1);
+                pathScrollView.scrollToPosition(pathAdapter.getItemCount() - 1);
             }
         });
         pathAdapter.setPath(path);
@@ -127,19 +123,18 @@ public class FileListPagerFragment extends JecFragment implements SwipeRefreshLa
                 switchToPath(file);
             }
         });
-        binding.pathScrollView.setAdapter(pathAdapter);
+        pathScrollView.setAdapter(pathAdapter);
 
-        binding.explorerSwipeRefreshLayout.setOnRefreshListener(this);
-        binding.recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-        binding.recyclerView.setAdapter(adapter);
-        binding.recyclerView.addItemDecoration(new HorizontalDividerItemDecoration.Builder(getContext()).margin(getResources().getDimensionPixelSize(R.dimen.file_list_item_divider_left_margin), 0).build());
-        binding.explorerSwipeRefreshLayout.post(new Runnable() {
+        swipeLayout.setOnRefreshListener(this);
+        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+        recyclerView.setAdapter(adapter);
+        swipeLayout.post(new Runnable() {
             @Override
             public void run() {
-                binding.explorerSwipeRefreshLayout.setRefreshing(true);
+                swipeLayout.setRefreshing(true);
             }
         });
-        binding.nameFilterEditText.addTextChangedListener(new TextWatcher() {
+        nameFilterEt.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
 
@@ -156,7 +151,7 @@ public class FileListPagerFragment extends JecFragment implements SwipeRefreshLa
             }
         });
 
-        binding.recentPathBtn.setOnClickListener(new View.OnClickListener() {
+        recentPathBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 RecentPathsMenu menu = new RecentPathsMenu(getContext(), v);
@@ -251,8 +246,8 @@ public class FileListPagerFragment extends JecFragment implements SwipeRefreshLa
         task.setTaskListener(new TaskListener<JecFile[]>() {
             @Override
             public void onCompleted() {
-                if (binding.explorerSwipeRefreshLayout != null)
-                    binding.explorerSwipeRefreshLayout.setRefreshing(false);
+                if (swipeLayout != null)
+                    swipeLayout.setRefreshing(false);
             }
 
             @Override
@@ -268,9 +263,9 @@ public class FileListPagerFragment extends JecFragment implements SwipeRefreshLa
 
             @Override
             public void onError(Exception e) {
-                if (binding.explorerSwipeRefreshLayout == null)
+                if (swipeLayout == null)
                     return;
-                binding.explorerSwipeRefreshLayout.setRefreshing(false);
+                swipeLayout.setRefreshing(false);
                 final String storage = Environment.getExternalStorageDirectory().getPath();
                 UIUtils.showConfirmDialog(getContext()
                         , null

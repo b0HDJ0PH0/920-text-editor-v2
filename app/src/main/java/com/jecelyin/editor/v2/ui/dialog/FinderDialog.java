@@ -130,11 +130,7 @@ public class FinderDialog extends AbstractDialog implements DrawClickableEditTex
                 String path = Pref.getInstance(context).getLastOpenPath();
                 if(! new File(path).isDirectory())
                     path = SysUtils.getInternalStorageDirectory();
-                new FolderChooserDialog.Builder(getMainActivity())
-                        .initialPath(path)
-                        .cancelButton(android.R.string.cancel)
-                        .chooseButton(android.R.string.ok)
-                        .show();
+                holder.mPathEditText.setText(path);
             }
         });
         if(fragment.getPath() != null) {

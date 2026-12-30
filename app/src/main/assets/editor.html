@@ -150,11 +150,13 @@ body {
 </head>
 <body>
 <div id="editor"></div>
-<script src="ace/src/ace.js" type="text/javascript"></script>
-<script src="ace/src/ext-modelist.js" type="text/javascript"></script>
+<script src="ace/require.js" type="text/javascript"></script>
 <script src="bridge.js" type="text/javascript"></script>
 <script>
-    var modelist = require("ace/ext/modelist");
+    require.config({paths: {ace: "ace/lib/ace"}});
+    require(["ace/ace", "ace/ext/modelist"], function(ace, modelist) {
+    window.ace = ace;
+    window.modelist = modelist;
 
     var editor = ace.edit("editor");
     editor.getSession().setUseWrapMode(true);
@@ -181,6 +183,7 @@ body {
         AndroidEditor.returnValue(id, value);
         return null;
     }
+    });
 </script>
 </body>
 </html>
