@@ -94,6 +94,8 @@ public class EditAreaView extends WebView implements SharedPreferences.OnSharedP
         ws.setDefaultZoom(WebSettings.ZoomDensity.FAR);
         ws.setAllowContentAccess(true);
         ws.setAllowFileAccess(true);
+        ws.setAllowFileAccessFromFileURLs(true);
+        ws.setAllowUniversalAccessFromFileURLs(true);
         ws.setBuiltInZoomControls(false);
         ws.setDefaultTextEncodingName("utf-8");
         ws.setDisplayZoomControls(false);
@@ -330,7 +332,7 @@ public class EditAreaView extends WebView implements SharedPreferences.OnSharedP
     private class EditorViewChromeClient extends WebChromeClient {
         @Override
         public boolean onConsoleMessage(ConsoleMessage consoleMessage) {
-            L.d("CONSOLE", consoleMessage.message() + " (#" + consoleMessage.lineNumber() + " " + consoleMessage.sourceId() + ")");
+            android.util.Log.e("920_JS", consoleMessage.message() + " (#" + consoleMessage.lineNumber() + " " + consoleMessage.sourceId() + ")");
             return true;
         }
     }
