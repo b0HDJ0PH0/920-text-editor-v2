@@ -91,7 +91,7 @@ public class EditAreaView extends WebView implements SharedPreferences.OnSharedP
         });
 
         WebSettings ws = getSettings();
-        ws.setDefaultZoom(WebSettings.ZoomDensity.FAR);
+        ws.setUseWideViewPort(true);
         ws.setAllowContentAccess(true);
         ws.setAllowFileAccess(true);
         ws.setAllowFileAccessFromFileURLs(true);
@@ -100,7 +100,7 @@ public class EditAreaView extends WebView implements SharedPreferences.OnSharedP
         ws.setDefaultTextEncodingName("utf-8");
         ws.setDisplayZoomControls(false);
         ws.setSupportZoom(false);
-        ws.setLoadWithOverviewMode(false);
+        ws.setLoadWithOverviewMode(true);
 
         ws.setJavaScriptEnabled(true);
         ws.setDomStorageEnabled(true);
@@ -199,6 +199,27 @@ public class EditAreaView extends WebView implements SharedPreferences.OnSharedP
     private class JavascriptApi {
 
         @JavascriptInterface
+        public String getHandleBase64(String name) {
+            try {
+                int resId = getResources().getIdentifier(name, "drawable", getContext().getPackageName());
+                if (resId == 0) return "";
+                android.graphics.drawable.Drawable d = android.support.v4.content.ContextCompat.getDrawable(getContext(), resId);
+                if (d == null) return "";
+                int w = 84, h = 112;
+                android.graphics.Bitmap bmp = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888);
+                android.graphics.Canvas c = new android.graphics.Canvas(bmp);
+                d.setBounds(0, 0, w, h);
+                d.draw(c);
+                java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();
+                bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, baos);
+                return "data:image/png;base64," + android.util.Base64.encodeToString(baos.toByteArray(), android.util.Base64.NO_WRAP);
+            } catch (Exception e) {
+                return "";
+            }
+        }
+
+
+        @JavascriptInterface
         public void returnValue(long id, String value) {
             ValueCallback<String> callback = callbackMap.get(id);
             if (callback != null) {
@@ -262,12 +283,12 @@ public class EditAreaView extends WebView implements SharedPreferences.OnSharedP
 
         @JavascriptInterface
         public void onScrollStart() {
-            notifySymbolBarVisibility(false);
+            // keep symbol bar visible
         }
 
         @JavascriptInterface
         public void onScrollEnd() {
-            notifySymbolBarVisibility(true);
+            // keep symbol bar visible
         }
 
         @JavascriptInterface
@@ -391,24 +412,30 @@ public class EditAreaView extends WebView implements SharedPreferences.OnSharedP
     }
 
     public boolean copy() {
+        if (selectedText != null && !selectedText.isEmpty()) {
+            setPrimaryClip(ClipData.newPlainText(null, selectedText));
+            execCommand(new EditorCommand.Builder("onCopy").build());
+            return true;
+        }
         getSelectedText(new JsCallback<String>() {
             @Override
             public void onCallback(String data) {
-                setPrimaryClip(ClipData.newPlainText(null, data));
-                execCommand(new EditorCommand.Builder("onCopy").build());
+                if (data != null && !data.isEmpty()) {
+                    setPrimaryClip(ClipData.newPlainText(null, data));
+                    execCommand(new EditorCommand.Builder("onCopy").build());
+                }
             }
         });
-
         return true;
     }
 
     public boolean paste() {
         ClipboardManager clipboard = (ClipboardManager) getContext().
                 getSystemService(Context.CLIPBOARD_SERVICE);
+        if (clipboard == null || !clipboard.hasPrimaryClip() || clipboard.getPrimaryClip().getItemCount() == 0)
+            return false;
         ClipData.Item item = clipboard.getPrimaryClip().getItemAt(0);
-
-// Gets the clipboard as text.
-        CharSequence pasteData = item.getText();
+        CharSequence pasteData = item.coerceToText(getContext());
         if (pasteData == null)
             return false;
 
@@ -601,13 +628,6 @@ public class EditAreaView extends WebView implements SharedPreferences.OnSharedP
                 .callback(callback).build());
     }
 
-    @Override
-    public InputConnection onCreateInputConnection(EditorInfo outAttrs) {
-        final InputConnection ic = super.onCreateInputConnection(outAttrs);
-        if (ic == null)
-            return null;
-        inputConnectionHacker = new InputConnectionHacker(ic, this);
-        return inputConnectionHacker;
-    }
+    @Override public InputConnection onCreateInputConnection(EditorInfo outAttrs) { return super.onCreateInputConnection(outAttrs); }
 
 }

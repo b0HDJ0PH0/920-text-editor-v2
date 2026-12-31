@@ -17,7 +17,7 @@
         android:largeHeap="true"
         android:supportsRtl="true"
         android:name=".MainApp"
-        android:theme="@style/DefaultTheme" >
+        android:theme="@style/DarkTheme" >
         <!-- Enables the Android Pay API -->
         <meta-data
             android:name="com.google.android.gms.wallet.api.enabled"
@@ -29,7 +29,7 @@
         -->
         <activity
             android:name="com.jecelyin.common.app.CrashReportDialogActivity"
-            android:theme="@style/DefaultTheme"
+            android:theme="@style/DarkTheme"
             android:launchMode="singleInstance"
             android:excludeFromRecents="true"
             android:finishOnTaskLaunch="true"/>
@@ -52,7 +52,7 @@
         在一个新栈中创建该Activity实例，并让多个应用共享改栈中的该Activity实例。一旦改模式的Activity的实例存在于某个栈中，任何应用再激活改Activity时都会重用该栈中的实例，其效果相当于多个应用程序共享一个应用，不管谁激活该Activity都会进入同一个应用中。
         -->
         <activity
-            android:name=".ui.MainActivity"
+            android:name=".ui.MainActivity" android:windowSoftInputMode="adjustResize"
             android:launchMode="singleTask"
             android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection">
             <intent-filter>
@@ -98,9 +98,9 @@
             </intent-filter>
         </activity>
         <activity android:name=".ui.settings.SettingsActivity" />
-        <activity android:name=".ui.AboutActivity" />
-        <activity android:name=".ui.BrowserActivity" />
-        <activity android:name=".ui.FeedbackActivity" />
+        
+        
+        
 
         <activity android:name="com.jecelyin.android.file_explorer.FileExplorerActivity" />
     </application>

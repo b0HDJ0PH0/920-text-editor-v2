@@ -112,6 +112,8 @@ public class MenuFactory {
         menuItemInfos.add(new MenuItemInfo(MenuGroup.EDIT,  R.id.m_undo,           Command.CommandEnum.UNDO,              R.drawable.m_undo, R.string.undo));
         menuItemInfos.add(new MenuItemInfo(MenuGroup.EDIT,  R.id.m_redo,           Command.CommandEnum.REDO,              R.drawable.m_redo, R.string.redo));
         menuItemInfos.add(new MenuItemInfo(MenuGroup.EDIT,  R.id.m_wrap,           Command.CommandEnum.CONVERT_WRAP_CHAR, R.drawable.m_wrap, R.string.line_separator));
+        menuItemInfos.add(new MenuItemInfo(MenuGroup.EDIT, R.id.m_minify, Command.CommandEnum.MINIFY, R.drawable.m_wrap, R.string.minify_code));
+        menuItemInfos.add(new MenuItemInfo(MenuGroup.EDIT, R.id.m_beautify, Command.CommandEnum.BEAUTIFY, R.drawable.m_wrap, R.string.beautify_code));
 //        menuItemInfos.add(new MenuItemInfo(MenuGroup.EDIT,  R.id.m_duplication,    Command.CommandEnum.DUPLICATION,       R.drawable.m_duplication, R.string.duplication));
 
         menuItemInfos.add(new MenuItemInfo(MenuGroup.FIND,  R.id.m_find_replace,   Command.CommandEnum.FIND,           R.drawable.m_find, R.string.find_or_replace));

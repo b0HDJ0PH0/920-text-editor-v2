@@ -41,9 +41,9 @@ aapt2 link -o fast_build/unsigned.apk \
     --auto-add-overlay -A app/src/main/assets -A common/src/main/assets --min-sdk-version 21 --target-sdk-version 28 \
     --extra-packages com.jecelyin.common:com.jecelyin.styles:com.jecelyin.android.file_explorer:android.support.v7.appcompat:android.support.design:android.support.v7.recyclerview:com.afollestad.materialdialogs:com.afollestad.materialdialogs.commons:org.apmem.tools.layouts:com.rengwuxian.materialedittext:me.zhanghai.android.materialprogressbar:com.makeramen.roundedimageview \
     --java fast_build/gen \
-    $(printf -- "-R %s " fast_build/res_compiled/*.zip)
+    $(printf -- "-R %s " fast_build/res_compiled/*.zip) 2>&1 | grep -v "No package ID 7f" || true
 
-# 3. Компиляция Java-кода
+# 3. Компиляция Java-кода 2>&1 | grep -v "No package ID 7f" || true
 echo "=== 3/4: Компиляция Java (javac) ==="
 CP=$(echo standalone_libs/jars/*.jar | tr ' ' ':')
 find app/src/main/java common/src/main/java file_explorer/src/main/java styles/src/main/java fast_build/gen -name "*.java" > fast_build/sources.txt

@@ -27,7 +27,24 @@ function Bridge(editor) {
     this.editor = editor;
     this.loading = false;
 
-    this.execCommand = function(cmd, data) {
+    this.execCommand = function (cmd, data) {
+        if (cmd === "getSelectedText") { return this.getSelectedText(); }
+        if (cmd && cmd.toLowerCase() === "beautify") {
+            if (window.aceBeautify) {
+                var sel = editor.getSelectedText();
+                if (sel && sel.length > 0) {
+                    var EditSession = window.ace.require("ace/edit_session").EditSession;
+                    var tmpSession = new EditSession(sel, editor.session.getMode());
+                    tmpSession.setTabSize(editor.session.getTabSize());
+                    tmpSession.setUseSoftTabs(editor.session.getUseSoftTabs());
+                    window.aceBeautify.beautify(tmpSession);
+                    editor.insert(tmpSession.getValue());
+                } else {
+                    window.aceBeautify.beautify(editor.session);
+                }
+            }
+            return true;
+        }
         if (this[cmd]) {
             return this[cmd](data);
         } else {
@@ -155,6 +172,17 @@ function Bridge(editor) {
         var file = data['file'];
         var modeCls = modelist.getModeForPath(file ? file : '');
         this.setMode({'mode':modeCls.mode});
+        var hasLongLine = text && text.length > 80000;
+        if (!hasLongLine && text) {
+            var lines = text.split('\n');
+            for (var li = 0; li < lines.length; li++) {
+                if (lines[li].length > 2000) { hasLongLine = true; break; }
+            }
+        }
+        if (hasLongLine) {
+            editor.setShowInvisibles(false);
+            editor.session.setMode(null);
+        }
         editor.setValue(text, -1);
         editor.clearSelection();
         var line = data['line'] || 0;
@@ -297,40 +325,30 @@ function Bridge(editor) {
         });
 
         self.selected = false;
+                        this.editor.on("onLongTouch", function () {
+            if (self.loading) return;
+            AndroidEditor.showActionMode();
+        });
         this.editor.getSelection().on("changeSelection", function () {
-            if (self.loading)
-                return;
-            var s = self.getSelectedText();
-            var selected = !!s;
-            AndroidEditor.onSelectionChange(selected, s ? s : '');
-
-            if (selected === self.selected)
-                return;
-            self.selected = selected;
-
-            if (s) {
-                self.showActionMode();
-            } else {
-                self.hideActionMode();
-            }
-
-        });
-        var Range = require("ace/range").Range;
-        this.editor.getSelection().on("changeCursor", function () {
-            try {
-                var cursor = self.editor.getSelection().getCursor();
-                var range = new Range(cursor.row, Math.max(0, cursor.column - 30), cursor.row, cursor.column);
-                var text = self.editor.session.getDocument().getTextRange(range);
-                AndroidEditor.updateCursorBeforeText(text);
-            } catch (e) { }
-        });
-        this.editor.on("onLongTouch", function () {
-            self.showActionMode();
-        });
-        this.editor.on("onClick", function () {
-            if (self.hasSelection())
-                return;
-            self.hideActionMode();
+            if (self.loading) return;
+            var hasSel = !self.editor.selection.isEmpty();
+            var selTxt = hasSel ? self.getSelectedText() : '';
+            if (selTxt && selTxt.length > 150000) selTxt = '';
+            AndroidEditor.onSelectionChange(hasSel, selTxt);
+            if (self.actionModeTimer) clearTimeout(self.actionModeTimer);
+            self.actionModeTimer = setTimeout(function () {
+                if (!self.editor.selection.isEmpty()) {
+                    var st = self.getSelectedText();
+                    AndroidEditor.onSelectionChange(true, st && st.length <= 150000 ? st : '');
+                    if (!self.selected) {
+                        self.selected = true;
+                        AndroidEditor.showActionMode();
+                    }
+                } else if (self.selected) {
+                    self.selected = false;
+                    AndroidEditor.hideActionMode();
+                }
+            }, 280);
         });
         this.editor.renderer.scrollBar.on("startScroll", function () {
             AndroidEditor.onScrollStart();

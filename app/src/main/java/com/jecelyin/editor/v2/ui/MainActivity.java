@@ -61,9 +61,7 @@ import com.jecelyin.editor.v2.Pref;
 import com.jecelyin.editor.v2.R;
 import com.jecelyin.editor.v2.common.Command;
 import com.jecelyin.editor.v2.common.SaveListener;
-import com.jecelyin.editor.v2.task.CheckUpgradeTask;
 import com.jecelyin.editor.v2.task.ClusterCommand;
-import com.jecelyin.editor.v2.task.LocalTranslateTask;
 import com.jecelyin.editor.v2.ui.dialog.ChangeThemeDialog;
 import com.jecelyin.editor.v2.ui.dialog.CharsetsDialog;
 import com.jecelyin.editor.v2.ui.dialog.GotoLineDialog;
@@ -117,6 +115,10 @@ public class MainActivity extends BaseActivity
     private FolderChooserDialog.FolderCallback findFolderCallback;
     private long mExitTime;
 
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        try { super.onSaveInstanceState(outState); } catch (Exception e) { L.d(e); }
+    }
     @Override
     protected void onRestoreInstanceState(Bundle savedInstanceState) {
         try {
@@ -219,7 +221,6 @@ public class MainActivity extends BaseActivity
                 mDrawerLayout.postDelayed(new Runnable() {
                     @Override
                     public void run() {
-                        new CheckUpgradeTask(getContext()).checkVersion(version);
                     }
                 }, 3000);
             }
@@ -660,11 +661,7 @@ public class MainActivity extends BaseActivity
                 String encoding = FileExplorerActivity.getFileEncoding(data);
                 tabManager.getEditorAdapter().getCurrentEditorDelegate().saveTo(new File(file), encoding);
                 break;
-            case RC_SETTINGS:
-                if (SettingsActivity.isTranslateAction(data)) {
-                    new LocalTranslateTask(this).execute();
-                }
-                break;
+            case RC_SETTINGS: break;
         }
     }
 

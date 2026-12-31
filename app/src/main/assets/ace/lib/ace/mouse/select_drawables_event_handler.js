@@ -1,31 +1,12 @@
-/**
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 define(function(require, exports, module) {
 "use strict";
 var dom = require("../lib/dom");
-var oop = require("../lib/oop");
 var event = require("../lib/event");
 var MouseEvent = require("./mouse_event").MouseEvent;
-var Range = require("../range").Range;
 
-var auchorRow, auchorColumn;
+var auchorRow = 0, auchorColumn = 0;
 var diffX = 0, diffY = 0;
+var lockedRow = -1, startClientY = 0;
 
 function SelectDrawableEventHandler(defaultHandler, mouseHandler) {
     this.editor = mouseHandler.editor;
@@ -33,26 +14,23 @@ function SelectDrawableEventHandler(defaultHandler, mouseHandler) {
 
     event.addListener(selectHandleDrawables.selectHandleMid, "touchstart", function (e) {
         event.stopEvent(e);
-        // debugger;
-        diffX = event.getClientX(e) - this.x;
-        diffY = event.getClientY(e) - this.y;
-        // console.log("touchstart diffX="+diffX+" diffY="+diffY);
-        var mouseEvent = new MouseEvent(e, editor, this.x + this.clientWidth/2, this.y - editor.renderer.layerConfig.lineHeight);
+        var rect = this.getBoundingClientRect();
+        diffX = event.getClientX(e) - rect.left;
+        diffY = event.getClientY(e) - rect.top;
+        var lh = mouseHandler.editor.renderer.layerConfig.lineHeight;
+        var mouseEvent = new MouseEvent(e, mouseHandler.editor, rect.left + rect.width / 2, rect.top - lh * 0.55);
         defaultHandler.mousedown(mouseEvent, true);
-
     });
+
     event.addListener(selectHandleDrawables.selectHandleMid, "touchmove", function (e) {
         event.stopEvent(e);
-        var x, y;
-        x = event.getClientX(e) - diffX + this.clientWidth/2;
-        y = event.getClientY(e) - diffY - this.clientHeight*0.2;
-        // console.log("move x="+x+" y="+y);
-        // mouseHandler.x = getClientX(e) + this.clientWidth/2;
-        // mouseHandler.y = getClientY(e) - editor.renderer.layerConfig.lineHeight;
+        var rect = this.getBoundingClientRect();
+        var lh = mouseHandler.editor.renderer.layerConfig.lineHeight;
+        var x = event.getClientX(e) - diffX + rect.width / 2;
+        var y = event.getClientY(e) - diffY - lh * 0.55;
         mouseHandler.x = x;
         mouseHandler.y = y;
         mouseHandler.startSelect(false, false);
-        // editor._emit("mousemove", new MouseEvent(e, editor, 0, -selectHandleDrawables.selectHandleMid.style.height));
     });
 
     var onTouchStart = this.onTouchStart.bind(this);
@@ -61,45 +39,49 @@ function SelectDrawableEventHandler(defaultHandler, mouseHandler) {
     event.addListener(selectHandleDrawables.selectHandleLeft, "touchmove", onTouchMove);
     event.addListener(selectHandleDrawables.selectHandleRight, "touchstart", onTouchStart);
     event.addListener(selectHandleDrawables.selectHandleRight, "touchmove", onTouchMove);
-
 }
 
 (function () {
     this.onTouchStart = function (e) {
         event.stopEvent(e);
         var elem = e.target || e.srcElement;
-        // debugger;
-        diffX = event.getClientX(e) - elem.x;
-        diffY = event.getClientY(e) - elem.y;
+        var rect = elem.getBoundingClientRect();
+        diffX = event.getClientX(e) - rect.left;
+        diffY = event.getClientY(e) - rect.top;
+        startClientY = event.getClientY(e);
         var selection = this.editor.selection;
-
-        var anchor = selection.getSelectionAnchor();
-        var lead = selection.getSelectionLead();
-        var marginLeft = elem.style.marginLeft;
-        var x = elem.x + (dom.hasCssClass(elem, "ace_r_select_handle") ? 11 : 33);
-        var y = elem.y - this.editor.renderer.layerConfig.lineHeight;
-        var pos = this.editor.renderer.screenToTextCoordinates(x, y);
-        if (pos.row == lead.row && lead.column == pos.column) {
-            auchorRow = anchor.row;
-            auchorColumn = anchor.column;
+        var range = selection.getRange();
+        var isRight = dom.hasCssClass(elem, "ace_r_select_handle");
+        if (isRight) {
+            auchorRow = range.start.row;
+            auchorColumn = range.start.column;
+            lockedRow = range.end.row;
         } else {
-            auchorRow = lead.row;
-            auchorColumn = lead.column;
+            auchorRow = range.end.row;
+            auchorColumn = range.end.column;
+            lockedRow = range.start.row;
         }
     };
 
     this.onTouchMove = function (e) {
         event.stopEvent(e);
         var elem = e.target || e.srcElement;
-        var x, y;
-        x = event.getClientX(e) - diffX + elem.clientWidth/2;
-        y = event.getClientY(e) - diffY - elem.clientHeight*0.2;
+        var rect = elem.getBoundingClientRect();
+        var lh = this.editor.renderer.layerConfig.lineHeight;
+        var isRight = dom.hasCssClass(elem, "ace_r_select_handle");
+        var cy = event.getClientY(e);
+        var x = event.getClientX(e) - diffX + (isRight ? rect.width * 0.15 : rect.width * 0.85);
+        var y = cy - diffY - lh * 0.55;
         var pos = this.editor.renderer.screenToTextCoordinates(x, y);
-        var selection = this.editor.selection;
 
-        var auchor = selection.getSelectionAnchor();
-        var lead = selection.getSelectionLead();
-        // console.log("row="+auchorRow+" col="+auchorColumn+" -> row="+pos.row+" col="+pos.column);
+        if (lockedRow >= 0 && Math.abs(cy - startClientY) < lh * 0.48) {
+            pos.row = lockedRow;
+            var lineLen = this.editor.session.getLine(lockedRow).length;
+            if (pos.column > lineLen) pos.column = lineLen;
+        } else {
+            lockedRow = pos.row;
+            startClientY = cy;
+        }
 
         this.editor.$blockScrolling++;
         this.editor.selection.setSelectionAnchor(auchorRow, auchorColumn);
@@ -110,5 +92,4 @@ function SelectDrawableEventHandler(defaultHandler, mouseHandler) {
 }).call(SelectDrawableEventHandler.prototype);
 
 exports.SelectDrawableEventHandler = SelectDrawableEventHandler;
-
 });

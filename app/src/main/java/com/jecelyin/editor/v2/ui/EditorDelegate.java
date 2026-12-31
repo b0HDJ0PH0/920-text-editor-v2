@@ -40,6 +40,8 @@ import com.jecelyin.editor.v2.common.SaveListener;
 import com.jecelyin.editor.v2.ui.dialog.DocumentInfoDialog;
 import com.jecelyin.editor.v2.ui.dialog.FinderDialog;
 import com.jecelyin.editor.v2.utils.AppUtils;
+import com.jecelyin.editor.v2.utils.CodeFormatter;
+import com.jecelyin.editor.v2.widget.text.EditorCommand;
 import com.jecelyin.editor.v2.view.EditorView;
 import com.jecelyin.editor.v2.view.menu.MenuDef;
 import com.jecelyin.editor.v2.widget.text.EditAreaView;
@@ -322,6 +324,36 @@ public class EditorDelegate implements OnVisibilityChangedListener, OnTextChange
             case FORWARD:
                 mEditText.forwardLocation();
                 break;
+            case MINIFY:
+            case BEAUTIFY:
+                if (!readonly) {
+                    final boolean isMin = (command.what == Command.CommandEnum.MINIFY);
+                    final int tabSz = Pref.getInstance(context).getTabSize();
+                    if (mEditText.hasSelection()) {
+                        mEditText.getSelectedText(new JsCallback<String>() {
+                            @Override
+                            public void onCallback(String sel) {
+                                if (sel != null) {
+                                    String res = isMin ? CodeFormatter.minify(sel) : CodeFormatter.beautify(sel, tabSz);
+                                    mEditText.insertOrReplaceText(res, true);
+                                    UIUtils.toast(context, R.string.code_formatted);
+                                }
+                            }
+                        });
+                    } else {
+                        mEditText.getText(new JsCallback<String>() {
+                            @Override
+                            public void onCallback(String full) {
+                                if (full != null) {
+                                    String res = isMin ? CodeFormatter.minify(full) : CodeFormatter.beautify(full, tabSz);
+                                    mEditText.setText(getPath(), res);
+                                    UIUtils.toast(context, R.string.code_formatted);
+                                }
+                            }
+                        });
+                    }
+                }
+                break;
             case BACK:
                 mEditText.backLocation();
                 break;
@@ -603,7 +635,7 @@ public class EditorDelegate implements OnVisibilityChangedListener, OnTextChange
             dest.writeSerializable(this.file);
             dest.writeString(this.title);
             dest.writeString(this.encoding);
-            dest.writeString(this.text);
+            dest.writeString(this.file != null ? null : (this.text != null && this.text.length() > 32000 ? this.text.substring(0, 32000) : this.text));
             dest.writeByte(this.root ? (byte) 1 : (byte) 0);
             dest.writeSerializable(this.rootFile);
             dest.writeParcelable(this.object, flags);

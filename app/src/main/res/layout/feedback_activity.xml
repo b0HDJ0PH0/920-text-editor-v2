@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
-    <android.support.v7.widget.Toolbar android:id="@+id/toolbar" style="@style/Toolbar" app:title="@string/feedback" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:theme="@style/ToolbarTheme" />
-    <com.rengwuxian.materialedittext.MaterialEditText android:id="@+id/emailEditText" app:met_floatingLabel="highlight" android:hint="@string/contact_email_optional" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:singleLine="true" style="@style/MaterialEditText" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <CheckBox android:id="@+id/withLogCheckBox" android:checked="true" android:text="@string/with_error_logs" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    <EditText android:id="@+id/contentEditText" android:hint="@string/content" style="@style/MaterialEditText" android:gravity="start|top" android:background="@null" android:layout_margin="16dp" android:layout_width="match_parent" android:layout_height="match_parent" />
-</LinearLayout>

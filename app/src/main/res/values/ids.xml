@@ -35,4 +35,6 @@
     <item name="m_convert_to_lowercase" type="id" />
     <item name="m_fullscreen" type="id" />
     <item name="m_theme" type="id" />
+    <item name="m_minify" type="id" />
+    <item name="m_beautify" type="id" />
 </resources>

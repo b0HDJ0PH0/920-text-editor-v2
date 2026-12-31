@@ -49,12 +49,7 @@ public class SettingsActivity extends BaseActivity {
         activity.startActivityForResult(new Intent(activity, SettingsActivity.class), requestCode);
     }
 
-    public static boolean isTranslateAction(Intent it) {
-        String key = it.getStringExtra("key");
-
-        return "pref_translate".equals(key);
-    }
-
+    
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

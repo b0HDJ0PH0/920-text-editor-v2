@@ -27,6 +27,7 @@ import android.widget.TextView;
 
 import com.jecelyin.editor.v2.Pref;
 import com.jecelyin.editor.v2.R;
+import com.jecelyin.editor.v2.common.Command;
 
 import org.apmem.tools.layouts.FlowLayout;
 

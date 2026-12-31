@@ -9,9 +9,9 @@ public class ColorPickerDialog {
     public void setOnColorPickedListener(OnColorPickedListener l) { this.listener = l; }
     public void setLastColor(String hex) {}
     public void show() {
-        final String[] names = {"Red", "Green", "Blue", "Yellow", "Cyan", "Magenta", "Black", "White"};
+        final String[] names = {"Красный", "Зелёный", "Синий", "Жёлтый", "Голубой", "Пурпурный", "Чёрный", "Белый"};
         final String[] hexes = {"#FF0000", "#00FF00", "#0000FF", "#FFFF00", "#00FFFF", "#FF00FF", "#000000", "#FFFFFF"};
-        new AlertDialog.Builder(ctx).setTitle("Color").setItems(names, (d, i) -> {
+        new AlertDialog.Builder(ctx).setTitle("Выберите цвет").setItems(names, (d, i) -> {
             if (listener != null) listener.onColorPicked(Color.parseColor(hexes[i]), hexes[i]);
         }).show();
     }

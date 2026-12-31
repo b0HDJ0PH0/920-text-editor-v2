@@ -36,19 +36,19 @@ var SelectHandleDrawables = function(cursor) {
         this.selectHandleLeft = dom.createElement("img");
         this.selectHandleLeft.className = "ace_select_handle ace_l_select_handle";
         this.selectHandleLeft.style.display = "none";
-        this.selectHandleLeft.src = "img/text_select_handle_left.png";
+        this.selectHandleLeft.src = "img/handle_left.svg";
         this.element.appendChild(this.selectHandleLeft);
 
         this.selectHandleMid = dom.createElement("img");
         this.selectHandleMid.className = "ace_select_handle ace_mid_select_handle";
         this.selectHandleMid.style.display = "none";
-        this.selectHandleMid.src = "img/text_select_handle_middle.png";
+        this.selectHandleMid.src = "img/handle_mid.svg";
         this.element.appendChild(this.selectHandleMid);
 
         this.selectHandleRight = dom.createElement("img");
         this.selectHandleRight.className = "ace_select_handle ace_r_select_handle";
         this.selectHandleRight.style.display = "none";
-        this.selectHandleRight.src = "img/text_select_handle_right.png";
+        this.selectHandleRight.src = "img/handle_right.svg";
         this.element.appendChild(this.selectHandleRight);
     };
 
