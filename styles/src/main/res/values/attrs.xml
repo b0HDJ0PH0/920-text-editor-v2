@@ -7,4 +7,9 @@
     <attr name="toolbarIconDisabledColor" format="color" />
     <attr name="menuIconNormalColor" format="color" />
     <attr name="editorDefaultBackground" format="color" />
+    <attr name="uiPanelBg" format="color" />
+    <attr name="uiCardBg" format="color" />
+    <attr name="uiCardStroke" format="color" />
+    <attr name="uiTextPrimary" format="color" />
+    <attr name="uiTextSecondary" format="color" />
 </resources>

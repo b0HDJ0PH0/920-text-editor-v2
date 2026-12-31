@@ -2,9 +2,6 @@ package com.jecelyin.editor.v2.utils;
 
 import java.util.Arrays;
 
-/**
- * @author https://github.com/drippel/JavaGrep
- */
 public class GrepBuilder {
 
     private ExtGrep theGrep;
@@ -14,7 +11,6 @@ public class GrepBuilder {
         theGrep = new ExtGrep();
     }
 
-    // Regex options
     public GrepBuilder setRegex( final String find, boolean regex ) {
 
         theGrep.setRegex(find, regex);
@@ -47,7 +43,6 @@ public class GrepBuilder {
         return this;
     }
 
-    // Miscellaneous
     public GrepBuilder noMessages() {
         theGrep.noMessages = true;
         return this;
@@ -58,7 +53,6 @@ public class GrepBuilder {
         return this;
     }
 
-    // Output control
     public GrepBuilder maxCount( final int l ) {
         theGrep.maxCount = l;
         return this;
@@ -151,7 +145,6 @@ public class GrepBuilder {
         return this;
     }
 
-    // Context control
     public GrepBuilder context( final int lines ) {
 
         theGrep.afterContext = lines ;

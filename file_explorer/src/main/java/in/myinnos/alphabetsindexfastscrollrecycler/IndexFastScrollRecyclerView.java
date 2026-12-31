@@ -1,9 +1,5 @@
 package in.myinnos.alphabetsindexfastscrollrecycler;
 
-/**
- * Created by MyInnos on 31-01-2017.
- */
-
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.Canvas;
@@ -43,7 +39,6 @@ public class IndexFastScrollRecyclerView extends RecyclerView {
         init(context, attrs);
     }
 
-
     private void init(Context context, AttributeSet attrs) {
         mScroller = new IndexFastScrollRecyclerSection(context, this);
 
@@ -78,14 +73,13 @@ public class IndexFastScrollRecyclerView extends RecyclerView {
     public void draw(Canvas canvas) {
         super.draw(canvas);
 
-        // Overlay index bar
         if (mScroller != null)
             mScroller.draw(canvas);
     }
 
     @Override
     public boolean onTouchEvent(MotionEvent ev) {
-        // Intercept ListView's touch event
+        
         if (mScroller != null && mScroller.onTouchEvent(ev))
             return true;
 
@@ -127,65 +121,38 @@ public class IndexFastScrollRecyclerView extends RecyclerView {
             mScroller.onSizeChanged(w, h, oldw, oldh);
     }
 
-    /**
-     * @param value int to set the text size of the index bar
-     */
     public void setIndexTextSize(int value) {
         mScroller.setIndexTextSize(value);
     }
 
-    /**
-     * @param value float to set the width of the index bar
-     */
     public void setIndexbarWidth(float value) {
         mScroller.setIndexbarWidth(value);
     }
 
-    /**
-     * @param value float to set the margin of the index bar
-     */
     public void setIndexbarMargin(float value) {
         mScroller.setIndexbarMargin(value);
     }
 
-    /**
-     * @param value int to set the preview padding
-     */
     public void setPreviewPadding(int value) {
         mScroller.setPreviewPadding(value);
     }
 
-    /**
-     * @param value int to set the corner radius of the index bar
-     */
     public void setIndexBarCornerRadius(int value) {
         mScroller.setIndexBarCornerRadius(value);
     }
 
-    /**
-     * @param value float to set the transparency value of the index bar
-     */
     public void setIndexBarTransparentValue(float value) {
         mScroller.setIndexBarTransparentValue(value);
     }
 
-    /**
-     * @param typeface Typeface to set the typeface of the preview & the index bar
-     */
     public void setTypeface(Typeface typeface) {
         mScroller.setTypeface(typeface);
     }
 
-    /**
-     * @param color The color for the index bar
-     */
     public void setIndexBarColor(String color) {
         mScroller.setIndexBarColor(color);
     }
 
-    /**
-     * @param color The text color for the index bar
-     */
     public void setIndexBarTextColor(String color) {
         mScroller.setIndexBarTextColor(color);
     }

@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.editor.v2.adapter;
 
 import android.support.v7.widget.RecyclerView;
@@ -28,9 +10,6 @@ import android.widget.TextView;
 import com.jecelyin.editor.v2.R;
 import com.jecelyin.editor.v2.common.TabInfo;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class TabAdapter extends RecyclerView.Adapter {
     private TabInfo[] list;
     private View.OnClickListener onClickListener;
@@ -46,11 +25,6 @@ public class TabAdapter extends RecyclerView.Adapter {
         ViewHolder viewHolder = (ViewHolder) holder;
         TabInfo tabInfo = getItem(position);
 
-//        if (position == currentTab) {
-//            viewHolder.itemView.setBackgroundResource(R.drawable.drawer_tab_item_background);
-//        } else {
-//            viewHolder.itemView.setBackgroundResource(R.drawable.white_selectable_item_background);
-//        }
         viewHolder.itemView.setSelected(position == currentTab);
 
         viewHolder.mTitleTextView.setText((tabInfo.hasChanged() ? "* " : "") + tabInfo.getTitle());
@@ -75,7 +49,6 @@ public class TabAdapter extends RecyclerView.Adapter {
     public TabInfo getItem(int position) {
         return list[position];
     }
-
 
     public void setTabInfoList(TabInfo[] tabInfoList) {
         this.list = tabInfoList;

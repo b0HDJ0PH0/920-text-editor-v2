@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.editor.v2.ui.dialog;
 
 import android.content.Context;
@@ -44,21 +26,13 @@ import com.rengwuxian.materialedittext.MaterialEditText;
 
 import java.io.File;
 
-
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class FinderDialog extends AbstractDialog implements DrawClickableEditText.DrawableClickListener {
     private static final int ID_FIND_PREV = 1;
     private static final int ID_FIND_NEXT = 2;
     private static final int ID_REPLACE = 3;
     private static final int ID_REPLACE_ALL = 4;
     private static final int ID_FIND_TEXT = 5;
-    /**
-     * 0 = find
-     * 1 = replace
-     * 2 = find in files
-     */
+    
     int mode = 0;
 
     EditorDelegate fragment;
@@ -176,7 +150,7 @@ public class FinderDialog extends AbstractDialog implements DrawClickableEditTex
     }
 
     private boolean onFindButtonClick(ViewHolder holder) {
-        //注意不要trim
+        
         String findText = holder.mFindEditText.getText().toString();
         if(TextUtils.isEmpty(findText)) {
             holder.mFindEditText.setError(context.getString(R.string.cannot_be_empty));
@@ -234,18 +208,10 @@ public class FinderDialog extends AbstractDialog implements DrawClickableEditTex
     }
 
     private void doInFiles(ExtGrep grep, String replaceText) {
-//        Intent intent = new Intent(context, FindInFileActivity.class);
-//        intent.putExtra("grep", grep);
-//        getMainActivity().startFileSelectorActivity(intent);
+
         getMainActivity().getTabManager().newTab(grep);
     }
 
-    /**
-     * This class contains all butterknife-injected Views & Layouts from layout file 'search_replace.xml'
-     * for easy to all layout elements.
-     *
-     * @author ButterKnifeZelezny, plugin for Android Studio by Inmite Developers (http://inmite.github.io)
-     */
     static class ViewHolder {
         DrawClickableEditText mFindEditText;
         DrawClickableEditText mReplaceEditText;

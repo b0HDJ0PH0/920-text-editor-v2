@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.editor.v2;
 
 import android.support.annotation.IntDef;
@@ -34,9 +16,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class Pref implements SharedPreferences.OnSharedPreferenceChangeListener {
     public static final String KEY_FONT_SIZE = "pref_font_size";
     public static final String KEY_CURSOR_WIDTH = "pref_cursor_width";
@@ -98,22 +77,13 @@ public class Pref implements SharedPreferences.OnSharedPreferenceChangeListener 
     }
 
     static {
-        // All Private Keys should go here like this:
-//        privateKeys.put("box_key", "zqjxn1m3i4eg4iud158e0nz7u9oi2cpu");
-//        privateKeys.put("box_secret", "BcTh1GpJpma1cJc58sqcfZSjDZeuiYZ2");
-//        privateKeys.put("dropbox_key", "vajaedmhzkkp3sw");
-//        privateKeys.put("dropbox_secret", "plkrfrygu17glgn");
-//        privateKeys.put("drive_key", "645291897772.apps.googleusercontent.com");
-//        privateKeys.put("drive_secret", "xo9-oPP7P7Rj5er3J1qmzhoG");
-//        privateKeys.put("skydrive_key", "00000000400F4500");
-//        privateKeys.put("skydrive_secret", "0uUmcI0Bjdxux9KdSWVxmgRCZcpzacyz");
+
     }
     
     public Pref(Context context) {
         pm =  PreferenceManager.getDefaultSharedPreferences(context);
         pm.registerOnSharedPreferenceChangeListener(this);
 
-        //init variable
         map = new HashMap<>();
         map.put(KEY_FONT_SIZE, 13);
         map.put(KEY_CURSOR_WIDTH, 2);
@@ -128,7 +98,7 @@ public class Pref implements SharedPreferences.OnSharedPreferenceChangeListener 
         map.put(KEY_AUTO_CAPITALIZE, true);
         map.put(KEY_ENABLE_HIGHLIGHT, true);
         map.put(KEY_HIGHLIGHT_FILE_SIZE_LIMIT, 800);
-        map.put(KEY_THEME, 26);
+        map.put(KEY_THEME, 20);
         map.put(KEY_AUTO_SAVE, false);
         map.put(KEY_ENABLE_ROOT, true);
         map.put(KEY_REMEMBER_LAST_OPENED_FILES, true);
@@ -138,7 +108,6 @@ public class Pref implements SharedPreferences.OnSharedPreferenceChangeListener 
         map.put(KEY_PREF_KEEP_BACKUP_FILE, true);
         map.put(KEY_PREF_ENABLE_DRAWERS, false);
 
-        //not at preference setting
         toolbarIcons = pm.getStringSet(KEY_TOOLBAR_ICONS, null);
         map.put(KEY_LAST_OPEN_PATH, Environment.getExternalStorageDirectory().getPath());
         map.put(KEY_READ_ONLY, false);
@@ -155,23 +124,23 @@ public class Pref implements SharedPreferences.OnSharedPreferenceChangeListener 
 
     private void updateValue(String key, Map<String, ?> values) {
         Object value = map.get(key);
-        // 跳过一些不能通过本方法取值的东东
+        
         if(value == null)
             return;
         Class cls = value.getClass();
 
         try {
             if(cls == int.class || cls == Integer.class) {
-//                value = StringUtils.toInt(pm.getString(key, String.valueOf(value)));
+
                 Object in = values.get(key);
                 if (in != null)
                     value = in instanceof Integer ? (int)in : StringUtils.toInt(String.valueOf(in));
             } else if(cls == boolean.class || cls == Boolean.class) {
-//                value = pm.getBoolean(key, (boolean)value);
+
                 Boolean b = (Boolean) values.get(key);
                 value = b == null ? (boolean)value : b;
             } else {
-//                value = pm.getString(key, (String)value);
+
                 String str = (String) values.get(key);
                 value = str == null ? (String)value : str;
             }
@@ -206,15 +175,15 @@ public class Pref implements SharedPreferences.OnSharedPreferenceChangeListener 
     }
 
     public static String getGoogleDriveKey() {
-        return null; //drive_key
+        return null; 
     }
 
     public static String getGoogleDriveSecret() {
-        return null; //drive_key
+        return null; 
     }
 
     public static String getBoxAPIKey() {
-        return null; // TODO: 16/1/2
+        return null; 
     }
 
     public static String getBoxApiSecret() {

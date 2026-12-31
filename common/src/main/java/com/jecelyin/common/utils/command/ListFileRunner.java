@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.common.utils.command;
 
 import android.support.annotation.NonNull;
@@ -30,16 +12,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
-
 public abstract class ListFileRunner extends Runner<List<FileInfo>> {
     private final String path;
     private String errors;
     private ArrayList<FileInfo> mFiles;
     final Object locker = new Object();
-
 
     public ListFileRunner(String path) {
         this.path = path;
@@ -67,7 +44,6 @@ public abstract class ListFileRunner extends Runner<List<FileInfo>> {
             return;
         }
 
-        // lstat '//persist' failed: Permission denied
         if (line.startsWith("lstat \'" + path) && line.contains("\' failed: Permission denied")) {
             line = line.replace("lstat \'" + path, "");
             line = line.replace("\' failed: Permission denied", "");
@@ -79,7 +55,7 @@ public abstract class ListFileRunner extends Runner<List<FileInfo>> {
             eachResults(result);
             return;
         }
-        // /data/data/com.android.shell/files/bugreports: No such file or directory ls: /: Permission denied
+        
         if (line.startsWith("/") && (line.contains(": No such file")
                 || line.contains("Permission denied"))) {
             errors += line + "\n";
@@ -102,7 +78,7 @@ public abstract class ListFileRunner extends Runner<List<FileInfo>> {
 
         String date = "";
         String time = "";
-        //drwxrwx--x 3 root sdcard_rw 4096 2016-12-17 15:02 obb
+        
         for (String token : split) {
             if (token.trim().isEmpty())
                 continue;
@@ -123,14 +99,14 @@ public abstract class ListFileRunner extends Runner<List<FileInfo>> {
                 }
                 case 3: {
                     if (token.contains("-")) {
-                        // No length, this is the date
+                        
                         file.size = -1;
                         date = token;
                     } else if (token.contains(",")) {
-                        //In /dev, ls lists the major and minor device numbers
+                        
                         file.size = -2;
                     } else {
-                        // Length, this is a file
+                        
                         try {
                             file.size = Long.parseLong(token);
                         } catch (Exception e) {
@@ -141,10 +117,10 @@ public abstract class ListFileRunner extends Runner<List<FileInfo>> {
                 }
                 case 4: {
                     if (file.size == -1) {
-                        // This is the time
+                        
                         time = token;
                     } else {
-                        // This is the date
+                        
                         date = token;
                     }
                     break;
@@ -190,7 +166,7 @@ public abstract class ListFileRunner extends Runner<List<FileInfo>> {
             }
 
         } catch (Exception e) {
-//            L.e(e); //ignore: java.text.ParseException: Unparseable date: ""
+
         }
 
         file.readAvailable = true;
@@ -229,7 +205,6 @@ public abstract class ListFileRunner extends Runner<List<FileInfo>> {
         } else {
             mFiles.add(file);
         }
-
 
     }
 }

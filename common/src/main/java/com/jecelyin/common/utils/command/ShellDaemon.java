@@ -1,23 +1,4 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.common.utils.command;
-
 
 import android.os.Handler;
 import android.os.Looper;
@@ -35,10 +16,6 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ArrayBlockingQueue;
-
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 
 public class ShellDaemon extends Thread {
     private Process process;
@@ -83,9 +60,6 @@ public class ShellDaemon extends Thread {
         }
     }
 
-    /** ------------------------------------------------------------------------
-     ------------------------------- IN THREAD ---------------------------------
-     --------------------------------------------------------------------------*/
     private static class TaskResult {
         final Runner mRunner;
         final List<String> mResults;
@@ -162,7 +136,7 @@ public class ShellDaemon extends Thread {
         try {
             process = Runtime.getRuntime().exec("su");
         } catch (Exception e) {
-            //没有Root的设备无法执行su，但是要访问 / 根目录（用File.listFiles会返回null）
+            
             process = Runtime.getRuntime().exec("/system/bin/sh");
         }
         inputStream = new BufferedReader(new InputStreamReader(process.getInputStream(), "UTF-8"));
@@ -184,11 +158,9 @@ public class ShellDaemon extends Thread {
         inputReadTask.setRunner(runner);
         errorReadTask.setRunner(runner);
 
-        //write the command
         outputStream.write(runner.command() + "\n");
         outputStream.flush();
 
-        //write the token...
         String line = "echo " + runner.token + "\n";
         outputStream.write(line);
         outputStream.flush();
@@ -223,7 +195,7 @@ public class ShellDaemon extends Thread {
 
         public void run() {
             try {
-                //as long as there is something to read, we will keep reading.
+                
                 while (!close || reader.ready() ) {
                     String outputLine = reader.readLine();
 

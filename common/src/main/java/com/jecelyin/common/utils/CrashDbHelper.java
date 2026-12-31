@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.common.utils;
 
 import android.content.ContentValues;
@@ -25,12 +7,9 @@ import android.database.DatabaseErrorHandler;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class CrashDbHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "crash.db";
-    private static final int DATABASE_VERSION = 1; // Version must be >= 1
+    private static final int DATABASE_VERSION = 1; 
     private final SQLiteDatabase writeDb;
     private final SQLiteDatabase readDb;
     private final int version;
@@ -78,15 +57,7 @@ public class CrashDbHelper extends SQLiteOpenHelper {
 
     public void insertCrash(String trace) {
         String key = StringUtils.md5(trace + version);
-//        Cursor cursor = readDb.query("errors", new String[]{"id"}, "sign=?", new String[]{key}, null, null, null, "1");
-//        if(cursor != null) {
-//            boolean exists = cursor.moveToFirst();
-//            cursor.close();
-//
-//            if(exists)
-//                return;
-//        }
-        //在并发情况下，先select判断是否存在后再insert into还是可以导致数据已经存在报错
+
         writeDb.execSQL("replace into errors (committed, sign, trace) values(?, ?, ?)"
                 , new Object[]{0, key, trace});
     }

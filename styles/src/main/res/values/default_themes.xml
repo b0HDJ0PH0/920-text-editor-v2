@@ -1,50 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  ~ Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
-  ~
-  ~ This file is part of 920 Text Editor.
-  ~
-  ~ Licensed under the Apache License, Version 2.0 (the "License");
-  ~ you may not use this file except in compliance with the License.
-  ~ You may obtain a copy of the License at
-  ~
-  ~      http://www.apache.org/licenses/LICENSE-2.0
-  ~
-  ~ Unless required by applicable law or agreed to in writing, software
-  ~ distributed under the License is distributed on an "AS IS" BASIS,
-  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  ~ See the License for the specific language governing permissions and
-  ~ limitations under the License.
-  -->
 
 <resources>
     <color name="defaultColorControlNormal">#009688</color>
 
     <style name="DefaultTheme" parent="Theme.AppCompat.Light.NoActionBar">
-        <!-- 工具栏背景 -->
-        <item name="colorPrimary">#47c5df</item>
-        <!--状态栏背景-->
-        <item name="colorPrimaryDark">#248b9b</item>
-        <!--按钮类默认颜色-->
-        <item name="colorControlNormal">@color/defaultColorControlNormal</item>
+        
+        <item name="colorPrimary">#FFFFFF</item>
+        
+        <item name="colorPrimaryDark">#E2E8F0</item>
+        
+        <item name="colorControlNormal">#0284C7</item>
 
-        <!--按钮类选中颜色-->
-        <item name="colorAccent">#017368</item>
-        <!--导航栏背景-->
-        <!--<item name="android:navigationBarColor">@color/navigationBarColor</item>-->
-        <!-- 浮在toolbar上面 -->
+        <item name="colorAccent">#0284C7</item>
+
         <item name="windowActionModeOverlay">true</item>
-        <!--window背景-->
+        
         <item name="android:windowBackground">@android:color/white</item>
 
-        <!--<item name="android:actionBarStyle">@style/Toolbar</item>-->
         <item name="actionBarStyle">@style/Toolbar</item>
-        <!--使用方式 app:theme="?attr/actionBarTheme"-->
+        
         <item name="actionBarTheme">@style/ToolbarTheme</item>
         <item name="actionBarPopupTheme">@style/DefaultToolbarPopupTheme</item>
-        <!--菜单字体颜色-->
-        <item name="actionMenuTextColor">@android:color/white</item>
-        <!--<item name="actionMenuTextAppearance">@style/Toolbar.Item</item>-->
+        
+        <item name="actionMenuTextColor">#0F172A</item>
 
         <item name="actionModeStyle">@style/ActionMode</item>
         <item name="actionModeFindDrawable">@drawable/find_white</item>
@@ -56,18 +34,41 @@
         <item name="android:textViewStyle">@style/TextViewStyle</item>
         <item name="android:editTextStyle">@style/EditTextStyle</item>
 
-        <!--App自定义-->
         <item name="netLoadingDrawable">@drawable/loading_icon</item>
         <item name="tabBackground">@drawable/drawer_tab_item_background</item>
         <item name="listItemBackground">@drawable/white_selectable_item_background</item>
         <item name="highlightBackground">#ffffff</item>
-        <item name="toolbarIconNormalColor">#ffffff</item>
-        <item name="toolbarIconDisabledColor">#50ffffff</item>
-        <item name="menuIconNormalColor">#23c5dd</item>
+        <item name="toolbarIconNormalColor">#0F172A</item>
+        <item name="toolbarIconDisabledColor">#400F172A</item>
+        <item name="menuIconNormalColor">#0284C7</item>
 
+            <item name="android:statusBarColor">#F1F5F9</item>
+        <item name="android:navigationBarColor">#F1F5F9</item>
+        <item name="uiPanelBg">#F1F5F9</item>
+        <item name="uiCardBg">#FFFFFF</item>
+        <item name="uiCardStroke">#CBD5E1</item>
+        <item name="uiTextPrimary">#0F172A</item>
+        <item name="uiTextSecondary">#475569</item>
+        <item name="alertDialogTheme">@style/ModernLightDialog</item>
+        <item name="dialogTheme">@style/ModernLightDialog</item>
+            <item name="md_background_color">#FFFFFF</item>
+        <item name="md_title_color">#0F172A</item>
+        <item name="md_content_color">#334155</item>
+        <item name="md_item_color">#0F172A</item>
+        <item name="md_positive_color">#0284C7</item>
+        <item name="md_negative_color">#64748B</item>
+        <item name="md_neutral_color">#0284C7</item>
+        <item name="md_widget_color">#0284C7</item>
+        <item name="md_divider_color">#E2E8F0</item>
     </style>
 
     <style name="DefaultToolbarPopupTheme" parent="@style/ThemeOverlay.AppCompat.Light">
-        <item name="colorControlNormal">@color/defaultColorControlNormal</item>
+        <item name="colorControlNormal">#0284C7</item>
+    </style>
+    <style name="ModernLightDialog" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_dialog_glass_light</item>
+        <item name="colorAccent">#0284C7</item>
+        <item name="android:textColorPrimary">#0F172A</item>
+        <item name="android:textColorSecondary">#475569</item>
     </style>
 </resources>

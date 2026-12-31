@@ -33,12 +33,10 @@ public class PagerSlidingTabStrip extends HorizontalScrollView {
         public int getPageIconResId(int position);
     }
 
-    // @formatter:off
     private static final int[] ATTRS = new int[] {
             android.R.attr.textSize,
             android.R.attr.textColor
     };
-    // @formatter:on
 
     private LinearLayout.LayoutParams defaultTabLayoutParams;
     private LinearLayout.LayoutParams expandedTabLayoutParams;
@@ -72,7 +70,7 @@ public class PagerSlidingTabStrip extends HorizontalScrollView {
     private int dividerWidth = 1;
 
     private int tabTextSize = 12;
-//    private int tabTextColor = 0xFF666666;
+
     private Typeface tabTypeface = null;
     private int tabTypefaceStyle = Typeface.BOLD;
 
@@ -111,16 +109,11 @@ public class PagerSlidingTabStrip extends HorizontalScrollView {
         dividerWidth = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dividerWidth, dm);
         tabTextSize = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, tabTextSize, dm);
 
-        // get system attrs (android:textSize and android:textColor)
-
         TypedArray a = context.obtainStyledAttributes(attrs, ATTRS);
 
         tabTextSize = a.getDimensionPixelSize(0, tabTextSize);
-//        tabTextColor = a.getColor(1, tabTextColor);
 
         a.recycle();
-
-        // get custom attrs
 
         a = context.obtainStyledAttributes(attrs, R.styleable.PagerSlidingTabStrip);
 
@@ -254,10 +247,7 @@ public class PagerSlidingTabStrip extends HorizontalScrollView {
                 TextView tab = (TextView) v;
                 tab.setTextSize(TypedValue.COMPLEX_UNIT_PX, tabTextSize);
                 tab.setTypeface(tabTypeface, tabTypefaceStyle);
-//                tab.setTextColor(tabTextColor);
 
-                // setAllCaps() is only available from API 14, so the upper case is made manually if we are on a
-                // pre-ICS-build
                 if (textAllCaps) {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.ICE_CREAM_SANDWICH) {
                         tab.setAllCaps(true);
@@ -299,16 +289,12 @@ public class PagerSlidingTabStrip extends HorizontalScrollView {
 
         final int height = getHeight();
 
-        // draw indicator line
-
         rectPaint.setColor(indicatorColor);
 
-        // default: line below current tab
         View currentTab = tabsContainer.getChildAt(currentPosition);
         float lineLeft = currentTab.getLeft();
         float lineRight = currentTab.getRight();
 
-        // if there is an offset, start interpolating left and right coordinates between current and next tab
         if (currentPositionOffset > 0f && currentPosition < tabCount - 1) {
 
             View nextTab = tabsContainer.getChildAt(currentPosition + 1);
@@ -321,12 +307,8 @@ public class PagerSlidingTabStrip extends HorizontalScrollView {
 
         canvas.drawRect(lineLeft, height - indicatorHeight, lineRight, height, rectPaint);
 
-        // draw underline
-
         rectPaint.setColor(underlineColor);
         canvas.drawRect(0, height - underlineHeight, tabsContainer.getWidth(), height, rectPaint);
-
-        // draw divider
 
         dividerPaint.setColor(dividerColor);
         for (int i = 0; i < tabCount - 1; i++) {
@@ -475,20 +457,6 @@ public class PagerSlidingTabStrip extends HorizontalScrollView {
     public int getTextSize() {
         return tabTextSize;
     }
-
-//    public void setTextColor(int textColor) {
-//        this.tabTextColor = textColor;
-//        updateTabStyles();
-//    }
-//
-//    public void setTextColorResource(int resId) {
-//        this.tabTextColor = getResources().getColor(resId);
-//        updateTabStyles();
-//    }
-//
-//    public int getTextColor() {
-//        return tabTextColor;
-//    }
 
     public void setTypeface(Typeface typeface, int style) {
         this.tabTypeface = typeface;

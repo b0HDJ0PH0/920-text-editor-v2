@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.common.view;
 
 import android.animation.Animator;
@@ -32,15 +14,11 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class ProgressIndicatorView extends View {
-    //Sizes (with defaults in DP)
+    
     public static final int DEFAULT_SIZE = 45;
     public static final float SCALE = 1.0f;
 
-    //scale x ,y
     private float[] scaleFloats = new float[]{SCALE,
             SCALE,
             SCALE};
@@ -64,7 +42,6 @@ public class ProgressIndicatorView extends View {
         super(context, attrs, defStyleAttr);
         init(attrs, defStyleAttr);
     }
-
 
     @TargetApi(Build.VERSION_CODES.LOLLIPOP)
     public ProgressIndicatorView(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
@@ -145,7 +122,6 @@ public class ProgressIndicatorView extends View {
         setAnimationStatus(AnimStatus.CANCEL);
     }
 
-
     void applyAnimation() {
         mAnimators = createAnimation();
     }
@@ -154,14 +130,6 @@ public class ProgressIndicatorView extends View {
         return (int) getContext().getResources().getDisplayMetrics().density * dpValue;
     }
 
-    /**
-     * make animation to start or end when target
-     * view was be Visible or Gone or Invisible.
-     * make animation to cancel when target view
-     * be onDetachedFromWindow.
-     *
-     * @param animStatus
-     */
     public void setAnimationStatus(AnimStatus animStatus) {
         if (mAnimators == null) {
             return;
@@ -189,7 +157,6 @@ public class ProgressIndicatorView extends View {
             }
         }
     }
-
 
     public enum AnimStatus {
         START, END, CANCEL

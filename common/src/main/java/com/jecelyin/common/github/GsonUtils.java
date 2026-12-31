@@ -1,4 +1,3 @@
-
 package com.jecelyin.common.github;
 
 import com.alibaba.fastjson.JSON;
@@ -7,9 +6,6 @@ import java.io.IOException;
 import java.io.Reader;
 import java.lang.reflect.Type;
 
-/**
- * Gson utilities.
- */
 public abstract class GsonUtils {
     
     private final static ThreadLocal<char[]> charsLocal = new ThreadLocal<char[]>();
@@ -31,12 +27,8 @@ public abstract class GsonUtils {
         return chars;
     }
 
-
-    /**
-     * @since 1.2.11
-     */
     @SuppressWarnings("unchecked")
-    public static <T> T parseObject(Reader is, //
+    public static <T> T parseObject(Reader is, 
                                     Type type) throws IOException {
  
         char[] chars = allocatechars(1024 * 64);

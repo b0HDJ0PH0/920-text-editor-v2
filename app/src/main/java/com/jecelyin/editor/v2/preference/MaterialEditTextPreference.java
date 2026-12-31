@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.editor.v2.preference;
 
 import android.annotation.SuppressLint;
@@ -52,10 +34,6 @@ import com.afollestad.materialdialogs.internal.MDTintHelper;
 import com.afollestad.materialdialogs.util.DialogUtils;
 
 import java.lang.reflect.Method;
-
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 
 public class MaterialEditTextPreference extends EditTextPreference {
 
@@ -95,7 +73,7 @@ public class MaterialEditTextPreference extends EditTextPreference {
         mColor = DialogUtils.resolveColor(context, com.afollestad.materialdialogs.commons.R.attr.md_widget_color, fallback);
 
         mEditText = new AppCompatEditText(context, attrs);
-        // Give it an ID so it can be saved/restored
+        
         mEditText.setId(android.R.id.edit);
         mEditText.setEnabled(true);
     }
@@ -111,7 +89,7 @@ public class MaterialEditTextPreference extends EditTextPreference {
     protected void onBindDialogView(@NonNull View view) {
         EditText editText = mEditText;
         editText.setText(getText());
-        // Initialize cursor to end of text
+        
         if (editText.getText().length() > 0)
             editText.setSelection(editText.length());
         ViewParent oldParent = editText.getParent();
@@ -198,9 +176,6 @@ public class MaterialEditTextPreference extends EditTextPreference {
 
     }
 
-    /**
-     * Copied from DialogPreference.java
-     */
     private void requestInputMethod(Dialog dialog) {
         Window window = dialog.getWindow();
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
@@ -230,7 +205,7 @@ public class MaterialEditTextPreference extends EditTextPreference {
     @Override
     protected void onRestoreInstanceState(Parcelable state) {
         if (state == null || !state.getClass().equals(MaterialEditTextPreference.SavedState.class)) {
-            // Didn't save state for us in onSaveInstanceState
+            
             super.onRestoreInstanceState(state);
             return;
         }
@@ -242,7 +217,6 @@ public class MaterialEditTextPreference extends EditTextPreference {
         }
     }
 
-    // From DialogPreference
     private static class SavedState extends BaseSavedState {
         boolean isDialogShowing;
         Bundle dialogBundle;

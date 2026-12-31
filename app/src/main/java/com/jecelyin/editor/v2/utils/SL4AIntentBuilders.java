@@ -8,13 +8,12 @@ import android.os.Parcelable;
 
 import java.io.File;
 
-
 public class SL4AIntentBuilders {
-    /** An arbitrary value that is used to identify pending intents for executing scripts. */
+    
     private static final int EXECUTE_SCRIPT_REQUEST_CODE = 0x12f412a;
 
     private SL4AIntentBuilders() {
-        // Utility class.
+        
     }
 
     public static Intent buildTriggerServiceIntent() {
@@ -23,13 +22,6 @@ public class SL4AIntentBuilders {
         return intent;
     }
 
-    /**
-     * Builds an intent that will launch a script in the background.
-     *
-     * @param script
-     *          the script to launch
-     * @return the intent that will launch the script
-     */
     public static Intent buildStartInBackgroundIntent(File script) {
         final ComponentName componentName = Constants.SL4A_SERVICE_LAUNCHER_COMPONENT_NAME;
         Intent intent = new Intent();
@@ -39,13 +31,6 @@ public class SL4AIntentBuilders {
         return intent;
     }
 
-    /**
-     * Builds an intent that launches a script in a terminal.
-     *
-     * @param script
-     *          the script to launch
-     * @return the intent that will launch the script
-     */
     public static Intent buildStartInTerminalIntent(File script) {
         final ComponentName componentName = Constants.SL4A_SERVICE_LAUNCHER_COMPONENT_NAME;
         Intent intent = new Intent();
@@ -55,13 +40,6 @@ public class SL4AIntentBuilders {
         return intent;
     }
 
-    /**
-     * Builds an intent that launches an interpreter.
-     *
-     * @param interpreterName
-     *          the interpreter to launch
-     * @return the intent that will launch the interpreter
-     */
     public static Intent buildStartInterpreterIntent(String interpreterName) {
         final ComponentName componentName = Constants.SL4A_SERVICE_LAUNCHER_COMPONENT_NAME;
         Intent intent = new Intent();
@@ -71,34 +49,6 @@ public class SL4AIntentBuilders {
         return intent;
     }
 
-    /**
-     * Builds an intent that creates a shortcut to launch the provided interpreter.
-     *
-     * @param interpreter
-     *          the interpreter to link to
-     * @param iconResource
-     *          the icon resource to associate with the shortcut
-     * @return the intent that will create the shortcut
-     */
-//    public static Intent buildInterpreterShortcutIntent(Interpreter interpreter,
-//                                                        Parcelable iconResource) {
-//        Intent intent = new Intent();
-//        intent.putExtra(Intent.EXTRA_SHORTCUT_INTENT,
-//                buildStartInterpreterIntent(interpreter.getName()));
-//        intent.putExtra(Intent.EXTRA_SHORTCUT_NAME, interpreter.getNiceName());
-//        intent.putExtra(Intent.EXTRA_SHORTCUT_ICON_RESOURCE, iconResource);
-//        return intent;
-//    }
-
-    /**
-     * Builds an intent that creates a shortcut to launch the provided script in the background.
-     *
-     * @param script
-     *          the script to link to
-     * @param iconResource
-     *          the icon resource to associate with the shortcut
-     * @return the intent that will create the shortcut
-     */
     public static Intent buildBackgroundShortcutIntent(File script, Parcelable iconResource) {
         Intent intent = new Intent();
         intent.putExtra(Intent.EXTRA_SHORTCUT_INTENT, buildStartInBackgroundIntent(script));
@@ -107,15 +57,6 @@ public class SL4AIntentBuilders {
         return intent;
     }
 
-    /**
-     * Builds an intent that creates a shortcut to launch the provided script in a terminal.
-     *
-     * @param script
-     *          the script to link to
-     * @param iconResource
-     *          the icon resource to associate with the shortcut
-     * @return the intent that will create the shortcut
-     */
     public static Intent buildTerminalShortcutIntent(File script, Parcelable iconResource) {
         Intent intent = new Intent();
         intent.putExtra(Intent.EXTRA_SHORTCUT_INTENT, buildStartInTerminalIntent(script));
@@ -124,14 +65,6 @@ public class SL4AIntentBuilders {
         return intent;
     }
 
-    /**
-     * Creates a pending intent that can be used to start the trigger service.
-     *
-     * @param context
-     *          the context under whose authority to launch the intent
-     *
-     * @return {@link PendingIntent} object for running the trigger service
-     */
     public static PendingIntent buildTriggerServicePendingIntent(Context context) {
         final Intent intent = buildTriggerServiceIntent();
         return PendingIntent.getService(context, EXECUTE_SCRIPT_REQUEST_CODE, intent,
@@ -197,7 +130,6 @@ public class SL4AIntentBuilders {
                 "com.googlecode.android_scripting.extra.EXTRA_LAUNCH_IN_BACKGROUND";
         public static final String EXTRA_TASK_ID = "com.googlecode.android_scripting.extra.EXTRA_TASK_ID";
 
-        // BluetoothDeviceManager
         public static final String EXTRA_DEVICE_ADDRESS =
                 "com.googlecode.android_scripting.extra.device_address";
 
@@ -213,8 +145,6 @@ public class SL4AIntentBuilders {
         public static final ComponentName TRIGGER_SERVICE_COMPONENT_NAME = new ComponentName(
                 "com.googlecode.android_scripting",
                 "com.googlecode.android_scripting.activity.TriggerService");
-
-        // Preference Keys
 
         public static final String FORCE_BROWSER = "helpForceBrowser";
         public final static String HIDE_NOTIFY = "hideServiceNotifications";

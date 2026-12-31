@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.editor.v2.task;
 
 import android.content.Context;
@@ -33,9 +15,6 @@ import com.jecelyin.editor.v2.widget.text.JsCallback;
 import java.io.File;
 import java.lang.ref.WeakReference;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class SaveTask {
     private final WeakReference<Context> contextWR;
     private final WeakReference<EditorDelegate> editorDelegateWR;
@@ -62,8 +41,7 @@ public class SaveTask {
         if (document == null || editorDelegate == null)
             return;
         if(!document.isChanged()) {
-//            if(!isCluster)
-//                UIUtils.toast(context, R.string.no_change);
+
             return;
         }
         this.isCluster = isCluster;
@@ -79,12 +57,6 @@ public class SaveTask {
         saveTo(file, encoding, null);
     }
 
-    /**
-     *
-     * @param file 如果是Root处理，保存成功后要回写到原始文件
-     * @param encoding
-     * @param listener
-     */
     private void saveTo(final File file, final String encoding, final SaveListener listener) {
         if (editorDelegateWR.get() == null || contextWR.get() == null || documentWR.get() == null || file == null)
             return;

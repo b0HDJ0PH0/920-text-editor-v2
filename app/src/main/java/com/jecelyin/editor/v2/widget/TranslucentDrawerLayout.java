@@ -1,20 +1,3 @@
-/*
- * Copyright (C) 2013 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
-
 package com.jecelyin.editor.v2.widget;
 
 import android.content.Context;
@@ -61,39 +44,6 @@ import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * DrawerLayout acts as a top-level container for window content that allows for
- * interactive "drawer" views to be pulled out from one or both vertical edges of the window.
- *
- * <p>Drawer positioning and layout is controlled using the <code>android:layout_gravity</code>
- * attribute on child views corresponding to which side of the view you want the drawer
- * to emerge from: left or right (or start/end on platform versions that support layout direction.)
- * Note that you can only have one drawer view for each vertical edge of the window. If your
- * layout configures more than one drawer view per vertical edge of the window, an exception will
- * be thrown at runtime.
- * </p>
- *
- * <p>To use a DrawerLayout, position your primary content view as the first child with
- * width and height of <code>match_parent</code> and no <code>layout_gravity></code>.
- * Add drawers as child views after the main content view and set the <code>layout_gravity</code>
- * appropriately. Drawers commonly use <code>match_parent</code> for height with a fixed width.</p>
- *
- * <p>{@link DrawerListener} can be used to monitor the state and motion of drawer views.
- * Avoid performing expensive operations such as layout during animation as it can cause
- * stuttering; try to perform expensive operations during the {@link #STATE_IDLE} state.
- * {@link SimpleDrawerListener} offers default/no-op implementations of each callback method.</p>
- *
- * <p>As per the <a href="{@docRoot}design/patterns/navigation-drawer.html">Android Design
- * guide</a>, any drawers positioned to the left/start should
- * always contain content for navigating around the application, whereas any drawers
- * positioned to the right/end should always contain actions to take on the current content.
- * This preserves the same navigation left, actions right structure present in the Action Bar
- * and elsewhere.</p>
- *
- * <p>For more information about how to use DrawerLayout, read <a
- * href="{@docRoot}training/implementing-navigation/nav-drawer.html">Creating a Navigation
- * Drawer</a>.</p>
- */
 public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutImpl {
     private static final String TAG = "DrawerLayout";
 
@@ -101,73 +51,38 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
     @Retention(RetentionPolicy.SOURCE)
     private @interface State {}
 
-    /**
-     * Indicates that any drawers are in an idle, settled state. No animation is in progress.
-     */
     public static final int STATE_IDLE = ViewDragHelper.STATE_IDLE;
 
-    /**
-     * Indicates that a drawer is currently being dragged by the user.
-     */
     public static final int STATE_DRAGGING = ViewDragHelper.STATE_DRAGGING;
 
-    /**
-     * Indicates that a drawer is in the process of settling to a final position.
-     */
     public static final int STATE_SETTLING = ViewDragHelper.STATE_SETTLING;
 
-    /** @hide */
     @IntDef({LOCK_MODE_UNLOCKED, LOCK_MODE_LOCKED_CLOSED, LOCK_MODE_LOCKED_OPEN,
             LOCK_MODE_UNDEFINED})
     @Retention(RetentionPolicy.SOURCE)
     private @interface LockMode {}
 
-    /**
-     * The drawer is unlocked.
-     */
     public static final int LOCK_MODE_UNLOCKED = 0;
 
-    /**
-     * The drawer is locked closed. The user may not open it, though
-     * the app may open it programmatically.
-     */
     public static final int LOCK_MODE_LOCKED_CLOSED = 1;
 
-    /**
-     * The drawer is locked open. The user may not close it, though the app
-     * may close it programmatically.
-     */
     public static final int LOCK_MODE_LOCKED_OPEN = 2;
 
-    /**
-     * The drawer's lock state is reset to default.
-     */
     public static final int LOCK_MODE_UNDEFINED = 3;
 
-    /** @hide */
     @IntDef({Gravity.LEFT, Gravity.RIGHT, GravityCompat.START, GravityCompat.END})
     @Retention(RetentionPolicy.SOURCE)
     private @interface EdgeGravity {}
 
-
-    private static final int MIN_DRAWER_MARGIN = 64; // dp
-    private static final int DRAWER_ELEVATION = 10; //dp
+    private static final int MIN_DRAWER_MARGIN = 64; 
+    private static final int DRAWER_ELEVATION = 10; 
 
     private static final int DEFAULT_SCRIM_COLOR = 0x99000000;
 
-    /**
-     * Length of time to delay before peeking the drawer.
-     */
-    private static final int PEEK_DELAY = 160; // ms
+    private static final int PEEK_DELAY = 160; 
 
-    /**
-     * Minimum velocity that will be detected as a fling
-     */
-    private static final int MIN_FLING_VELOCITY = 400; // dips per second
+    private static final int MIN_FLING_VELOCITY = 400; 
 
-    /**
-     * Experimental feature.
-     */
     private static final boolean ALLOW_EDGE_LOCK = false;
 
     private static final boolean CHILDREN_DISALLOW_INTERCEPT = true;
@@ -178,10 +93,8 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
             android.R.attr.layout_gravity
     };
 
-    /** Whether we can use NO_HIDE_DESCENDANTS accessibility importance. */
     private static final boolean CAN_HIDE_DESCENDANTS = Build.VERSION.SDK_INT >= 19;
 
-    /** Whether the drawer shadow comes from setting elevation on the drawer. */
     private static final boolean SET_DRAWER_SHADOW_FROM_ELEVATION =
             Build.VERSION.SDK_INT >= 21;
 
@@ -227,7 +140,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
     private Object mLastInsets;
     private boolean mDrawStatusBarBackground;
 
-    /** Shadow drawables for different gravity */
     private Drawable mShadowStart = null;
     private Drawable mShadowEnd = null;
     private Drawable mShadowLeft = null;
@@ -235,45 +147,17 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
 
     private final ArrayList<View> mNonDrawerViews;
 
-    /**
-     * Listener for monitoring events about drawers.
-     */
     public interface DrawerListener {
-        /**
-         * Called when a drawer's position changes.
-         * @param drawerView The child view that was moved
-         * @param slideOffset The new offset of this drawer within its range, from 0-1
-         */
+        
         public void onDrawerSlide(View drawerView, float slideOffset);
 
-        /**
-         * Called when a drawer has settled in a completely open state.
-         * The drawer is interactive at this point.
-         *
-         * @param drawerView Drawer view that is now open
-         */
         public void onDrawerOpened(View drawerView);
 
-        /**
-         * Called when a drawer has settled in a completely closed state.
-         *
-         * @param drawerView Drawer view that is now closed
-         */
         public void onDrawerClosed(View drawerView);
 
-        /**
-         * Called when the drawer motion state changes. The new state will
-         * be one of {@link #STATE_IDLE}, {@link #STATE_DRAGGING} or {@link #STATE_SETTLING}.
-         *
-         * @param newState The new drawer motion state
-         */
         public void onDrawerStateChanged(@State int newState);
     }
 
-    /**
-     * Stub/no-op implementations of all methods of {@link DrawerListener}.
-     * Override this if you only care about a few of the available callback methods.
-     */
     public static abstract class SimpleDrawerListener implements DrawerListener {
         @Override
         public void onDrawerSlide(View drawerView, float slideOffset) {
@@ -302,15 +186,15 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
 
     static class DrawerLayoutCompatImplBase implements DrawerLayoutCompatImpl {
         public void configureApplyInsets(View drawerLayout) {
-            // This space for rent
+            
         }
 
         public void dispatchChildInsets(View child, Object insets, int drawerGravity) {
-            // This space for rent
+            
         }
 
         public void applyMarginInsets(MarginLayoutParams lp, Object insets, int drawerGravity) {
-            // This space for rent
+            
         }
 
         public int getTopInset(Object insets) {
@@ -385,7 +269,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         mRightDragger.setMinVelocity(minVel);
         mRightCallback.setDragger(mRightDragger);
 
-        // So that we can catch the back button
         setFocusableInTouchMode(true);
 
         ViewCompat.setImportantForAccessibility(this,
@@ -403,12 +286,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         mNonDrawerViews = new ArrayList<View>();
     }
 
-    /**
-     * Sets the base elevation of the drawer(s) relative to the parent, in pixels. Note that the
-     * elevation change is only supported in API 21 and above.
-     *
-     * @param elevation The base depth position of the view, in pixels.
-     */
     public void setDrawerElevation(float elevation) {
         mDrawerElevation = elevation;
         for (int i = 0; i < getChildCount(); i++) {
@@ -419,13 +296,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         }
     }
 
-    /**
-     * The base elevation of the drawer(s) relative to the parent, in pixels. Note that the
-     * elevation change is only supported in API 21 and above. For unsupported API levels, 0 will
-     * be returned as the elevation.
-     *
-     * @return The base depth position of the view, in pixels.
-     */
     public float getDrawerElevation() {
         if (SET_DRAWER_SHADOW_FROM_ELEVATION) {
             return mDrawerElevation;
@@ -433,10 +303,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         return 0f;
     }
 
-    /**
-     * @hide Internal use only; called to apply window insets when configured
-     * with fitsSystemWindows="true"
-     */
     @Override
     public void setChildInsets(Object insets, boolean draw) {
         mLastInsets = insets;
@@ -445,28 +311,10 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         requestLayout();
     }
 
-    /**
-     * Set a simple drawable used for the left or right shadow. The drawable provided must have a
-     * nonzero intrinsic width. For API 21 and above, an elevation will be set on the drawer
-     * instead of the drawable provided.
-     *
-     * <p>Note that for better support for both left-to-right and right-to-left layout
-     * directions, a drawable for RTL layout (in additional to the one in LTR layout) can be
-     * defined with a resource qualifier "ldrtl" for API 17 and above with the gravity
-     * {@link GravityCompat#START}. Alternatively, for API 23 and above, the drawable can
-     * auto-mirrored such that the drawable will be mirrored in RTL layout.</p>
-     *
-     * @param shadowDrawable Shadow drawable to use at the edge of a drawer
-     * @param gravity Which drawer the shadow should apply to
-     */
     public void setDrawerShadow(Drawable shadowDrawable, @EdgeGravity int gravity) {
-        /*
-         * TODO Someone someday might want to set more complex drawables here.
-         * They're probably nuts, but we might want to consider registering callbacks,
-         * setting states, etc. properly.
-         */
+        
         if (SET_DRAWER_SHADOW_FROM_ELEVATION) {
-            // No op. Drawer shadow will come from setting an elevation on the drawer.
+            
             return;
         }
         if ((gravity & GravityCompat.START) == GravityCompat.START) {
@@ -484,65 +332,28 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         invalidate();
     }
 
-    /**
-     * Set a simple drawable used for the left or right shadow. The drawable provided must have a
-     * nonzero intrinsic width. For API 21 and above, an elevation will be set on the drawer
-     * instead of the drawable provided.
-     *
-     * <p>Note that for better support for both left-to-right and right-to-left layout
-     * directions, a drawable for RTL layout (in additional to the one in LTR layout) can be
-     * defined with a resource qualifier "ldrtl" for API 17 and above with the gravity
-     * {@link GravityCompat#START}. Alternatively, for API 23 and above, the drawable can
-     * auto-mirrored such that the drawable will be mirrored in RTL layout.</p>
-     *
-     * @param resId Resource id of a shadow drawable to use at the edge of a drawer
-     * @param gravity Which drawer the shadow should apply to
-     */
     public void setDrawerShadow(@DrawableRes int resId, @EdgeGravity int gravity) {
         setDrawerShadow(getResources().getDrawable(resId), gravity);
     }
 
-    /**
-     * Set a color to use for the scrim that obscures primary content while a drawer is open.
-     *
-     * @param color Color to use in 0xAARRGGBB format.
-     */
     public void setScrimColor(@ColorInt int color) {
         mScrimColor = color;
         invalidate();
     }
 
-    /**
-     * Set a listener to be notified of drawer events. Note that this method is deprecated
-     * and you should use {@link #addDrawerListener(DrawerListener)} to add a listener and
-     * {@link #removeDrawerListener(DrawerListener)} to remove a registered listener.
-     *
-     * @param listener Listener to notify when drawer events occur
-     * @see DrawerListener
-     * @see #addDrawerListener(DrawerListener)
-     * @see #removeDrawerListener(DrawerListener)
-     */
     @Deprecated
     public void setDrawerListener(DrawerListener listener) {
-        // The logic in this method emulates what we had before support for multiple
-        // registered listeners.
+
         if (mListener != null) {
             removeDrawerListener(mListener);
         }
         if (listener != null) {
             addDrawerListener(listener);
         }
-        // Update the deprecated field so that we can remove the passed listener the next
-        // time we're called
+
         mListener = listener;
     }
 
-    /**
-     * Adds the specified listener to the list of listeners that will be notified of drawer events.
-     *
-     * @param listener Listener to notify when drawer events occur.
-     * @see #removeDrawerListener(DrawerListener)
-     */
     public void addDrawerListener(@NonNull DrawerListener listener) {
         if (listener == null) {
             return;
@@ -553,61 +364,22 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         mListeners.add(listener);
     }
 
-    /**
-     * Removes the specified listener from the list of listeners that will be notified of drawer
-     * events.
-     *
-     * @param listener Listener to remove from being notified of drawer events
-     * @see #addDrawerListener(DrawerListener)
-     */
     public void removeDrawerListener(@NonNull DrawerListener listener) {
         if (listener == null) {
             return;
         }
         if (mListeners == null) {
-            // This can happen if this method is called before the first call to addDrawerListener
+            
             return;
         }
         mListeners.remove(listener);
     }
 
-    /**
-     * Enable or disable interaction with all drawers.
-     *
-     * <p>This allows the application to restrict the user's ability to open or close
-     * any drawer within this layout. DrawerLayout will still respond to calls to
-     * {@link #openDrawer(int)}, {@link #closeDrawer(int)} and friends if a drawer is locked.</p>
-     *
-     * <p>Locking drawers open or closed will implicitly open or close
-     * any drawers as appropriate.</p>
-     *
-     * @param lockMode The new lock mode for the given drawer. One of {@link #LOCK_MODE_UNLOCKED},
-     *                 {@link #LOCK_MODE_LOCKED_CLOSED} or {@link #LOCK_MODE_LOCKED_OPEN}.
-     */
     public void setDrawerLockMode(@LockMode int lockMode) {
         setDrawerLockMode(lockMode, Gravity.LEFT);
         setDrawerLockMode(lockMode, Gravity.RIGHT);
     }
 
-    /**
-     * Enable or disable interaction with the given drawer.
-     *
-     * <p>This allows the application to restrict the user's ability to open or close
-     * the given drawer. DrawerLayout will still respond to calls to {@link #openDrawer(int)},
-     * {@link #closeDrawer(int)} and friends if a drawer is locked.</p>
-     *
-     * <p>Locking a drawer open or closed will implicitly open or close
-     * that drawer as appropriate.</p>
-     *
-     * @param lockMode The new lock mode for the given drawer. One of {@link #LOCK_MODE_UNLOCKED},
-     *                 {@link #LOCK_MODE_LOCKED_CLOSED} or {@link #LOCK_MODE_LOCKED_OPEN}.
-     * @param edgeGravity Gravity.LEFT, RIGHT, START or END.
-     *                    Expresses which drawer to change the mode for.
-     *
-     * @see #LOCK_MODE_UNLOCKED
-     * @see #LOCK_MODE_LOCKED_CLOSED
-     * @see #LOCK_MODE_LOCKED_OPEN
-     */
     public void setDrawerLockMode(@LockMode int lockMode, @EdgeGravity int edgeGravity) {
         final int absGravity = GravityCompat.getAbsoluteGravity(edgeGravity,
                 ViewCompat.getLayoutDirection(this));
@@ -628,7 +400,7 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         }
 
         if (lockMode != LOCK_MODE_UNLOCKED) {
-            // Cancel interaction in progress
+            
             final ViewDragHelper helper = absGravity == Gravity.LEFT ? mLeftDragger : mRightDragger;
             helper.cancel();
         }
@@ -645,28 +417,10 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
                     closeDrawer(toClose);
                 }
                 break;
-            // default: do nothing
+            
         }
     }
 
-    /**
-     * Enable or disable interaction with the given drawer.
-     *
-     * <p>This allows the application to restrict the user's ability to open or close
-     * the given drawer. DrawerLayout will still respond to calls to {@link #openDrawer(int)},
-     * {@link #closeDrawer(int)} and friends if a drawer is locked.</p>
-     *
-     * <p>Locking a drawer open or closed will implicitly open or close
-     * that drawer as appropriate.</p>
-     *
-     * @param lockMode The new lock mode for the given drawer. One of {@link #LOCK_MODE_UNLOCKED},
-     *                 {@link #LOCK_MODE_LOCKED_CLOSED} or {@link #LOCK_MODE_LOCKED_OPEN}.
-     * @param drawerView The drawer view to change the lock mode for
-     *
-     * @see #LOCK_MODE_UNLOCKED
-     * @see #LOCK_MODE_LOCKED_CLOSED
-     * @see #LOCK_MODE_LOCKED_OPEN
-     */
     public void setDrawerLockMode(@LockMode int lockMode, View drawerView) {
         if (!isDrawerView(drawerView)) {
             throw new IllegalArgumentException("View " + drawerView + " is not a " +
@@ -676,13 +430,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         setDrawerLockMode(lockMode, gravity);
     }
 
-    /**
-     * Check the lock mode of the drawer with the given gravity.
-     *
-     * @param edgeGravity Gravity of the drawer to check
-     * @return one of {@link #LOCK_MODE_UNLOCKED}, {@link #LOCK_MODE_LOCKED_CLOSED} or
-     *         {@link #LOCK_MODE_LOCKED_OPEN}.
-     */
     @LockMode
     public int getDrawerLockMode(@EdgeGravity int edgeGravity) {
         int layoutDirection = ViewCompat.getLayoutDirection(this);
@@ -733,13 +480,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         return LOCK_MODE_UNLOCKED;
     }
 
-    /**
-     * Check the lock mode of the given drawer view.
-     *
-     * @param drawerView Drawer view to check lock mode
-     * @return one of {@link #LOCK_MODE_UNLOCKED}, {@link #LOCK_MODE_LOCKED_CLOSED} or
-     *         {@link #LOCK_MODE_LOCKED_OPEN}.
-     */
     @LockMode
     public int getDrawerLockMode(View drawerView) {
         if (!isDrawerView(drawerView)) {
@@ -749,16 +489,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         return getDrawerLockMode(drawerGravity);
     }
 
-    /**
-     * Sets the title of the drawer with the given gravity.
-     * <p>
-     * When accessibility is turned on, this is the title that will be used to
-     * identify the drawer to the active accessibility service.
-     *
-     * @param edgeGravity Gravity.LEFT, RIGHT, START or END. Expresses which
-     *            drawer to set the title for.
-     * @param title The title for the drawer.
-     */
     public void setDrawerTitle(@EdgeGravity int edgeGravity, CharSequence title) {
         final int absGravity = GravityCompat.getAbsoluteGravity(
                 edgeGravity, ViewCompat.getLayoutDirection(this));
@@ -769,14 +499,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         }
     }
 
-    /**
-     * Returns the title of the drawer with the given gravity.
-     *
-     * @param edgeGravity Gravity.LEFT, RIGHT, START or END. Expresses which
-     *            drawer to return the title for.
-     * @return The title of the drawer, or null if none set.
-     * @see #setDrawerTitle(int, CharSequence)
-     */
     @Nullable
     public CharSequence getDrawerTitle(@EdgeGravity int edgeGravity) {
         final int absGravity = GravityCompat.getAbsoluteGravity(
@@ -789,10 +511,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         return null;
     }
 
-    /**
-     * Resolve the shared state of all drawers from the component ViewDragHelpers.
-     * Should be called whenever a ViewDragHelper's state changes.
-     */
     void updateDrawerState(int forGravity, @State int activeState, View activeDrawer) {
         final int leftState = mLeftDragger.getViewDragState();
         final int rightState = mRightDragger.getViewDragState();
@@ -819,8 +537,7 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
             mDrawerState = state;
 
             if (mListeners != null) {
-                // Notify the listeners. Do that from the end of the list so that if a listener
-                // removes itself as the result of being called, it won't mess up with our iteration
+
                 int listenerCount = mListeners.size();
                 for (int i = listenerCount - 1; i >= 0; i--) {
                     mListeners.get(i).onDrawerStateChanged(state);
@@ -835,8 +552,7 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
             lp.openState = 0;
 
             if (mListeners != null) {
-                // Notify the listeners. Do that from the end of the list so that if a listener
-                // removes itself as the result of being called, it won't mess up with our iteration
+
                 int listenerCount = mListeners.size();
                 for (int i = listenerCount - 1; i >= 0; i--) {
                     mListeners.get(i).onDrawerClosed(drawerView);
@@ -845,9 +561,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
 
             updateChildrenImportantForAccessibility(drawerView, false);
 
-            // Only send WINDOW_STATE_CHANGE if the host has window focus. This
-            // may change if support for multiple foreground windows (e.g. IME)
-            // improves.
             if (hasWindowFocus()) {
                 final View rootView = getRootView();
                 if (rootView != null) {
@@ -862,8 +575,7 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         if ((lp.openState & LayoutParams.FLAG_IS_OPENED) == 0) {
             lp.openState = LayoutParams.FLAG_IS_OPENED;
             if (mListeners != null) {
-                // Notify the listeners. Do that from the end of the list so that if a listener
-                // removes itself as the result of being called, it won't mess up with our iteration
+
                 int listenerCount = mListeners.size();
                 for (int i = listenerCount - 1; i >= 0; i--) {
                     mListeners.get(i).onDrawerOpened(drawerView);
@@ -872,7 +584,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
 
             updateChildrenImportantForAccessibility(drawerView, true);
 
-            // Only send WINDOW_STATE_CHANGE if the host has window focus.
             if (hasWindowFocus()) {
                 sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED);
             }
@@ -887,8 +598,7 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
             final View child = getChildAt(i);
             if (!isDrawerOpen && !isDrawerView(child)
                     || isDrawerOpen && child == drawerView) {
-                // Drawer is closed and this is a content view or this is an
-                // open drawer view, so it should be visible.
+
                 ViewCompat.setImportantForAccessibility(child,
                         ViewCompat.IMPORTANT_FOR_ACCESSIBILITY_YES);
             } else {
@@ -900,8 +610,7 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
 
     void dispatchOnDrawerSlide(View drawerView, float slideOffset) {
         if (mListeners != null) {
-            // Notify the listeners. Do that from the end of the list so that if a listener
-            // removes itself as the result of being called, it won't mess up with our iteration
+
             int listenerCount = mListeners.size();
             for (int i = listenerCount - 1; i >= 0; i--) {
                 mListeners.get(i).onDrawerSlide(drawerView, slideOffset);
@@ -923,10 +632,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         return ((LayoutParams) drawerView.getLayoutParams()).onScreen;
     }
 
-    /**
-     * @return the absolute gravity of the child drawerView, resolved according
-     *         to the current layout direction
-     */
     int getDrawerViewAbsoluteGravity(View drawerView) {
         final int gravity = ((LayoutParams) drawerView.getLayoutParams()).gravity;
         return GravityCompat.getAbsoluteGravity(gravity, ViewCompat.getLayoutDirection(this));
@@ -961,12 +666,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         setDrawerViewOffset(drawerView, slideOffset);
     }
 
-    /**
-     * @param gravity the gravity of the child to return. If specified as a
-     *            relative value, it will be resolved according to the current
-     *            layout direction.
-     * @return the drawer with the specified gravity
-     */
     View findDrawerWithGravity(int gravity) {
         final int absHorizGravity = GravityCompat.getAbsoluteGravity(
                 gravity, ViewCompat.getLayoutDirection(this)) & Gravity.HORIZONTAL_GRAVITY_MASK;
@@ -981,12 +680,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         return null;
     }
 
-    /**
-     * Simple gravity to string - only supports LEFT and RIGHT for debugging output.
-     *
-     * @param gravity Absolute gravity value
-     * @return LEFT or RIGHT as appropriate, or a hex string
-     */
     static String gravityToString(@EdgeGravity int gravity) {
         if ((gravity & Gravity.LEFT) == Gravity.LEFT) {
             return "LEFT";
@@ -1016,110 +709,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         measureChildren(widthMeasureSpec, heightMeasureSpec);
     }
 
-//    @Override
-//    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-//        int widthMode = MeasureSpec.getMode(widthMeasureSpec);
-//        int heightMode = MeasureSpec.getMode(heightMeasureSpec);
-//        int widthSize = MeasureSpec.getSize(widthMeasureSpec);
-//        int heightSize = MeasureSpec.getSize(heightMeasureSpec);
-//
-//        if (widthMode != MeasureSpec.EXACTLY || heightMode != MeasureSpec.EXACTLY) {
-//            if (isInEditMode()) {
-//                // Don't crash the layout editor. Consume all of the space if specified
-//                // or pick a magic number from thin air otherwise.
-//                // TODO Better communication with tools of this bogus state.
-//                // It will crash on a real device.
-//                if (widthMode == MeasureSpec.AT_MOST) {
-//                    widthMode = MeasureSpec.EXACTLY;
-//                } else if (widthMode == MeasureSpec.UNSPECIFIED) {
-//                    widthMode = MeasureSpec.EXACTLY;
-//                    widthSize = 300;
-//                }
-//                if (heightMode == MeasureSpec.AT_MOST) {
-//                    heightMode = MeasureSpec.EXACTLY;
-//                }
-//                else if (heightMode == MeasureSpec.UNSPECIFIED) {
-//                    heightMode = MeasureSpec.EXACTLY;
-//                    heightSize = 300;
-//                }
-//            } else {
-//                throw new IllegalArgumentException(
-//                        "DrawerLayout must be measured with MeasureSpec.EXACTLY.");
-//            }
-//        }
-//
-//        setMeasuredDimension(widthSize, heightSize);
-//
-//        final boolean applyInsets = mLastInsets != null && ViewCompat.getFitsSystemWindows(this);
-//        final int layoutDirection = ViewCompat.getLayoutDirection(this);
-//
-//        // Only one drawer is permitted along each vertical edge (left / right). These two booleans
-//        // are tracking the presence of the edge drawers.
-//        boolean hasDrawerOnLeftEdge = false;
-//        boolean hasDrawerOnRightEdge = false;
-//        final int childCount = getChildCount();
-//        for (int i = 0; i < childCount; i++) {
-//            final View child = getChildAt(i);
-//
-//            if (child.getVisibility() == GONE) {
-//                continue;
-//            }
-//
-//            final LayoutParams lp = (LayoutParams) child.getLayoutParams();
-//
-//            if (applyInsets) {
-//                final int cgrav = GravityCompat.getAbsoluteGravity(lp.gravity, layoutDirection);
-//                if (ViewCompat.getFitsSystemWindows(child)) {
-//                    IMPL.dispatchChildInsets(child, mLastInsets, cgrav);
-//                } else {
-//                    IMPL.applyMarginInsets(lp, mLastInsets, cgrav);
-//                }
-//            }
-//
-//            if (isContentView(child)) {
-//                // Content views get measured at exactly the layout's size.
-//                final int contentWidthSpec = MeasureSpec.makeMeasureSpec(
-//                        widthSize - lp.leftMargin - lp.rightMargin, MeasureSpec.EXACTLY);
-//                final int contentHeightSpec = MeasureSpec.makeMeasureSpec(
-//                        heightSize - lp.topMargin - lp.bottomMargin, MeasureSpec.EXACTLY);
-//                child.measure(contentWidthSpec, contentHeightSpec);
-//            } else if (isDrawerView(child)) {
-//                if (SET_DRAWER_SHADOW_FROM_ELEVATION) {
-//                    if (ViewCompat.getElevation(child) != mDrawerElevation) {
-//                        ViewCompat.setElevation(child, mDrawerElevation);
-//                    }
-//                }
-//                final @EdgeGravity int childGravity =
-//                        getDrawerViewAbsoluteGravity(child) & Gravity.HORIZONTAL_GRAVITY_MASK;
-//                // Note that the isDrawerView check guarantees that childGravity here is either
-//                // LEFT or RIGHT
-//                boolean isLeftEdgeDrawer = (childGravity == Gravity.LEFT);
-//                if ((isLeftEdgeDrawer && hasDrawerOnLeftEdge) ||
-//                        (!isLeftEdgeDrawer && hasDrawerOnRightEdge)) {
-//                    throw new IllegalStateException("Child drawer has absolute gravity " +
-//                            gravityToString(childGravity) + " but this " + TAG + " already has a " +
-//                            "drawer view along that edge");
-//                }
-//                if (isLeftEdgeDrawer) {
-//                    hasDrawerOnLeftEdge = true;
-//                } else {
-//                    hasDrawerOnRightEdge = true;
-//                }
-//                final int drawerWidthSpec = getChildMeasureSpec(widthMeasureSpec,
-//                        mMinDrawerMargin + lp.leftMargin + lp.rightMargin,
-//                        lp.width);
-//                final int drawerHeightSpec = getChildMeasureSpec(heightMeasureSpec,
-//                        lp.topMargin + lp.bottomMargin,
-//                        lp.height);
-//                child.measure(drawerWidthSpec, drawerHeightSpec);
-//            } else {
-//                throw new IllegalStateException("Child " + child + " at index " + i +
-//                        " does not have a valid layout_gravity - must be Gravity.LEFT, " +
-//                        "Gravity.RIGHT or Gravity.NO_GRAVITY");
-//            }
-//        }
-//    }
-
     private void resolveShadowDrawables() {
         if (SET_DRAWER_SHADOW_FROM_ELEVATION) {
             return;
@@ -1130,16 +719,16 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
 
     private Drawable resolveLeftShadow() {
         int layoutDirection = ViewCompat.getLayoutDirection(this);
-        // Prefer shadows defined with start/end gravity over left and right.
+        
         if (layoutDirection == ViewCompat.LAYOUT_DIRECTION_LTR) {
             if (mShadowStart != null) {
-                // Correct drawable layout direction, if needed.
+                
                 mirror(mShadowStart, layoutDirection);
                 return mShadowStart;
             }
         } else {
             if (mShadowEnd != null) {
-                // Correct drawable layout direction, if needed.
+                
                 mirror(mShadowEnd, layoutDirection);
                 return mShadowEnd;
             }
@@ -1151,13 +740,13 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         int layoutDirection = ViewCompat.getLayoutDirection(this);
         if (layoutDirection == ViewCompat.LAYOUT_DIRECTION_LTR) {
             if (mShadowEnd != null) {
-                // Correct drawable layout direction, if needed.
+                
                 mirror(mShadowEnd, layoutDirection);
                 return mShadowEnd;
             }
         } else {
             if (mShadowStart != null) {
-                // Correct drawable layout direction, if needed.
+                
                 mirror(mShadowStart, layoutDirection);
                 return mShadowStart;
             }
@@ -1165,11 +754,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         return mShadowRight;
     }
 
-    /**
-     * Change the layout direction of the given drawable.
-     * Return true if auto-mirror is supported and drawable's layout direction can be changed.
-     * Otherwise, return false.
-     */
     private boolean mirror(Drawable drawable, int layoutDirection) {
         if (drawable == null || !DrawableCompat.isAutoMirrored(drawable)) {
             return false;
@@ -1197,7 +781,7 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
                 child.layout(lp.leftMargin, lp.topMargin,
                         lp.leftMargin + child.getMeasuredWidth(),
                         lp.topMargin + child.getMeasuredHeight());
-            } else { // Drawer, if it wasn't onMeasure would have thrown an exception.
+            } else { 
                 final int childWidth = child.getMeasuredWidth();
                 final int childHeight = child.getMeasuredHeight();
                 int childLeft;
@@ -1206,7 +790,7 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
                 if (checkDrawerViewAbsoluteGravity(child, Gravity.LEFT)) {
                     childLeft = -childWidth + (int) (childWidth * lp.onScreen);
                     newOffset = (float) (childWidth + childLeft) / childWidth;
-                } else { // Right; onMeasure checked for us.
+                } else { 
                     childLeft = width - (int) (childWidth * lp.onScreen);
                     newOffset = (float) (width - childLeft) / childWidth;
                 }
@@ -1236,8 +820,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
                         final int height = b - t;
                         int childTop = (height - childHeight) / 2;
 
-                        // Offset for margins. If things don't fit right because of
-                        // bad measurement before, oh well.
                         if (childTop < lp.topMargin) {
                             childTop = lp.topMargin;
                         } else if (childTop + childHeight > height - lp.bottomMargin) {
@@ -1280,7 +862,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         }
         mScrimOpacity = scrimOpacity;
 
-        // "|" used on purpose; both need to run.
         if (mLeftDragger.continueSettling(true) | mRightDragger.continueSettling(true)) {
             ViewCompat.postInvalidateOnAnimation(this);
         }
@@ -1294,44 +875,20 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         return false;
     }
 
-    /**
-     * Set a drawable to draw in the insets area for the status bar.
-     * Note that this will only be activated if this DrawerLayout fitsSystemWindows.
-     *
-     * @param bg Background drawable to draw behind the status bar
-     */
     public void setStatusBarBackground(Drawable bg) {
         mStatusBarBackground = bg;
         invalidate();
     }
 
-    /**
-     * Gets the drawable used to draw in the insets area for the status bar.
-     *
-     * @return The status bar background drawable, or null if none set
-     */
     public Drawable getStatusBarBackgroundDrawable() {
         return mStatusBarBackground;
     }
 
-    /**
-     * Set a drawable to draw in the insets area for the status bar.
-     * Note that this will only be activated if this DrawerLayout fitsSystemWindows.
-     *
-     * @param resId Resource id of a background drawable to draw behind the status bar
-     */
     public void setStatusBarBackground(int resId) {
         mStatusBarBackground = resId != 0 ? ContextCompat.getDrawable(getContext(), resId) : null;
         invalidate();
     }
 
-    /**
-     * Set a drawable to draw in the insets area for the status bar.
-     * Note that this will only be activated if this DrawerLayout fitsSystemWindows.
-     *
-     * @param color Color to use as a background drawable to draw behind the status bar
-     *              in 0xAARRGGBB format.
-     */
     public void setStatusBarBackgroundColor(@ColorInt int color) {
         mStatusBarBackground = new ColorDrawable(color);
         invalidate();
@@ -1426,11 +983,11 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         final int absGravity = GravityCompat.getAbsoluteGravity(gravity,
                 ViewCompat.getLayoutDirection(child));
         if ((absGravity & Gravity.LEFT) != 0) {
-            // This child is a left-edge drawer
+            
             return true;
         }
         if ((absGravity & Gravity.RIGHT) != 0) {
-            // This child is a right-edge drawer
+            
             return true;
         }
         return false;
@@ -1440,7 +997,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
     public boolean onInterceptTouchEvent(MotionEvent ev) {
         final int action = MotionEventCompat.getActionMasked(ev);
 
-        // "|" used deliberately here; both methods should be invoked.
         final boolean interceptForDrag = mLeftDragger.shouldInterceptTouchEvent(ev) |
                 mRightDragger.shouldInterceptTouchEvent(ev);
 
@@ -1464,7 +1020,7 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
             }
 
             case MotionEvent.ACTION_MOVE: {
-                // If we cross the touch slop, don't perform the delayed peek for an edge touch.
+                
                 if (mLeftDragger.checkTouchSlop(ViewDragHelper.DIRECTION_ALL)) {
                     mLeftCallback.removeCallbacks();
                     mRightCallback.removeCallbacks();
@@ -1512,7 +1068,7 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
                     final float dy = y - mInitialMotionY;
                     final int slop = mLeftDragger.getTouchSlop();
                     if (dx * dx + dy * dy < slop * slop) {
-                        // Taps close a dimmed open drawer but only if it isn't locked open.
+                        
                         final View openDrawer = findOpenDrawer();
                         if (openDrawer != null) {
                             peekingOnly = getDrawerLockMode(openDrawer) == LOCK_MODE_LOCKED_OPEN;
@@ -1539,7 +1095,7 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         if (CHILDREN_DISALLOW_INTERCEPT ||
                 (!mLeftDragger.isEdgeTouched(ViewDragHelper.EDGE_LEFT) &&
                         !mRightDragger.isEdgeTouched(ViewDragHelper.EDGE_RIGHT))) {
-            // If we have an edge touch we want to skip this and track it for later instead.
+            
             super.requestDisallowInterceptTouchEvent(disallowIntercept);
         }
         mDisallowInterceptRequested = disallowIntercept;
@@ -1548,9 +1104,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         }
     }
 
-    /**
-     * Close all currently open drawer views by animating them out of view.
-     */
     public void closeDrawers() {
         closeDrawers(false);
     }
@@ -1587,11 +1140,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         }
     }
 
-    /**
-     * Open the specified drawer view by animating it into view.
-     *
-     * @param drawerView Drawer view to open
-     */
     public void openDrawer(View drawerView) {
         if (!isDrawerView(drawerView)) {
             throw new IllegalArgumentException("View " + drawerView + " is not a sliding drawer");
@@ -1616,12 +1164,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         invalidate();
     }
 
-    /**
-     * Open the specified drawer by animating it out of view.
-     *
-     * @param gravity Gravity.LEFT to move the left drawer or Gravity.RIGHT for the right.
-     *                GravityCompat.START or GravityCompat.END may also be used.
-     */
     public void openDrawer(@EdgeGravity int gravity) {
         final View drawerView = findDrawerWithGravity(gravity);
         if (drawerView == null) {
@@ -1631,11 +1173,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         openDrawer(drawerView);
     }
 
-    /**
-     * Close the specified drawer view by animating it into view.
-     *
-     * @param drawerView Drawer view to close
-     */
     public void closeDrawer(View drawerView) {
         if (!isDrawerView(drawerView)) {
             throw new IllegalArgumentException("View " + drawerView + " is not a sliding drawer");
@@ -1658,12 +1195,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         invalidate();
     }
 
-    /**
-     * Close the specified drawer by animating it out of view.
-     *
-     * @param gravity Gravity.LEFT to move the left drawer or Gravity.RIGHT for the right.
-     *                GravityCompat.START or GravityCompat.END may also be used.
-     */
     public void closeDrawer(@EdgeGravity int gravity) {
         final View drawerView = findDrawerWithGravity(gravity);
         if (drawerView == null) {
@@ -1673,16 +1204,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         closeDrawer(drawerView);
     }
 
-    /**
-     * Check if the given drawer view is currently in an open state.
-     * To be considered "open" the drawer must have settled into its fully
-     * visible state. To check for partial visibility use
-     * {@link #isDrawerVisible(android.view.View)}.
-     *
-     * @param drawer Drawer view to check
-     * @return true if the given drawer view is in an open state
-     * @see #isDrawerVisible(android.view.View)
-     */
     public boolean isDrawerOpen(View drawer) {
         if (!isDrawerView(drawer)) {
             throw new IllegalArgumentException("View " + drawer + " is not a drawer");
@@ -1691,15 +1212,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         return (drawerLp.openState & LayoutParams.FLAG_IS_OPENED) == 1;
     }
 
-    /**
-     * Check if the given drawer view is currently in an open state.
-     * To be considered "open" the drawer must have settled into its fully
-     * visible state. If there is no drawer with the given gravity this method
-     * will return false.
-     *
-     * @param drawerGravity Gravity of the drawer to check
-     * @return true if the given drawer view is in an open state
-     */
     public boolean isDrawerOpen(@EdgeGravity int drawerGravity) {
         final View drawerView = findDrawerWithGravity(drawerGravity);
         if (drawerView != null) {
@@ -1708,14 +1220,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         return false;
     }
 
-    /**
-     * Check if a given drawer view is currently visible on-screen. The drawer
-     * may be only peeking onto the screen, fully extended, or anywhere inbetween.
-     *
-     * @param drawer Drawer view to check
-     * @return true if the given drawer is visible on-screen
-     * @see #isDrawerOpen(android.view.View)
-     */
     public boolean isDrawerVisible(View drawer) {
         if (!isDrawerView(drawer)) {
             throw new IllegalArgumentException("View " + drawer + " is not a drawer");
@@ -1723,14 +1227,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         return ((LayoutParams) drawer.getLayoutParams()).onScreen > 0;
     }
 
-    /**
-     * Check if a given drawer view is currently visible on-screen. The drawer
-     * may be only peeking onto the screen, fully extended, or anywhere in between.
-     * If there is no drawer with the given gravity this method will return false.
-     *
-     * @param drawerGravity Gravity of the drawer to check
-     * @return true if the given drawer is visible on-screen
-     */
     public boolean isDrawerVisible(@EdgeGravity int drawerGravity) {
         final View drawerView = findDrawerWithGravity(drawerGravity);
         if (drawerView != null) {
@@ -1780,8 +1276,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
             return;
         }
 
-        // Only the views in the open drawers are focusables. Add normal child views when
-        // no drawers are opened.
         final int childCount = getChildCount();
         boolean isDrawerOpen = false;
         for (int i = 0; i < childCount; i++) {
@@ -1825,7 +1319,7 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
     }
 
     void cancelChildViewTouch() {
-        // Cancel child touches
+        
         if (!mChildrenCanceledTouch) {
             final long now = SystemClock.uptimeMillis();
             final MotionEvent cancelEvent = MotionEvent.obtain(now, now,
@@ -1900,13 +1394,12 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
         for (int i = 0; i < childCount; i++) {
             final View child = getChildAt(i);
             LayoutParams lp = (LayoutParams) child.getLayoutParams();
-            // Is the current child fully opened (that is, not closing)?
+            
             boolean isOpenedAndNotClosing = (lp.openState == LayoutParams.FLAG_IS_OPENED);
-            // Is the current child opening?
+            
             boolean isClosedAndOpening = (lp.openState == LayoutParams.FLAG_IS_OPENING);
             if (isOpenedAndNotClosing || isClosedAndOpening) {
-                // If one of the conditions above holds, save the child's gravity
-                // so that we open that child during state restore.
+
                 ss.openDrawerGravity = lp.gravity;
                 break;
             }
@@ -1926,39 +1419,28 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
 
         final View openDrawer = findOpenDrawer();
         if (openDrawer != null || isDrawerView(child)) {
-            // A drawer is already open or the new view is a drawer, so the
-            // new view should start out hidden.
+
             ViewCompat.setImportantForAccessibility(child,
                     ViewCompat.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         } else {
-            // Otherwise this is a content view and no drawer is open, so the
-            // new view should start out visible.
+
             ViewCompat.setImportantForAccessibility(child,
                     ViewCompat.IMPORTANT_FOR_ACCESSIBILITY_YES);
         }
 
-        // We only need a delegate here if the framework doesn't understand
-        // NO_HIDE_DESCENDANTS importance.
         if (!CAN_HIDE_DESCENDANTS) {
             ViewCompat.setAccessibilityDelegate(child, mChildAccessibilityDelegate);
         }
     }
 
     private static boolean includeChildForAccessibility(View child) {
-        // If the child is not important for accessibility we make
-        // sure this hides the entire subtree rooted at it as the
-        // IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDATS is not
-        // supported on older platforms but we want to hide the entire
-        // content and not opened drawers if a drawer is opened.
+
         return ViewCompat.getImportantForAccessibility(child)
                 != ViewCompat.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
                 && ViewCompat.getImportantForAccessibility(child)
                 != ViewCompat.IMPORTANT_FOR_ACCESSIBILITY_NO;
     }
 
-    /**
-     * State persisted across instances
-     */
     protected static class SavedState extends BaseSavedState {
         int openDrawerGravity = Gravity.NO_GRAVITY;
         @LockMode int lockModeLeft;
@@ -2027,8 +1509,7 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
 
         @Override
         public boolean tryCaptureView(View child, int pointerId) {
-            // Only capture views where the gravity matches what we're looking for.
-            // This lets us use two ViewDragHelpers, one for each side drawer.
+
             return isDrawerView(child) && checkDrawerViewAbsoluteGravity(child, mAbsGravity)
                     && getDrawerLockMode(child) == LOCK_MODE_UNLOCKED;
         }
@@ -2043,7 +1524,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
             float offset;
             final int childWidth = changedView.getWidth();
 
-            // This reverses the positioning shown in onLayout.
             if (checkDrawerViewAbsoluteGravity(changedView, Gravity.LEFT)) {
                 offset = (float) (childWidth + left) / childWidth;
             } else {
@@ -2073,8 +1553,7 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
 
         @Override
         public void onViewReleased(View releasedChild, float xvel, float yvel) {
-            // Offset is how open the drawer is, therefore left/right values
-            // are reversed from one another.
+
             final float offset = getDrawerViewOffset(releasedChild);
             final int childWidth = releasedChild.getWidth();
 
@@ -2107,7 +1586,7 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
                 toCapture = findDrawerWithGravity(Gravity.RIGHT);
                 childLeft = getWidth() - peekDistance;
             }
-            // Only peek if it would mean making the drawer more visible and the drawer isn't locked
+            
             if (toCapture != null && ((leftEdge && toCapture.getLeft() < childLeft) ||
                     (!leftEdge && toCapture.getLeft() > childLeft)) &&
                     getDrawerLockMode(toCapture) == LOCK_MODE_UNLOCKED) {
@@ -2218,8 +1697,7 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
             if (CAN_HIDE_DESCENDANTS) {
                 super.onInitializeAccessibilityNodeInfo(host, info);
             } else {
-                // Obtain a node for the host, then manually generate the list
-                // of children to only include non-obscured views.
+
                 final AccessibilityNodeInfoCompat superNode =
                         AccessibilityNodeInfoCompat.obtain(info);
                 super.onInitializeAccessibilityNodeInfo(host, superNode);
@@ -2237,9 +1715,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
 
             info.setClassName(DrawerLayout.class.getName());
 
-            // This view reports itself as focusable so that it can intercept
-            // the back button, but we should prevent this view from reporting
-            // itself as focusable to accessibility services.
             info.setFocusable(false);
             info.setFocused(false);
             info.removeAction(AccessibilityActionCompat.ACTION_FOCUS);
@@ -2255,11 +1730,7 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
 
         @Override
         public boolean dispatchPopulateAccessibilityEvent(View host, AccessibilityEvent event) {
-            // Special case to handle window state change events. As far as
-            // accessibility services are concerned, state changes from
-            // DrawerLayout invalidate the entire contents of the screen (like
-            // an Activity or Dialog) and they should announce the title of the
-            // new content.
+
             if (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
                 final List<CharSequence> eventText = event.getText();
                 final View visibleDrawer = findVisibleDrawer();
@@ -2296,11 +1767,6 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
             }
         }
 
-        /**
-         * This should really be in AccessibilityNodeInfoCompat, but there unfortunately
-         * seem to be a few elements that are not easily cloneable using the underlying API.
-         * Leave it private here as it's not general-purpose useful.
-         */
         private void copyNodeInfoNoChildren(AccessibilityNodeInfoCompat dest,
                                             AccessibilityNodeInfoCompat src) {
             final Rect rect = mTmpRect;
@@ -2335,9 +1801,7 @@ public class TranslucentDrawerLayout extends ViewGroup implements DrawerLayoutIm
             super.onInitializeAccessibilityNodeInfo(child, info);
 
             if (!includeChildForAccessibility(child)) {
-                // If we are ignoring the sub-tree rooted at the child,
-                // break the connection to the rest of the node tree.
-                // For details refer to includeChildForAccessibility.
+
                 info.setParent(null);
             }
         }

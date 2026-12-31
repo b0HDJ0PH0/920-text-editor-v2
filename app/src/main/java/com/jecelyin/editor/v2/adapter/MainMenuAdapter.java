@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.editor.v2.adapter;
 
 import android.content.Context;
@@ -38,9 +20,6 @@ import com.jecelyin.editor.v2.view.menu.MenuItemInfo;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class MainMenuAdapter extends RecyclerView.Adapter {
     private static final int ITEM_TYPE_GROUP = 1;
     private final List<MenuItemInfo> menuItems;
@@ -56,7 +35,7 @@ public class MainMenuAdapter extends RecyclerView.Adapter {
 
         for (MenuGroup group : groups) {
             if(group.getNameResId() == 0)
-                continue; //top group
+                continue; 
             menuItems.add(new MenuItemInfo(group, 0, Command.CommandEnum.NONE, 0, 0));
             menuItems.addAll(menuFactory.getMenuItemsWithoutToolbarMenu(group));
         }
@@ -116,12 +95,6 @@ public class MainMenuAdapter extends RecyclerView.Adapter {
         return menuItems == null ? 0 : menuItems.size();
     }
 
-    /**
-     * This class contains all butterknife-injected Views & Layouts from layout file 'main_menu_item.xml'
-     * for easy to all layout elements.
-     *
-     * @author ButterKnifeZelezny, plugin for Android Studio by Avast Developers (http://github.com/avast)
-     */
     static class ItemViewHolder extends RecyclerView.ViewHolder {
         TextView mTextView;
         CheckableImageView mCheckBox;
@@ -133,12 +106,6 @@ public class MainMenuAdapter extends RecyclerView.Adapter {
         }
     }
 
-    /**
-     * This class contains all butterknife-injected Views & Layouts from layout file 'main_menu_group.xml'
-     * for easy to all layout elements.
-     *
-     * @author ButterKnifeZelezny, plugin for Android Studio by Avast Developers (http://github.com/avast)
-     */
     static class GroupViewHolder extends RecyclerView.ViewHolder {
         TextView mNameTextView;
 

@@ -25,10 +25,6 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-
-/**
- * @author https://github.com/drippel/JavaGrep
- */
 public class ExtGrep implements Parcelable {
 
     final List<String> includeFilePatterns = new ArrayList<String>();
@@ -73,14 +69,11 @@ public class ExtGrep implements Parcelable {
 
     private void printMessage(final String msg) {
 
-//        if (!quiet) {
-//            System.out.println(msg);
-//        }
     }
 
     private List<Result> grepFiles() {
         ArrayList<Result> results = new ArrayList<Result>();
-        // at this point the list was expanded into file names
+        
         for (final File f : filesToProcess) {
             if (!f.exists() || !f.canRead())
                 continue;
@@ -115,7 +108,7 @@ public class ExtGrep implements Parcelable {
                 }
 
             } catch (IOException e) {
-                // TODO Auto-generated catch block
+                
                 e.printStackTrace();
             }
         }
@@ -148,75 +141,7 @@ public class ExtGrep implements Parcelable {
             result.matchEnd = end - start;
         }
         return result;
-//        if( quiet || printFilesWithoutMatch || printCountOnly ) {
-//            return;
-//        }
 
-        /*
-         * if( ( beforeContext() > 0 ) || ( afterContext() > 0 ) ) {
-         * System.out.println( "--" );
-         * }
-         */
-
-//        if( beforeContext > 0 ) {
-//            for( String bc : beforeContextLines ) {
-//                String s = new String( bc );
-//                if( filesToProcess.size() > 1 ) {
-//                    try {
-//                        s = file.getCanonicalPath() + "-" + s;
-//                    }
-//                    catch( IOException ioe ) {}
-//                }
-//                System.out.println( s );
-//            }
-//        }
-//
-//        String msg = "";
-//        if( printFileNamesOnly() ) {
-//            try {
-//                System.out.println( String.format( "%1$s", file.getCanonicalPath() ) );
-//            }
-//            catch( IOException ioe ) {
-//                // TODO:
-//            }
-//            return;
-//        }
-//
-//        if( printFileName ) {
-//            try {
-//                msg += file.getCanonicalPath() + ":";
-//            }
-//            catch( IOException ioe ) {}
-//        }
-//
-//        if( printLineNumber ) {
-//            msg += lineNumber + ":";
-//        }
-//
-//        if( printByteOffset ) {
-//            msg += byteOffset + ":";
-//        }
-//
-//        msg = msg.length() > 1 ? msg + "    " + line : line;
-//
-//        System.out.println( msg );
-//
-//        if( afterContext > 0 ) {
-//            for( String ac : afterContextLines ) {
-//                String s = new String( ac );
-//                if( filesToProcess.size() > 1 ) {
-//                    try {
-//                        s = file.getCanonicalPath() + "-" + s;
-//                    }
-//                    catch( IOException ioe ) {}
-//                }
-//                System.out.println( s );
-//            }
-//        }
-//
-//        if( ( beforeContext > 0 ) || ( afterContext > 0 ) ) {
-//            System.out.println( "--" );
-//        }
     }
 
     public void verifyFileList() {
@@ -268,59 +193,11 @@ public class ExtGrep implements Parcelable {
 
     void readRegexFromFile(final String... fnames) {
 
-//        for( String fname : fnames ) {
-//
-//            File file = new File( fname );
-//            if( file.exists() && file.isFile() ) {
-//
-//                try {
-//
-//                    regexes.addAll( FileUtils.readLines( file ) );
-//                }
-//                catch( IOException io ) {
-//                    // TODO - what to do here
-//                }
-//
-//            }
-//        }
-
-
     }
 
     void readLongRegexFromFile(final String[] fnames) {
 
-//        for( String fname : fnames ) {
-//
-//            File file = new File( fname );
-//            if( file.exists() && file.isFile() ) {
-//
-//                try {
-//                    regexes.add( FileUtils.readFileToString( file ) );
-//                }
-//                catch( IOException io ) {
-//                    // TODO - what to do here
-//                }
-//
-//            }
-//        }
-
     }
-
-
-//    public static Predicate wildcardMatcher( final File file ) {
-//
-//        return new Predicate() {
-//
-//            @Override
-//            public boolean evaluate( final Object object ) {
-//
-//                String pattern = (String)object;
-//                String nm = FilenameUtils.getName( file.getName() );
-//                return FilenameUtils.wildcardMatch( nm, pattern );
-//            }
-//
-//        };
-//    }
 
     private void reset() {
 
@@ -337,32 +214,15 @@ public class ExtGrep implements Parcelable {
             return true;
         }
 
-//        if( CollectionUtils.exists( includeFilePatterns, wildcardMatcher( f ) ) ) {
-//            return true;
-//        }
-
         return false;
     }
 
     public boolean excludeFile(final File f) {
 
-//        if( !useExclude ) {
-//            return false;
-//        }
-//
-//        if( CollectionUtils.exists( excludeFilePatterns, wildcardMatcher( f ) ) ) {
-//            return true;
-//        }
-
-//        return IOUtils.isBinaryFile(f); //对中文有误杀
         return false;
     }
 
     private boolean excludeDir(final File f) {
-
-//        if( CollectionUtils.exists( excludeDirPatterns, wildcardMatcher( f ) ) ) {
-//            return true;
-//        }
 
         return false;
     }
@@ -384,7 +244,7 @@ public class ExtGrep implements Parcelable {
     public void replaceAll(Editable text, String replaceText) {
         Matcher m = grepPattern.matcher(text);
         ArrayList<Integer> array = new ArrayList<>();
-        // 从头开始搜索获取所有位置
+        
         while (m.find()) {
             array.add(m.start());
             array.add(m.end());
@@ -435,7 +295,6 @@ public class ExtGrep implements Parcelable {
             }
         }
 
-        // This seemingly stupid piece of code reproduces a JDK bug.
         if (escape) {
             throw new ArrayIndexOutOfBoundsException(replaceText.length());
         }
@@ -477,18 +336,18 @@ public class ExtGrep implements Parcelable {
                     if (printMatchOnly) {
                         match = m.group();
                     }
-//                    printMatch(file, match, lineNumber, count, (byteOffset + m.start()), beforeContextLines,
+
                     results.add(printMatch(file, match, lineNumber, byteOffset + m.start(), byteOffset + m.end(), m.start(), beforeContextLines,
                             afterContextLines));
                     if (printFileNameOnly) {
                         return null;
                     }
-                    //
+                    
                 } else if ((m == null) && invertMatch) {
                     count++;
                     results.add(printMatch(file, line, lineNumber, byteOffset, byteOffset, byteOffset, beforeContextLines,
                             afterContextLines));
-                    // TODO: this has a slightly different meaning
+                    
                     if (printFileNameOnly) {
                         return null;
                     }
@@ -499,7 +358,7 @@ public class ExtGrep implements Parcelable {
                 }
 
                 byteOffset += line.length();
-                byteOffset += 1; // TODO: end of line char - what about DOS/Win32?
+                byteOffset += 1; 
 
                 beforeContextLines.add(line);
                 if (beforeContextLines.size() > beforeContext) {
@@ -518,7 +377,7 @@ public class ExtGrep implements Parcelable {
         }
 
         if (count == 0) {
-            // no matches in file
+            
             if (printFilesWithoutMatch) {
                 printMessage(file.getName());
             }
@@ -555,7 +414,6 @@ public class ExtGrep implements Parcelable {
                     if (index <= 0)
                         index = line.length();
 
-                    // 从头开始搜索获取所有位置
                     while (m.find()) {
                         if (m.end() >= index) {
                             break;
@@ -603,7 +461,6 @@ public class ExtGrep implements Parcelable {
 
     private void compilePattern() {
 
-//        int flags = Pattern.COMMENTS;
         int flags = 0;
 
         String pattern = regex;
@@ -612,14 +469,12 @@ public class ExtGrep implements Parcelable {
             flags |= Pattern.CASE_INSENSITIVE;
         }
 
-        // we are ignoring line-regex if both are supplied
         if (wordRegex) {
-            // poor mans way to do it
+            
             pattern = "\\b" + pattern + "\\b";
         } else {
             if (lineRegex) {
 
-                // poor mans way to do it
                 pattern = "^" + pattern + "$";
             }
         }

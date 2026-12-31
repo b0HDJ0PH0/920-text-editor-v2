@@ -1,197 +1,179 @@
-
 package com.jecelyin.common.github;
 
-/**
- * GitHub constants
- */
 public interface IGitHubConstants {
 
     String REPO_USER = "jecelyin";
     String REPO_NAME = "920-text-editor-v2";
 
     String AUTH_CLIENT_ID = "42ffe865eeb145739aeb";
-    /** */
-    String AUTH_TOKEN = "token"; //$NON-NLS-1$
+    
+    String AUTH_TOKEN = "token"; 
 
-    /** */
-    String CHARSET_UTF8 = "UTF-8"; //$NON-NLS-1$
-    /** */
-    String CHARSET_ISO_8859_1 = "ISO-8859-1"; //$NON-NLS-1$
-    /** */
-    String CONTENT_TYPE_JSON = "application/json"; //$NON-NLS-1$
+    String CHARSET_UTF8 = "UTF-8"; 
+    
+    String CHARSET_ISO_8859_1 = "ISO-8859-1"; 
+    
+    String CONTENT_TYPE_JSON = "application/json"; 
 
-    /** */
-    String DATE_FORMAT = "yyyy-MM-dd'T'HH:mm:ss'Z'"; //$NON-NLS-1$
-    /** */
-    String DATE_FORMAT_V2_1 = "yyyy/MM/dd HH:mm:ss Z"; //$NON-NLS-1$
-    /** */
-    String DATE_FORMAT_V2_2 = "yyyy-MM-dd'T'HH:mm:ss"; //$NON-NLS-1$
+    String DATE_FORMAT = "yyyy-MM-dd'T'HH:mm:ss'Z'"; 
+    
+    String DATE_FORMAT_V2_1 = "yyyy/MM/dd HH:mm:ss Z"; 
+    
+    String DATE_FORMAT_V2_2 = "yyyy-MM-dd'T'HH:mm:ss"; 
 
-    /** */
-    String HEADER_LINK = "Link"; //$NON-NLS-1$
-    /** */
-    String HEADER_NEXT = "X-Next"; //$NON-NLS-1$
-    /** */
-    String HEADER_LAST = "X-Last"; //$NON-NLS-1$
+    String HEADER_LINK = "Link"; 
+    
+    String HEADER_NEXT = "X-Next"; 
+    
+    String HEADER_LAST = "X-Last"; 
 
-    /** */
-    String HOST_API = "api.github.com"; //$NON-NLS-1$
-    /** */
-    String HOST_DEFAULT = "github.com"; //$NON-NLS-1$
-    /** */
-    String HOST_GISTS = "gist.github.com"; //$NON-NLS-1$
+    String HOST_API = "api.github.com"; 
+    
+    String HOST_DEFAULT = "github.com"; 
+    
+    String HOST_GISTS = "gist.github.com"; 
 
-    /** */
-    String META_REL = "rel"; //$NON-NLS-1$
-    /** */
-    String META_LAST = "last"; //$NON-NLS-1$
-    /** */
-    String META_NEXT = "next"; //$NON-NLS-1$
-    /** */
-    String META_FIRST = "first"; //$NON-NLS-1$
-    /** */
-    String META_PREV = "prev"; //$NON-NLS-1$
+    String META_REL = "rel"; 
+    
+    String META_LAST = "last"; 
+    
+    String META_NEXT = "next"; 
+    
+    String META_FIRST = "first"; 
+    
+    String META_PREV = "prev"; 
 
-    /** */
-    String PARAM_LANGUAGE = "language"; //$NON-NLS-1$
-    /** */
-    String PARAM_PAGE = "page"; //$NON-NLS-1$
-    /** */
-    String PARAM_PER_PAGE = "per_page"; //$NON-NLS-1$
-    /** */
-    String PARAM_START_PAGE = "start_page"; //$NON-NLS-1$
+    String PARAM_LANGUAGE = "language"; 
+    
+    String PARAM_PAGE = "page"; 
+    
+    String PARAM_PER_PAGE = "per_page"; 
+    
+    String PARAM_START_PAGE = "start_page"; 
 
-    /** */
-    String PROTOCOL_HTTPS = "https"; //$NON-NLS-1$
+    String PROTOCOL_HTTPS = "https"; 
 
-    /** */
-    String SCHEME_OAUTH2 = "oauth2"; //$NON-NLS-1$
+    String SCHEME_OAUTH2 = "oauth2"; 
 
-    /** */
-    String SEGMENT_AUTHORIZATIONS = "/authorizations"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_BLOBS = "/blobs"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_BRANCHES = "/branches"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_COLLABORATORS = "/collaborators"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_COMMENTS = "/comments"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_CONTENTS = "/contents"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_CONTRIBUTORS = "/contributors"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_COMMITS = "/commits"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_COMPARE = "/compare"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_CREATE = "/create"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_DOWNLOADS = "/downloads"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_EMAILS = "/emails"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_EVENTS = "/events"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_FILES = "/files"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_FOLLOWERS = "/followers"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_FOLLOWING = "/following"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_FORK = "/fork"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_FORKS = "/forks"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_GISTS = "/gists"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_GIT = "/git"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_HOOKS = "/hooks"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_ISSUES = "/issues"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_RELEASES = "/releases"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_KEYS = "/keys"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_LABELS = "/labels"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_LEGACY = "/legacy"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_LANGUAGES = "/languages"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_MARKDOWN = "/markdown"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_MEMBERS = "/members"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_MERGE = "/merge"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_MILESTONES = "/milestones"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_NETWORKS = "/networks"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_ORGANIZATIONS = "/organizations"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_MEMBERSHIPS = "/memberships"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_ORGS = "/orgs"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_PUBLIC = "/public"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_PUBLIC_MEMBERS = "/public_members"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_PULLS = "/pulls"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_README = "/readme"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_RECEIVED_EVENTS = "/received_events"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_REFS = "/refs"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_REPOS = "/repos"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_REPOSITORIES = "/repositories"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_SEARCH = "/search"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_SHOW = "/show"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_STAR = "/star"; //$NON-NLS-1$
-    /**
-     * @since 4.2
-     */
-    String SEGMENT_STARGAZERS = "/stargazers"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_STARRED = "/starred"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_STATUSES = "/statuses"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_TAGS = "/tags"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_TEAMS = "/teams"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_TEST = "/test"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_TREES = "/trees"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_USER = "/user"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_USERS = "/users"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_WATCHED = "/watched"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_WATCHERS = "/watchers"; //$NON-NLS-1$
-    /** */
-    String SEGMENT_V3_API = "/api/v3"; //$NON-NLS-1$
+    String SEGMENT_AUTHORIZATIONS = "/authorizations"; 
+    
+    String SEGMENT_BLOBS = "/blobs"; 
+    
+    String SEGMENT_BRANCHES = "/branches"; 
+    
+    String SEGMENT_COLLABORATORS = "/collaborators"; 
+    
+    String SEGMENT_COMMENTS = "/comments"; 
+    
+    String SEGMENT_CONTENTS = "/contents"; 
+    
+    String SEGMENT_CONTRIBUTORS = "/contributors"; 
+    
+    String SEGMENT_COMMITS = "/commits"; 
+    
+    String SEGMENT_COMPARE = "/compare"; 
+    
+    String SEGMENT_CREATE = "/create"; 
+    
+    String SEGMENT_DOWNLOADS = "/downloads"; 
+    
+    String SEGMENT_EMAILS = "/emails"; 
+    
+    String SEGMENT_EVENTS = "/events"; 
+    
+    String SEGMENT_FILES = "/files"; 
+    
+    String SEGMENT_FOLLOWERS = "/followers"; 
+    
+    String SEGMENT_FOLLOWING = "/following"; 
+    
+    String SEGMENT_FORK = "/fork"; 
+    
+    String SEGMENT_FORKS = "/forks"; 
+    
+    String SEGMENT_GISTS = "/gists"; 
+    
+    String SEGMENT_GIT = "/git"; 
+    
+    String SEGMENT_HOOKS = "/hooks"; 
+    
+    String SEGMENT_ISSUES = "/issues"; 
+    
+    String SEGMENT_RELEASES = "/releases"; 
+    
+    String SEGMENT_KEYS = "/keys"; 
+    
+    String SEGMENT_LABELS = "/labels"; 
+    
+    String SEGMENT_LEGACY = "/legacy"; 
+    
+    String SEGMENT_LANGUAGES = "/languages"; 
+    
+    String SEGMENT_MARKDOWN = "/markdown"; 
+    
+    String SEGMENT_MEMBERS = "/members"; 
+    
+    String SEGMENT_MERGE = "/merge"; 
+    
+    String SEGMENT_MILESTONES = "/milestones"; 
+    
+    String SEGMENT_NETWORKS = "/networks"; 
+    
+    String SEGMENT_ORGANIZATIONS = "/organizations"; 
+    
+    String SEGMENT_MEMBERSHIPS = "/memberships"; 
+    
+    String SEGMENT_ORGS = "/orgs"; 
+    
+    String SEGMENT_PUBLIC = "/public"; 
+    
+    String SEGMENT_PUBLIC_MEMBERS = "/public_members"; 
+    
+    String SEGMENT_PULLS = "/pulls"; 
+    
+    String SEGMENT_README = "/readme"; 
+    
+    String SEGMENT_RECEIVED_EVENTS = "/received_events"; 
+    
+    String SEGMENT_REFS = "/refs"; 
+    
+    String SEGMENT_REPOS = "/repos"; 
+    
+    String SEGMENT_REPOSITORIES = "/repositories"; 
+    
+    String SEGMENT_SEARCH = "/search"; 
+    
+    String SEGMENT_SHOW = "/show"; 
+    
+    String SEGMENT_STAR = "/star"; 
+    
+    String SEGMENT_STARGAZERS = "/stargazers"; 
+    
+    String SEGMENT_STARRED = "/starred"; 
+    
+    String SEGMENT_STATUSES = "/statuses"; 
+    
+    String SEGMENT_TAGS = "/tags"; 
+    
+    String SEGMENT_TEAMS = "/teams"; 
+    
+    String SEGMENT_TEST = "/test"; 
+    
+    String SEGMENT_TREES = "/trees"; 
+    
+    String SEGMENT_USER = "/user"; 
+    
+    String SEGMENT_USERS = "/users"; 
+    
+    String SEGMENT_WATCHED = "/watched"; 
+    
+    String SEGMENT_WATCHERS = "/watchers"; 
+    
+    String SEGMENT_V3_API = "/api/v3"; 
 
-    /** */
-    String SUBDOMAIN_API = "api"; //$NON-NLS-1$
+    String SUBDOMAIN_API = "api"; 
 
-    /** */
-    String SUFFIX_GIT = ".git"; //$NON-NLS-1$
+    String SUFFIX_GIT = ".git"; 
 
-    /** */
-    String URL_API = PROTOCOL_HTTPS + "://" + HOST_API; //$NON-NLS-1$
+    String URL_API = PROTOCOL_HTTPS + "://" + HOST_API; 
 }

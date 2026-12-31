@@ -1,54 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
 <merge xmlns:android="http://schemas.android.com/apk/res/android">
-
     <android.support.design.widget.NavigationView
         android:id="@+id/tabNavView"
         android:fitsSystemWindows="false"
-        android:layout_width="wrap_content"
+        android:background="?attr/uiPanelBg"
+        android:layout_width="270dp"
         android:layout_height="match_parent"
         android:layout_gravity="start|left">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:background="?attr/uiPanelBg"
             android:orientation="vertical">
 
-            <RelativeLayout
-                android:orientation="horizontal"
-                android:background="?attr/colorPrimaryDark"
-                android:translationZ="3dp"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="70dp">
+                android:layout_height="wrap_content"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:paddingTop="38dp"
+                android:paddingBottom="16dp"
+                android:gravity="center_vertical"
+                android:background="?attr/uiCardBg"
+                android:orientation="horizontal">
+
                 <TextView
                     android:id="@+id/appNameTextView"
-                    android:textSize="18sp"
-                    android:textColor="#fff"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentBottom="true"
-                    android:layout_marginStart="15dp"
-                    android:layout_marginBottom="15dp"
-                    android:text="@string/app_name" />
+                    android:layout_weight="1"
+                    android:text="@string/app_name"
+                    android:textColor="?attr/uiTextPrimary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/versionTextView"
-                    android:layout_toEndOf="@id/appNameTextView"
-                    android:text="16.1.1"
-                    android:textColor="#fff"
-                    android:layout_marginStart="10dp"
-                    android:layout_marginBottom="15dp"
-                    android:layout_alignParentBottom="true"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp"
+                    android:background="@drawable/bg_version_badge"
+                    android:text="v2.3"
+                    android:textColor="#38BDF8"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
-            </RelativeLayout>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="?attr/uiCardStroke" />
 
             <android.support.v7.widget.RecyclerView
                 android:id="@+id/tabRecyclerView"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:clipToPadding="false"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
         </LinearLayout>
-
     </android.support.design.widget.NavigationView>
-
 </merge>

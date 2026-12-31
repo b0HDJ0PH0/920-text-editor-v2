@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.common.utils;
 
 import android.text.TextUtils;
@@ -25,26 +7,17 @@ import java.net.URLEncoder;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
-/**
- * String工具类
- */
 public class StringUtils {
 
     public static boolean isEmpty(String input) {
         return TextUtils.isEmpty(input);
     }
 
-    /**
-     * 不能使用 {@link MessageDigest#isEqual} 因为像华为emui 2.3这个函数不能正确比较
-     * @param digesta
-     * @param digestb
-     * @return
-     */
     public static boolean isEqual(byte[] digesta, byte[] digestb) {
         if (digesta.length != digestb.length) {
             return false;
         }
-        // Perform a constant time comparison to avoid timing attacks.
+        
         int v = 0;
         for (int i = 0; i < digesta.length; i++) {
             v |= (digesta[i] ^ digestb[i]);
@@ -52,9 +25,6 @@ public class StringUtils {
         return v == 0;
     }
 
-    /**
-     * 检测变量的值是否为一个整型数据；
-     */
     public final static boolean isInt(String value) {
         if (isEmpty(value))
             return false;
@@ -68,9 +38,6 @@ public class StringUtils {
         return true;
     }
 
-    /**
-     * 判断变量的值是否为double类型
-     */
     public final static boolean isDouble(String value) {
         if (isEmpty(value))
             return false;
@@ -81,9 +48,7 @@ public class StringUtils {
         }
         return true;
     }
-    /**
-     * 解析一个字符串为整数；
-     */
+    
     public final static int toInt(String value) {
         return toInt(value, 0);
     }
@@ -96,9 +61,6 @@ public class StringUtils {
         }
     }
 
-    /**
-     * 解析一个字符串为double
-     */
     public final static double toDouble(String value) {
         return toDouble(value, 0);
     }
@@ -109,9 +71,6 @@ public class StringUtils {
         return defaultValue;
     }
 
-    /**
-     * 解析一个字符串为float
-     */
     public static float toFloat(String value) {
         return toFloat(value, 0);
     }
@@ -124,12 +83,6 @@ public class StringUtils {
         }
     }
 
-    /**
-     * 对象转整数
-     *
-     * @param obj
-     * @return 转换异常返回 0
-     */
     public static long toLong(String obj) {
         try {
             return Long.parseLong(obj);
@@ -138,12 +91,6 @@ public class StringUtils {
         return 0;
     }
 
-    /**
-     * 字符串转布尔值
-     *
-     * @param b
-     * @return 转换异常返回 false
-     */
     public static boolean toBool(String b) {
         try {
             return Boolean.parseBoolean(b);
@@ -152,11 +99,6 @@ public class StringUtils {
         return false;
     }
 
-    /**
-     * 判定输入汉字
-     * @param c
-     * @return
-     */
     public  final static boolean isChinese(char c) {
         Character.UnicodeBlock ub = Character.UnicodeBlock.of(c);
         if (ub == Character.UnicodeBlock.CJK_UNIFIED_IDEOGRAPHS
@@ -170,10 +112,6 @@ public class StringUtils {
         return false;
     }
 
-    /**
-     * Returns a string containing the tokens joined by delimiters.
-     * @param tokens an array objects to be joined.
-     */
     public static String join(CharSequence delimiter, int[] tokens) {
         StringBuilder sb = new StringBuilder();
         boolean firstTime = true;
@@ -206,12 +144,11 @@ public class StringUtils {
 
     public static String md5(String s) {
         try {
-            // Create MD5 Hash
+            
             MessageDigest digest = java.security.MessageDigest.getInstance("MD5");
             digest.update(s.getBytes());
             byte messageDigest[] = digest.digest();
 
-            // Create Hex String
             StringBuffer hexString = new StringBuffer();
             for (int i = 0; i < messageDigest.length; i++)
                 hexString.append(Integer.toHexString(0xFF & messageDigest[i]));
@@ -262,12 +199,6 @@ public class StringUtils {
         return ssize;
     }
 
-    /**
-     * Returns the md5sum for given string. Or dummy byte array on error
-     * Suppress NoSuchAlgorithmException because MD5 algorithm always present in JRE
-     * @param charSequence Given string
-     * @return md5 sum of given string
-     */
     public static byte[] md5(CharSequence charSequence)
     {
         try

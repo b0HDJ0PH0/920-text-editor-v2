@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.common.widget;
 
 import android.content.Context;
@@ -85,16 +67,6 @@ public class DrawClickableEditText extends MaterialEditText implements TextWatch
         clearDrawable.setBounds(0, 0, clearDrawable.getIntrinsicWidth(), clearDrawable.getIntrinsicHeight());
     }
 
-    /**
-     * tap outside edittext to lose focus
-     * 对于activity
-     * {@link android.app.Activity#dispatchTouchEvent(MotionEvent)}
-     * 对于fragment
-     * Activity.DispatchTouchEventListener
-     * 在dispatchTouchEvent访问调用本方法即可
-     * @param event
-     * @return
-     */
     public boolean onDispatchTouchEvent(MotionEvent event) {
         if (event.getAction() == MotionEvent.ACTION_DOWN) {
             if (isFocused()) {
@@ -102,9 +74,7 @@ public class DrawClickableEditText extends MaterialEditText implements TextWatch
                 getGlobalVisibleRect(outRect);
                 if (!outRect.contains((int)event.getRawX(),(int)event.getRawY()))   {
                     clearFocus();
-                    //
-                    // Hide keyboard
-                    //
+
                     InputMethodManager imm = (InputMethodManager)getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
                     imm.hideSoftInputFromWindow(getWindowToken(), 0);
                     return true;
@@ -204,7 +174,6 @@ public class DrawClickableEditText extends MaterialEditText implements TextWatch
                 return super.onTouchEvent(event);
             }
 
-            // this works for left since container shares 0,0 origin with bounds
             if (drawableLeft != null) {
                 int dX = getPaddingLeft() + drawableLeft.getIntrinsicWidth() + getCompoundDrawablePadding();
 

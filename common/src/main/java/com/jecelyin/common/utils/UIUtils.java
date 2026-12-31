@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.common.utils;
 
 import android.app.Activity;
@@ -32,9 +14,6 @@ import android.widget.Toast;
 import com.afollestad.materialdialogs.DialogAction;
 import com.afollestad.materialdialogs.MaterialDialog;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class UIUtils {
     public static void alert(Context context, String message) {
         alert(context, null, message);
@@ -48,7 +27,6 @@ public class UIUtils {
         if (!TextUtils.isEmpty(title))
             builder.title(title);
 
-        //fix: com.afollestad.materialdialogs.MaterialDialog$DialogException: Bad window token, you cannot show a dialog before an Activity is created or after it's hidden.
         try {
             builder.show();
         } catch (Exception e) {
@@ -74,15 +52,6 @@ public class UIUtils {
         Toast.makeText(context.getApplicationContext(), t.getMessage(), Toast.LENGTH_LONG).show();
     }
 
-    /**
-     * The content type of the text box, whose bits are defined by
-     * {@link InputType}.
-     *
-     * @see InputType
-     * @see InputType#TYPE_MASK_CLASS
-     * @see InputType#TYPE_MASK_VARIATION
-     * @see InputType#TYPE_MASK_FLAGS
-     */
     public static void showInputDialog(Context context, @StringRes int titleRes, @StringRes int hintRes, CharSequence value, int inputType, OnShowInputCallback callback) {
         showInputDialog(context, titleRes != 0 ? context.getString(titleRes) : null, hintRes != 0 ? context.getString(hintRes) : null, value, inputType, callback);
     }
@@ -162,7 +131,7 @@ public class UIUtils {
     }
 
     public static Activity getActivity(View view) {
-        // Gross way of unwrapping the Activity so we can get the FragmentManager
+        
         Context context = view.getContext();
         while (context instanceof ContextWrapper) {
             if (context instanceof Activity) {

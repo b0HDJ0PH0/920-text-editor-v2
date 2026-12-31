@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.editor.v2.ui;
 
 import android.Manifest;
@@ -83,9 +65,6 @@ import java.io.File;
 import java.io.InputStream;
 import java.util.List;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class MainActivity extends BaseActivity
         implements MenuItem.OnMenuItemClickListener
         , FolderChooserDialog.FolderCallback
@@ -110,7 +89,7 @@ public class MainActivity extends BaseActivity
 
     private Pref pref;
     private ClusterCommand clusterCommand;
-//    TabDrawable tabDrawable;
+
     private MenuManager menuManager;
     private FolderChooserDialog.FolderCallback findFolderCallback;
     private long mExitTime;
@@ -124,7 +103,7 @@ public class MainActivity extends BaseActivity
         try {
             super.onRestoreInstanceState(savedInstanceState);
         } catch (Exception e) {
-            L.d(e); //ignore exception: Unmarshalling unknown type code 7602281 at offset 58340
+            L.d(e); 
         }
     }
 
@@ -152,9 +131,9 @@ public class MainActivity extends BaseActivity
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        // Write external store permission requires a restart
+        
         for (int i = 0; i < permissions.length; i++) {
-            //Manifest.permission.WRITE_EXTERNAL_STORAGE.equals(permissions[i])
+            
             if (grantResults[i] == PackageManager.PERMISSION_DENIED) {
                 requestWriteExternalStoragePermission();
                 return;
@@ -172,7 +151,7 @@ public class MainActivity extends BaseActivity
         setContentView(R.layout.main_activity);
 
         L.d(TAG, "onCreate");
-        CrashDbHelper.getInstance(this).close(); //初始化一下
+        CrashDbHelper.getInstance(this).close(); 
 
         mToolbar = (Toolbar) findViewById(R.id.toolbar);
         mLoadingLayout = (LinearLayout) findViewById(R.id.loading_layout);
@@ -235,12 +214,6 @@ public class MainActivity extends BaseActivity
         pref.registerOnSharedPreferenceChangeListener(this);
     }
 
-    /**
-     * 注意registerOnSharedPreferenceChangeListener的listeners是使用WeakHashMap引用的
-     * 不能直接registerOnSharedPreferenceChangeListener(new ...) 否则可能监听不起作用
-     * @param sharedPreferences
-     * @param key
-     */
     @Override
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
         if (mToolbar == null)
@@ -284,7 +257,6 @@ public class MainActivity extends BaseActivity
             parent.removeView(mLoadingLayout);
         }
 
-//                inputMethodManager = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
         mTabPager.setVisibility(View.VISIBLE);
 
         initUI();
@@ -300,12 +272,10 @@ public class MainActivity extends BaseActivity
         if (menuManager == null)
             menuManager = new MenuManager(this);
 
-        //系统可能会随时杀掉后台运行的Activity，如果这一切发生，那么系统就会调用onCreate方法，而不调用onNewIntent方法
         processIntent();
     }
 
     private void initToolbar() {
-
 
         Resources res = getResources();
 
@@ -318,7 +288,6 @@ public class MainActivity extends BaseActivity
             MenuItem menuItem = menu.add(MenuDef.GROUP_TOOLBAR, item.getItemId(), Menu.NONE, item.getTitleResId());
             menuItem.setIcon(MenuManager.makeToolbarNormalIcon(res, item.getIconResId()));
 
-            //menuItem.setShortcut()
             menuItem.setOnMenuItemClickListener(this);
             menuItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
         }
@@ -352,10 +321,10 @@ public class MainActivity extends BaseActivity
         Intent intent = getIntent();
         L.d("intent=" + intent);
         if(intent == null)
-            return true; //pass hint
+            return true; 
 
         String action = intent.getAction();
-        // action == null if change theme
+        
         if(action == null || Intent.ACTION_MAIN.equals(action)) {
             return true;
         }
@@ -402,11 +371,6 @@ public class MainActivity extends BaseActivity
         return false;
     }
 
-    /**
-     *
-     * @param menuResId
-     * @param status {@link com.jecelyin.editor.v2.view.menu.MenuDef#STATUS_NORMAL}, {@link com.jecelyin.editor.v2.view.menu.MenuDef#STATUS_DISABLED}
-     */
     public void setMenuStatus(@IdRes int menuResId, int status) {
         MenuItem menuItem = mToolbar.getMenu().findItem(menuResId);
         if (menuItem == null) {
@@ -446,10 +410,7 @@ public class MainActivity extends BaseActivity
                 tabManager.newTab();
                 break;
             case R.id.m_open:
-//                if (L.debug) {
-//                    SpeedActivity.startActivity(this);
-//                    break;
-//                }
+
                 FileExplorerActivity.startPickFileActivity(this, null, RC_OPEN_FILE);
                 break;
             case R.id.m_goto_line:
@@ -508,7 +469,7 @@ public class MainActivity extends BaseActivity
             case R.id.m_readonly:
                 boolean readOnly = !pref.isReadOnly();
                 pref.setReadOnly(readOnly);
-//                mDrawerLayout.setHideBottomDrawer(readOnly);
+
                 doClusterCommand(new Command(Command.CommandEnum.READONLY_MODE));
                 break;
             case R.id.m_encoding:
@@ -528,9 +489,7 @@ public class MainActivity extends BaseActivity
                         });
                         colorPickerDialog.show();
                     } catch (IllegalArgumentException e) {
-//                        java.lang.IllegalArgumentException: Unknown color
-//                        at android.graphics.Color.parseColor(Color.java)
-//                        at com.azeesoft.lib.colorpicker.ColorPickerDialog.getLastColor(ColorPickerDialog.java:508)
+
                         Stools.saveLastColor(this, "#000000");
                     }
 
@@ -601,10 +560,6 @@ public class MainActivity extends BaseActivity
         doCommand(new Command(Command.CommandEnum.SHOW_SOFT_INPUT));
     }
 
-    /**
-     * 需要手动回调 {@link #doNextCommand}
-     * @param command
-     */
     public void doClusterCommand(Command command) {
         clusterCommand = tabManager.getEditorAdapter().makeClusterCommand();
         clusterCommand.setCommand(command);

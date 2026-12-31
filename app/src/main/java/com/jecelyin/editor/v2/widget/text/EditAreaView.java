@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.editor.v2.widget.text;
 
 import android.content.ClipData;
@@ -55,9 +37,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class EditAreaView extends WebView implements SharedPreferences.OnSharedPreferenceChangeListener {
     private final Pref pref;
     private ArrayList<EditorCommand> cmdQueue = new ArrayList<>();
@@ -104,7 +83,7 @@ public class EditAreaView extends WebView implements SharedPreferences.OnSharedP
 
         ws.setJavaScriptEnabled(true);
         ws.setDomStorageEnabled(true);
-//        ws.setAllowFileAccess(true);
+
         ws.setCacheMode(WebSettings.LOAD_DEFAULT);
 
         addJavascriptInterface(new JavascriptApi(), "AndroidEditor");
@@ -135,7 +114,7 @@ public class EditAreaView extends WebView implements SharedPreferences.OnSharedP
             html = html.replaceAll("<\\!\\-\\-\\{DARK\\-START\\}\\-\\->[\\w\\W]+?<\\!\\-\\-\\{DARK\\-END\\}\\-\\->", "");
 
         loadDataWithBaseURL("file:///android_asset/", html, "text/html", "utf-8", "file:///android_asset/");
-        //fix dark theme background spark
+        
         setBackgroundColor(Color.TRANSPARENT);
 
         pref.registerOnSharedPreferenceChangeListener(this);
@@ -218,7 +197,6 @@ public class EditAreaView extends WebView implements SharedPreferences.OnSharedP
             }
         }
 
-
         @JavascriptInterface
         public void returnValue(long id, String value) {
             ValueCallback<String> callback = callbackMap.get(id);
@@ -283,12 +261,12 @@ public class EditAreaView extends WebView implements SharedPreferences.OnSharedP
 
         @JavascriptInterface
         public void onScrollStart() {
-            // keep symbol bar visible
+            
         }
 
         @JavascriptInterface
         public void onScrollEnd() {
-            // keep symbol bar visible
+            
         }
 
         @JavascriptInterface
@@ -562,7 +540,7 @@ public class EditAreaView extends WebView implements SharedPreferences.OnSharedP
     }
 
     public void getSelectedText(JsCallback<String> callback) {
-//        execCommand(new EditorCommand.Builder("getSelectedText").callback(callback).build());
+
         callback.onCallback(getSelectedText());
     }
 
@@ -570,12 +548,6 @@ public class EditAreaView extends WebView implements SharedPreferences.OnSharedP
         return selectedText;
     }
 
-    /**
-     *
-     * @param line begin with 0
-     * @param limitLength
-     * @param callback
-     */
     public void getLineText(int line, int limitLength, JsCallback<String> callback) {
         execCommand(new EditorCommand.Builder("getLineText")
                 .put("line", line)
@@ -583,15 +555,10 @@ public class EditAreaView extends WebView implements SharedPreferences.OnSharedP
                 .callback(callback).build());
     }
 
-
     public void enableHighlight(boolean enable) {
         execCommand(new EditorCommand.Builder("enableHighlight").put("value", enable).build());
     }
 
-    /**
-     *
-     * @param mode [null, ace/mode/js,,,]
-     */
     public void setMode(String mode) {
         execCommand(new EditorCommand.Builder("setMode").put("mode", mode).build());
     }

@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.editor.v2.adapter;
 
 import android.content.Context;
@@ -45,9 +27,6 @@ import com.jecelyin.editor.v2.widget.text.JsCallback;
 import java.io.File;
 import java.util.ArrayList;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class EditorAdapter extends ViewPagerAdapter {
     private final Context context;
     private ArrayList<EditorDelegate> list = new ArrayList<>();
@@ -69,10 +48,6 @@ public class EditorAdapter extends ViewPagerAdapter {
         return list.size();
     }
 
-    /**
-     *
-     * @param file 一个路径或标题
-     */
     public void newEditor(@Nullable File file, int line, int column, String encoding) {
         newEditor(true, file, line, column, encoding);
     }
@@ -92,20 +67,15 @@ public class EditorAdapter extends ViewPagerAdapter {
         notifyDataSetChanged();
     }
 
-    /**
-     * 当View被创建或是内存不足重建时，如果不更新list的内容，就会链接到旧的View
-     * @param index
-     * @param editorView
-     */
     public void setEditorView(int index, EditorView editorView) {
         if (index >= getCount()) {
-//            AppUtils.showException(context, "setEditorView", new Exception());
+
             return;
         }
         EditorDelegate delegate = list.get(index);
         if (delegate != null)
             delegate.setEditorView(editorView);
-//        notifyDataSetChanged();  //不管是创建，还是重建，这里都不应该刷新
+
     }
 
     @Override
@@ -218,7 +188,7 @@ public class EditorAdapter extends ViewPagerAdapter {
     }
 
     public EditorDelegate getItem(int i) {
-        //TabManager调用时，可能程序已经退出，updateToolbar时就不需要做处理了
+        
         if (i >= list.size())
             return null;
         return list.get(i);
@@ -252,7 +222,7 @@ public class EditorAdapter extends ViewPagerAdapter {
         protected SavedState() {
         }
         protected SavedState(Parcel in) {
-//            states = in.readParcelableArray();
+
             states = in.createTypedArray(EditorDelegate.SavedState.CREATOR);
         }
 

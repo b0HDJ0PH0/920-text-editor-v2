@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.editor.v2.io;
 
 import android.os.AsyncTask;
@@ -32,9 +14,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class FileWriter extends AsyncTask<String, Void, Void> {
     private final String encoding;
     private final File file;
@@ -140,7 +119,7 @@ public class FileWriter extends AsyncTask<String, Void, Void> {
 
     private void writeFile(File f, String text) throws Exception {
         BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(f), encoding), BUFFER_SIZE);
-        char[] buffer = new char[BUFFER_SIZE]; //16kb
+        char[] buffer = new char[BUFFER_SIZE]; 
         int size = text.length();
         if (size > 0) {
             int start = 0, end = BUFFER_SIZE;

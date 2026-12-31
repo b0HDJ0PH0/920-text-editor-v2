@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.editor.v2.ui.dialog;
 
 import android.content.ComponentName;
@@ -42,9 +24,6 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class RunDialog extends AbstractDialog {
     private ArrayList<Executor> list;
 
@@ -91,7 +70,7 @@ public class RunDialog extends AbstractDialog {
 
             handleDialog(dlg);
         } catch (Exception e) {
-            // android.view.WindowLeaked: Activity com.jecelyin.editor.v2.ui.MainActivity has leaked window com.android.internal.policy.impl.PhoneWindow$DecorView{65c348b8 V.E..... R......D 0,0-684,914} that was originally added here
+            
         }
     }
 
@@ -123,15 +102,12 @@ public class RunDialog extends AbstractDialog {
                 break;
             case R.string.preview_in_browser:
                 showBrowsersChooser(file);
-                //下面方法会显示非浏览器，不建议用
-//                it = new Intent(Intent.ACTION_VIEW);//注意调用it.setType会设置Data为null
-//                it.setDataAndType(data, type); //注意调用it.setType会设置Data为null
-//                it = Intent.createChooser(it, context.getString(R.string.chooser_browser));
+
                 break;
             case R.string.other_application:
-                it = new Intent(Intent.ACTION_VIEW);//注意调用it.setType会设置Data为null
-                it.setDataAndType(data, type); //注意调用it.setType会设置Data为null
-//                it.setComponent(new ComponentName("com.n0n3m4.droidc", "com.n0n3m4.droidc.CCompilerMain"));
+                it = new Intent(Intent.ACTION_VIEW);
+                it.setDataAndType(data, type); 
+
                 it = Intent.createChooser(it, context.getString(R.string.chooser_application));
                 break;
             case R.string.share_menu:
@@ -146,10 +122,10 @@ public class RunDialog extends AbstractDialog {
                                 text = TextUtils.htmlEncode(text);
                                 text = text.replace("\n", "<br/>\n");
                             }
-                            Intent it = new Intent(Intent.ACTION_SEND);//注意调用it.setType会设置Data为null
-                            it.setDataAndType(data, type); //注意调用it.setType会设置Data为null
-                            it.putExtra(Intent.EXTRA_TITLE, fileName); //for youdaoNote
-                            it.putExtra(Intent.EXTRA_TEXT, text); //for youdaoNote
+                            Intent it = new Intent(Intent.ACTION_SEND);
+                            it.setDataAndType(data, type); 
+                            it.putExtra(Intent.EXTRA_TITLE, fileName); 
+                            it.putExtra(Intent.EXTRA_TEXT, text); 
                             it = Intent.createChooser(it, context.getString(R.string.share_menu));
                             getMainActivity().startActivity(it);
                         }
@@ -178,9 +154,9 @@ public class RunDialog extends AbstractDialog {
         adapter.setOnIntentItemSelectedListener(new IntentChooserAdapter.OnIntentItemSelectedListener() {
             @Override
             public void onItemSelected(ResolveInfo info) {
-                //该应用的包名
+                
                 String pkg = info.activityInfo.packageName;
-                //应用的主activity类
+                
                 String cls = info.activityInfo.name;
 
                 Intent it = new Intent(Intent.ACTION_VIEW, Uri.fromFile(file));

@@ -1,4 +1,3 @@
-
 package com.jecelyin.common.github;
 
 import java.io.IOException;
@@ -13,58 +12,21 @@ import java.util.NoSuchElementException;
 
 import static com.jecelyin.common.github.IGitHubConstants.PARAM_PAGE;
 
-/**
- * Iterator for getting paged responses. Each call to {@link #next()} will make
- * a client request for the next page of resources using the URI returned from
- * the previous request.
- * <p/>
- * The {@link #hasNext()} method can be used to determine if the last executed
- * request contained the location of the next page of results.
- * <p/>
- * This iterator also provides the next and last page numbers as well as the
- * next and last URIs.
- *
- * @param <V> type of resource being iterated over
- */
 public class PageIterator<V> implements Iterator<Collection<V>>,
         Iterable<Collection<V>> {
 
-    /**
-     * Request
-     */
     protected final PagedRequest<V> request;
 
-    /**
-     * Client
-     */
     protected final GitHubClient client;
 
-    /**
-     * Current page number
-     */
     protected int nextPage;
 
-    /**
-     * Last page number
-     */
     protected int lastPage;
 
-    /**
-     * Next uri to be fetched
-     */
     protected String next;
 
-    /**
-     * Last uri to be fetched
-     */
     protected String last;
 
-    /**
-     * Create page iterator
-     *
-     * @param request
-     * @param client
-     */
     public PageIterator(PagedRequest<V> request, GitHubClient client) {
         this.request = request;
         this.client = client;
@@ -72,12 +34,6 @@ public class PageIterator<V> implements Iterator<Collection<V>>,
         nextPage = parsePageNumber(next);
     }
 
-    /**
-     * Parse page number from uri
-     *
-     * @param uri
-     * @return page number
-     */
     protected int parsePageNumber(String uri) {
         if (uri == null || uri.length() == 0)
             return -1;
@@ -97,38 +53,18 @@ public class PageIterator<V> implements Iterator<Collection<V>>,
         }
     }
 
-    /**
-     * Get number of next page to be read
-     *
-     * @return next page
-     */
     public int getNextPage() {
         return nextPage;
     }
 
-    /**
-     * Get number of last page
-     *
-     * @return page number
-     */
     public int getLastPage() {
         return lastPage;
     }
 
-    /**
-     * Get URI of next request
-     *
-     * @return next page uri
-     */
     public String getNextUri() {
         return next;
     }
 
-    /**
-     * Get uri of last page
-     *
-     * @return last page uri
-     */
     public String getLastUri() {
         return last;
     }
@@ -138,7 +74,7 @@ public class PageIterator<V> implements Iterator<Collection<V>>,
     }
 
     public void remove() {
-        throw new UnsupportedOperationException("Remove not supported"); //$NON-NLS-1$
+        throw new UnsupportedOperationException("Remove not supported"); 
     }
 
     @SuppressWarnings("unchecked")
@@ -166,8 +102,7 @@ public class PageIterator<V> implements Iterator<Collection<V>>,
         if (body != null)
             if (body instanceof Collection)
                 resources = (Collection<V>) body;
-//            else if (body instanceof IResourceProvider)
-//                resources = ((IResourceProvider<V>) body).getResources();
+
             else
                 resources = (Collection<V>) Collections.singletonList(body);
         if (resources == null)
@@ -180,18 +115,10 @@ public class PageIterator<V> implements Iterator<Collection<V>>,
         return resources;
     }
 
-    /**
-     * Get request being executed
-     *
-     * @return request
-     */
     public PagedRequest<V> getRequest() {
         return request;
     }
 
-    /**
-     * @return this page iterator
-     */
     public Iterator<Collection<V>> iterator() {
         return this;
     }

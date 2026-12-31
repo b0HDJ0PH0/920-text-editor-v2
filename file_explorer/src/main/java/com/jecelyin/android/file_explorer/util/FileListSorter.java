@@ -1,22 +1,3 @@
-/*
- * Copyright (C) 2014 Arpit Khurana <arpitkh96@gmail.com>, Vishal Nehra <vishalmeham2@gmail.com>
- *
- * This file is part of Amaze File Manager.
- *
- * Amaze File Manager is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
-
 package com.jecelyin.android.file_explorer.util;
 
 import android.support.annotation.IntDef;
@@ -40,12 +21,7 @@ public class FileListSorter implements Comparator<JecFile> {
     public FileListSorter() {
         this(true, SORT_NAME, true);
     }
-    /**
-     *
-     * @param dirsOnTop 1 dir on top, 0 dir on bottom
-     * @param sort 0 name, 1 time 2 size 3 type
-     * @param asc -1 asc, 1 desc
-     */
+    
     public FileListSorter(boolean dirsOnTop, @SortType int sort, boolean asc) {
         this.dirsOnTop = dirsOnTop;
         this.asc = asc;

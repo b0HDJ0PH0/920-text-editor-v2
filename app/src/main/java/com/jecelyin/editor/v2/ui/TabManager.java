@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.editor.v2.ui;
 
 import android.database.DataSetObserver;
@@ -35,9 +17,6 @@ import com.jecelyin.editor.v2.view.TabViewPager;
 import java.io.File;
 import java.util.ArrayList;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class TabManager implements TabViewPager.OnPageChangeListener {
     private final MainActivity mainActivity;
     private final TabAdapter tabAdapter;
@@ -54,12 +33,7 @@ public class TabManager implements TabViewPager.OnPageChangeListener {
                 onTabMenuViewsClick(v);
             }
         });
-//        tabAdapter.registerAdapterDataObserver(new RecyclerView.AdapterDataObserver() {
-//            @Override
-//            public void onChanged() {
-//                mainActivity.tabDrawable.setText(String.valueOf(tabAdapter.getItemCount()));
-//            }
-//        });
+
         mainActivity.mTabRecyclerView.setAdapter(tabAdapter);
 
         initEditor();
@@ -71,7 +45,7 @@ public class TabManager implements TabViewPager.OnPageChangeListener {
             }
         });
         mainActivity.mTabPager.setOnPageChangeListener(this);
-//        setCurrentTab(0); //fix can't set last open tab
+
     }
 
     private void onTabMenuViewsClick(View v) {
@@ -89,7 +63,7 @@ public class TabManager implements TabViewPager.OnPageChangeListener {
 
     private void initEditor() {
         editorAdapter = new EditorAdapter(mainActivity);
-        mainActivity.mTabPager.setAdapter(editorAdapter); //优先，避免TabAdapter获取不到正确的CurrentItem
+        mainActivity.mTabPager.setAdapter(editorAdapter); 
 
         if (Pref.getInstance(mainActivity).isOpenLastFiles()) {
             ArrayList<DBHelper.RecentFileItem> recentFiles = DBHelper.getInstance(mainActivity).getRecentFiles(true);
@@ -100,7 +74,7 @@ public class TabManager implements TabViewPager.OnPageChangeListener {
                 if(!f.isFile())
                     continue;
                 editorAdapter.newEditor(false, f, item.line, item.column, item.encoding);
-                setCurrentTab(editorAdapter.getCount() - 1); //fixme: auto load file, otherwise click other tab will crash by search result
+                setCurrentTab(editorAdapter.getCount() - 1); 
             }
             editorAdapter.notifyDataSetChanged();
             updateTabList();
@@ -184,9 +158,9 @@ public class TabManager implements TabViewPager.OnPageChangeListener {
                 DBHelper.getInstance(mainActivity).updateRecentFile(path, false);
                 int currentTab = getCurrentTab();
                 if (getTabCount() != 0) {
-                    setCurrentTab(currentTab); //设置title等等
+                    setCurrentTab(currentTab); 
                 }
-//                tabAdapter.setCurrentTab(currentTab);
+
             }
         });
     }

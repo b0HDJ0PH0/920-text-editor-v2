@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.common.app.crash;
 
 import android.content.Context;
@@ -34,17 +16,8 @@ import java.io.StringWriter;
 import java.util.Date;
 import java.util.UUID;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class CrashUtils {
 
-    /**
-     * Save a caught exception to disk.
-     *
-     * @param exception Exception to save.
-     * @param thread    Thread that crashed.
-     */
     public static void saveException(Context context, Throwable exception, Thread thread) {
         CrashConstants.loadFromContext(context);
         final Date now = new Date();
@@ -78,21 +51,16 @@ public class CrashUtils {
         crashDetails.writeCrashReport();
     }
 
-    /**
-     * Searches .stacktrace files and returns them as array.
-     */
     private static File[] searchForStackTraces() {
         if (CrashConstants.FILES_PATH != null) {
             L.d("Looking for exceptions in: " + CrashConstants.FILES_PATH);
 
-            // Try to create the files folder if it doesn't exist
             File dir = new File(CrashConstants.FILES_PATH + "/");
             boolean created = dir.mkdir();
             if (!created && !dir.exists()) {
                 return new File[0];
             }
 
-            // Filter for ".stacktrace" files
             FilenameFilter filter = new FilenameFilter() {
                 public boolean accept(File dir, String name) {
                     return name.endsWith(".stacktrace");
@@ -115,7 +83,7 @@ public class CrashUtils {
 
             for (File file : list) {
                 try {
-                    // Read contents of stack trace
+                    
                     String stacktrace = contentsOfFile(file);
                     sb.append("\n\n");
                     sb.append(stacktrace);
@@ -129,9 +97,6 @@ public class CrashUtils {
         return sb.toString();
     }
 
-    /**
-     * Returns the content of a file as a string.
-     */
     private static String contentsOfFile(File file) {
         StringBuilder contents = new StringBuilder();
         BufferedReader reader = null;

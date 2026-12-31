@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.editor.v2.ui.dialog;
 
 import android.content.Context;
@@ -29,9 +11,6 @@ import com.jecelyin.editor.v2.R;
 import com.jecelyin.editor.v2.ui.MainActivity;
 import com.jecelyin.editor.v2.ThemeList;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class ChangeThemeDialog extends AbstractDialog {
     public ChangeThemeDialog(Context context) {
         super(context);
@@ -49,7 +28,7 @@ public class ChangeThemeDialog extends AbstractDialog {
             names[i] = theme.title + (theme.isDark ? " (" + context.getString(R.string.dark) + ")" : "");
         }
 
-        getDialogBuilder()
+        MaterialDialog dlg = getDialogBuilder()
             .items(names)
             .title(R.string.change_theme)
             .itemsCallbackSingleChoice(themeIndex, new MaterialDialog.ListCallbackSingleChoice() {
@@ -69,6 +48,7 @@ public class ChangeThemeDialog extends AbstractDialog {
                 }
             })
             .show();
+        handleDialog(dlg);
     }
 
     private void restartApp() {

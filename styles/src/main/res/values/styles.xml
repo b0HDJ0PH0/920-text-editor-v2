@@ -4,12 +4,10 @@
 
     </style>
 
-    <!--Toolbar主题，使用方式：app:theme="@style/ToolbarTheme"-->
     <style name="ToolbarTheme" parent="ThemeOverlay.AppCompat.ActionBar">
         <item name="colorControlNormal">#fff</item>
     </style>
 
-    <!--Toolbar样式，使用方式：style="@style/Toolbar" 要改变返回按钮样式时，要配合app:theme使用-->
     <style name="Toolbar" parent="@style/Widget.AppCompat.Light.ActionBar">
         <item name="android:background">?attr/colorPrimary</item>
         <item name="android:minHeight">?attr/actionBarSize</item>

@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.common.app;
 
 import android.content.Context;
@@ -35,9 +17,6 @@ import com.jecelyin.common.R;
 import com.jecelyin.common.utils.SysUtils;
 import com.jecelyin.common.view.StatusBarUtil;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class JecActivity extends AppCompatActivity {
 
     private boolean isAttached;
@@ -46,7 +25,7 @@ public class JecActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        if (SysUtils.isMonkeyRunner(this)) {//Monkey Test
+        if (SysUtils.isMonkeyRunner(this)) {
             getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
             hideStatusBar();
         }
@@ -54,7 +33,7 @@ public class JecActivity extends AppCompatActivity {
 
     protected void hideStatusBar() {
         View decorView = getWindow().getDecorView();
-        // Hide the status bar.
+        
         int uiOptions = View.SYSTEM_UI_FLAG_FULLSCREEN;
         decorView.setSystemUiVisibility(uiOptions);
     }
@@ -89,7 +68,7 @@ public class JecActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
-            // 当setDisplayHomeAsUpEnabled(true)时，提供返回支持
+            
             case android.R.id.home:
                 onBackPressed();
                 return true;

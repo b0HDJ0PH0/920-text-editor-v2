@@ -44,7 +44,7 @@
                 android:layout_height="wrap_content"
                 android:scrollbars="none"
                 android:fillViewport="true"
-                android:background="#0D0D12">
+                android:background="?attr/uiPanelBg">
                 <com.jecelyin.editor.v2.widget.SymbolBarLayout
                     android:id="@+id/symbolBarLayout"
                     android:layout_width="wrap_content"
@@ -58,7 +58,8 @@
 
     <android.support.design.widget.NavigationView
         android:id="@+id/menuNavView"
-        android:layout_width="210dp"
+        android:layout_width="235dp"
+        android:background="?attr/uiPanelBg"
         android:layout_height="match_parent"
         android:layout_gravity="end|right"
         android:fitsSystemWindows="false">

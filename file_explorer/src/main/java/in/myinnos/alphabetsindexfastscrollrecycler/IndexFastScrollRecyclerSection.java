@@ -1,9 +1,5 @@
 package in.myinnos.alphabetsindexfastscrollrecycler;
 
-/**
- * Created by MyInnos on 31-01-2017.
- */
-
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -69,7 +65,7 @@ public class IndexFastScrollRecyclerSection extends RecyclerView.AdapterDataObse
         canvas.drawRoundRect(mIndexbarRect, setIndexBarCornerRadius * mDensity, setIndexBarCornerRadius * mDensity, indexbarPaint);
 
         if (mSections != null && mSections.length > 0) {
-            // Preview is shown when mCurrentSection is set
+            
             if (mCurrentSection >= 0) {
                 Paint previewPaint = new Paint();
                 previewPaint.setColor(Color.BLACK);
@@ -115,12 +111,11 @@ public class IndexFastScrollRecyclerSection extends RecyclerView.AdapterDataObse
     public boolean onTouchEvent(MotionEvent ev) {
         switch (ev.getAction()) {
             case MotionEvent.ACTION_DOWN:
-                // If down event occurs inside index bar region, start indexing
+                
                 if (contains(ev.getX(), ev.getY())) {
 
-                    // It demonstrates that the motion event started from index bar
                     mIsIndexing = true;
-                    // Determine which section the point is in, and move the list to that section
+                    
                     mCurrentSection = getSectionByPoint(ev.getY());
                     ((LinearLayoutManager) mRecyclerView.getLayoutManager()).scrollToPositionWithOffset(mIndexer.getPositionForSection(mCurrentSection), 0);
                     return true;
@@ -128,9 +123,9 @@ public class IndexFastScrollRecyclerSection extends RecyclerView.AdapterDataObse
                 break;
             case MotionEvent.ACTION_MOVE:
                 if (mIsIndexing) {
-                    // If this event moves inside index bar
+                    
                     if (contains(ev.getX(), ev.getY())) {
-                        // Determine which section the point is in, and move the list to that section
+                        
                         mCurrentSection = getSectionByPoint(ev.getY());
                         ((LinearLayoutManager) mRecyclerView.getLayoutManager()).scrollToPositionWithOffset(mIndexer.getPositionForSection(mCurrentSection), 0);
                     }
@@ -171,7 +166,7 @@ public class IndexFastScrollRecyclerSection extends RecyclerView.AdapterDataObse
     }
 
     public boolean contains(float x, float y) {
-        // Determine if the point is in index bar region, which includes the right margin of the bar
+        
         return (x >= mIndexbarRect.left && y >= mIndexbarRect.top && y <= mIndexbarRect.top + mIndexbarRect.height());
     }
 
@@ -210,65 +205,38 @@ public class IndexFastScrollRecyclerSection extends RecyclerView.AdapterDataObse
         return (int) (255 * value);
     }
 
-    /**
-     * @param value int to set the text size of the index bar
-     */
     public void setIndexTextSize(int value) {
         setIndexTextSize = value;
     }
 
-    /**
-     * @param value float to set the width of the index bar
-     */
     public void setIndexbarWidth(float value) {
         mIndexbarWidth = value;
     }
 
-    /**
-     * @param value float to set the margin of the index bar
-     */
     public void setIndexbarMargin(float value) {
         mIndexbarMargin = value;
     }
 
-    /**
-     * @param value int to set preview padding
-     */
     public void setPreviewPadding(int value) {
         setPreviewPadding = value;
     }
 
-    /**
-     * @param value int to set the radius of the index bar
-     */
     public void setIndexBarCornerRadius(int value) {
         setIndexBarCornerRadius = value;
     }
 
-    /**
-     * @param value float to set the transparency of the color for index bar
-     */
     public void setIndexBarTransparentValue(float value) {
         indexbarBackgroudAlpha = convertTransparentValueToBackgroundAlpha(value);
     }
 
-    /**
-     * @param typeface Typeface to set the typeface of the preview & the index bar
-     */
     public void setTypeface(Typeface typeface) {
         setTypeface = typeface;
     }
 
-    /**
-     * @param color The color for the scroll track
-     */
     public void setIndexBarColor(String color) {
         indexbarBackgroudColor = color;
     }
 
-    /**
-     * @param color The text color for the index bar
-     */
     public void setIndexBarTextColor(String color) {
         indexbarTextColor = color;
     }

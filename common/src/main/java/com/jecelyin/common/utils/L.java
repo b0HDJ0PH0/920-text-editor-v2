@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.common.utils;
 
 import android.os.Debug;
@@ -24,9 +6,6 @@ import android.util.Log;
 
 import com.jecelyin.common.app.JecApp;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class L {
 
     private static final String TAG = "JecLog";
@@ -94,11 +73,6 @@ public class L {
         return Log.v(tag, msg, tr);
     }
 
-    /**
-     * 非格式化的字符串，避免有%等字符时出错
-     * @param msg
-     * @return
-     */
     public static int d(String msg) {
         return d(getTag(), msg);
     }
@@ -159,11 +133,6 @@ public class L {
         return logError(tag, msg, tr);
     }
 
-    /**
-     * 非格式化的字符串，避免有%等字符时出错
-     * @param msg
-     * @return
-     */
     public static int e(String msg) {
         return e(getTag(), msg);
     }

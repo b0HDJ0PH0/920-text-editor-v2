@@ -1,21 +1,3 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.editor.v2.ui;
 
 import android.content.ClipboardManager;
@@ -50,9 +32,6 @@ import com.jecelyin.editor.v2.widget.text.OnTextChangeListener;
 
 import java.io.File;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public class EditorDelegate implements OnVisibilityChangedListener, OnTextChangeListener {
     public final static String KEY_CLUSTER = "is_cluster";
 
@@ -109,11 +88,6 @@ public class EditorDelegate implements OnVisibilityChangedListener, OnTextChange
         mEditText.setReadOnly(Pref.getInstance(context).isReadOnly());
         mEditText.setCustomSelectionActionModeCallback(new EditorSelectionActionModeCallback());
 
-        //还原文本时，onTextChange事件触发高亮
-//        if (savedState.editorState != null) {
-//            document.onRestoreInstanceState(savedState);
-//            mEditText.onRestoreInstanceState(savedState.editorState);
-//        } else
         if (savedState.file != null) {
             document.loadFile(savedState.file, savedState.encoding);
         } else if (!TextUtils.isEmpty(savedState.text)) {
@@ -122,7 +96,6 @@ public class EditorDelegate implements OnVisibilityChangedListener, OnTextChange
 
         mEditText.addTextChangedListener(this);
 
-        // 更新标题
         noticeDocumentChanged();
 
         if (!AppUtils.verifySign(context)) {
@@ -197,7 +170,7 @@ public class EditorDelegate implements OnVisibilityChangedListener, OnTextChange
     }
 
     public boolean isChanged() {
-        //如果多个标签情况下，屏幕旋转后，可能某个标签没有初始化
+        
         if (document == null)
             return false;
         return document.isChanged();
@@ -226,10 +199,6 @@ public class EditorDelegate implements OnVisibilityChangedListener, OnTextChange
         document.saveTo(file, encoding == null ? document.getEncoding() : encoding);
     }
 
-    /**
-     * @param command
-     * @return 执行结果
-     */
     public boolean doCommand(Command command) {
         if (mEditText == null)
             return false;
@@ -393,11 +362,10 @@ public class EditorDelegate implements OnVisibilityChangedListener, OnTextChange
     void noticeDocumentChanged() {
         File file = document.getFile();
         if (file != null) {
-            // 另存为后更新一下文件名
+            
             savedState.title = file.getName();
         }
 
-        //保存文件后判断改变
         noticeMenuChanged();
     }
 
@@ -418,8 +386,7 @@ public class EditorDelegate implements OnVisibilityChangedListener, OnTextChange
     private void noticeMenuChanged() {
         final MainActivity mainActivity = (MainActivity) this.context;
         mainActivity.setMenuStatus(R.id.m_save, isChanged() ? MenuDef.STATUS_NORMAL : MenuDef.STATUS_DISABLED);
-//        mainActivity.setMenuStatus(R.id.m_undo, MenuDef.STATUS_DISABLED);
-//        mainActivity.setMenuStatus(R.id.m_redo, MenuDef.STATUS_DISABLED);
+
         if (mEditText != null) {
             mEditText.canUndo(new JsCallback<Boolean>() {
                 @Override

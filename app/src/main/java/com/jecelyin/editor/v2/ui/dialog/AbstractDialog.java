@@ -1,31 +1,19 @@
-/*
- * Copyright (C) 2016 Jecelyin Peng <jecelyin@gmail.com>
- *
- * This file is part of 920 Text Editor.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.jecelyin.editor.v2.ui.dialog;
 
 import android.content.Context;
+import android.graphics.Color;
+import android.os.Build;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
 
+import com.afollestad.materialdialogs.DialogAction;
 import com.afollestad.materialdialogs.MaterialDialog;
+import com.jecelyin.editor.v2.Pref;
+import com.jecelyin.editor.v2.R;
+import com.jecelyin.editor.v2.ThemeList;
 import com.jecelyin.editor.v2.ui.MainActivity;
 
-/**
- * @author Jecelyin Peng <jecelyin@gmail.com>
- */
 public abstract class AbstractDialog {
     protected final Context context;
 
@@ -38,8 +26,38 @@ public abstract class AbstractDialog {
     }
 
     protected void handleDialog(MaterialDialog dlg) {
-        dlg.setCanceledOnTouchOutside(false);
+        dlg.setCanceledOnTouchOutside(true);
         dlg.setCancelable(true);
+        try {
+            ThemeList.Theme t = Pref.getInstance(context).getThemeInfo();
+            boolean isDark = (t == null || t.isDark);
+            int bgRes = isDark ? R.drawable.bg_dialog_glass_dark : R.drawable.bg_dialog_glass_light;
+            int btnRes = isDark ? R.drawable.bg_dialog_btn_dark : R.drawable.bg_dialog_btn_light;
+            if (dlg.getWindow() != null) {
+                dlg.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            }
+            View root = dlg.getView();
+            if (root != null) {
+                root.setBackgroundResource(bgRes);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                    root.setClipToOutline(true);
+                }
+                if (root instanceof ViewGroup) {
+                    ViewGroup vg = (ViewGroup) root;
+                    for (int i = 0; i < vg.getChildCount(); i++) {
+                        vg.getChildAt(i).setBackgroundColor(Color.TRANSPARENT);
+                    }
+                }
+            }
+            for (DialogAction action : DialogAction.values()) {
+                TextView btn = dlg.getActionButton(action);
+                if (btn != null && btn.getVisibility() == View.VISIBLE) {
+                    btn.setBackgroundResource(btnRes);
+                    btn.setAllCaps(false);
+                }
+            }
+        } catch (Exception ignored) {
+        }
     }
 
     protected MainActivity getMainActivity() {

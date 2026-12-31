@@ -1,16 +1,8 @@
-
 package com.jecelyin.common.github;
 
 import java.lang.reflect.Type;
 import java.util.Map;
 
-/**
- * GitHub API request class that contains the URI and parameters of the request
- * as well as the expected {@link Type} of the response.
- * <p/>
- * The {@link #generateUri()} method should be used to build a full URI that
- * contains both the base uri and the parameters set.
- */
 public class GitHubRequest {
 
     private String uri;
@@ -23,52 +15,27 @@ public class GitHubRequest {
 
     private Type arrayType;
 
-    /**
-     * Create empty request
-     */
     public GitHubRequest() {
 
     }
 
-    /**
-     * Set type to expect if first token is a beginning of an array
-     *
-     * @param arrayType
-     * @return this request
-     */
     public GitHubRequest setArrayType(Type arrayType) {
         this.arrayType = arrayType;
         return this;
     }
 
-    /**
-     * @return arrayType
-     */
     public Type getArrayType() {
         return arrayType;
     }
 
-    /**
-     * @return uri
-     */
     public String getUri() {
         return uri;
     }
 
-    /**
-     * Add request params to URI
-     *
-     * @param uri
-     */
     protected void addParams(final StringBuilder uri) {
         UrlUtils.addParams(getParams(), uri);
     }
 
-    /**
-     * Generate full uri
-     *
-     * @return uri
-     */
     public String generateUri() {
         final String baseUri = uri;
         if (baseUri == null)
@@ -83,68 +50,37 @@ public class GitHubRequest {
             return baseUri;
     }
 
-    /**
-     * @param uri
-     * @return this request
-     */
     public GitHubRequest setUri(StringBuilder uri) {
         return setUri(uri != null ? uri.toString() : null);
     }
 
-    /**
-     * @param uri
-     * @return this request
-     */
     public GitHubRequest setUri(String uri) {
         this.uri = uri;
         return this;
     }
 
-    /**
-     * @return params
-     */
     public Map<String, String> getParams() {
         return params;
     }
 
-    /**
-     * @param params
-     * @return this request
-     */
     public GitHubRequest setParams(Map<String, String> params) {
         this.params = params;
         return this;
     }
 
-    /**
-     * @return type
-     */
     public Type getType() {
         return type;
     }
 
-    /**
-     * @param type
-     * @return this request
-     */
     public GitHubRequest setType(Type type) {
         this.type = type;
         return this;
     }
 
-    /**
-     * @return responseContentType
-     */
     public String getResponseContentType() {
         return responseContentType;
     }
 
-    /**
-     * Set the desired response content type
-     *
-     * @param responseContentType
-     * @return this request
-     */
     public GitHubRequest setResponseContentType(String responseContentType) {
         this.responseContentType = responseContentType;
         return this;
