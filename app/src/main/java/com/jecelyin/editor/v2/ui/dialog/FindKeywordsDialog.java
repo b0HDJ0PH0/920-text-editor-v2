@@ -4,15 +4,15 @@ import android.content.Context;
 import android.support.annotation.NonNull;
 import android.view.View;
 
-import com.afollestad.materialdialogs.DialogAction;
-import com.afollestad.materialdialogs.MaterialDialog;
+import com.jecelyin.common.widget.ModernDialog;
+import com.jecelyin.common.widget.ModernDialog;
 import com.jecelyin.common.widget.DrawClickableEditText;
 import com.jecelyin.editor.v2.R;
 import com.jecelyin.common.utils.DBHelper;
 
 import java.util.List;
 
-public class FindKeywordsDialog extends AbstractDialog implements MaterialDialog.SingleButtonCallback, MaterialDialog.ListCallback {
+public class FindKeywordsDialog extends AbstractDialog implements ModernDialog.SingleButtonCallback, ModernDialog.ListCallback {
     private final boolean isReplace;
     private final DrawClickableEditText editText;
 
@@ -26,7 +26,7 @@ public class FindKeywordsDialog extends AbstractDialog implements MaterialDialog
     public void show() {
         List<String> items = DBHelper.getInstance(context).getFindKeywords(isReplace);
 
-        MaterialDialog dlg = getDialogBuilder()
+        ModernDialog dlg = getDialogBuilder()
                 .items(items)
                 .dividerColorRes(R.color.md_divider_black)
                 .negativeText(R.string.clear_history)
@@ -39,7 +39,7 @@ public class FindKeywordsDialog extends AbstractDialog implements MaterialDialog
     }
 
     @Override
-    public void onClick(@NonNull MaterialDialog dialog, @NonNull DialogAction which) {
+    public void onClick(@NonNull ModernDialog dialog, @NonNull ModernDialog.Action which) {
         switch (which) {
             case NEGATIVE:
                 DBHelper.getInstance(context).clearFindKeywords(isReplace);
@@ -50,7 +50,7 @@ public class FindKeywordsDialog extends AbstractDialog implements MaterialDialog
     }
 
     @Override
-    public void onSelection(MaterialDialog dialog, View itemView, int which, CharSequence text) {
+    public void onSelection(ModernDialog dialog, View itemView, int which, CharSequence text) {
         dialog.dismiss();
         editText.setText(text.toString());
     }

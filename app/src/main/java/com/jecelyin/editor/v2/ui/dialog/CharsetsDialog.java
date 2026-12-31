@@ -3,7 +3,7 @@ package com.jecelyin.editor.v2.ui.dialog;
 import android.content.Context;
 import android.view.View;
 
-import com.afollestad.materialdialogs.MaterialDialog;
+import com.jecelyin.common.widget.ModernDialog;
 import com.jecelyin.editor.v2.R;
 import com.jecelyin.editor.v2.common.Command;
 
@@ -23,12 +23,12 @@ public class CharsetsDialog extends AbstractDialog {
 
     @Override
     public void show() {
-        MaterialDialog dlg = getDialogBuilder()
+        ModernDialog dlg = getDialogBuilder()
                 .items(NAMES)
                 .title(R.string.reopen_with_encoding)
-                .itemsCallback(new MaterialDialog.ListCallback() {
+                .itemsCallback(new ModernDialog.ListCallback() {
                     @Override
-                    public void onSelection(MaterialDialog materialDialog, View view, int i, CharSequence charSequence) {
+                    public void onSelection(ModernDialog materialDialog, View view, int i, CharSequence charSequence) {
                         Command command = new Command(Command.CommandEnum.RELOAD_WITH_ENCODING);
                         command.object = NAMES[i];
                         getMainActivity().doCommand(command);

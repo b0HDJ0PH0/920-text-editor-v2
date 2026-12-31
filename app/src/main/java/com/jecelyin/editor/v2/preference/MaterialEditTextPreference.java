@@ -1,291 +1,43 @@
 package com.jecelyin.editor.v2.preference;
 
-import android.annotation.SuppressLint;
-import android.annotation.TargetApi;
-import android.app.Dialog;
 import android.content.Context;
-import android.content.DialogInterface;
-import android.content.res.TypedArray;
-import android.content.res.XmlResourceParser;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
 import android.preference.EditTextPreference;
-import android.preference.Preference;
-import android.preference.PreferenceManager;
 import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
-import android.support.v7.widget.AppCompatEditText;
 import android.util.AttributeSet;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.view.Window;
-import android.view.WindowManager;
 import android.widget.EditText;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-
-import com.afollestad.materialdialogs.DialogAction;
-import com.afollestad.materialdialogs.MaterialDialog;
-import com.afollestad.materialdialogs.internal.MDTintHelper;
-import com.afollestad.materialdialogs.util.DialogUtils;
-
-import java.lang.reflect.Method;
+import com.jecelyin.common.widget.ModernDialog;
 
 public class MaterialEditTextPreference extends EditTextPreference {
-
-    private int mColor = 0;
-    private MaterialDialog mDialog;
     private EditText mEditText;
+    private ModernDialog mDialog;
 
-    public MaterialEditTextPreference(Context context) {
-        super(context);
-        init(context, null);
-    }
-
-    public MaterialEditTextPreference(Context context, AttributeSet attrs) {
-        super(context, attrs);
-        init(context, attrs);
-    }
-
-    @TargetApi(Build.VERSION_CODES.LOLLIPOP)
-    public MaterialEditTextPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        init(context, attrs);
-    }
-
-    @TargetApi(Build.VERSION_CODES.LOLLIPOP)
-    public MaterialEditTextPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        init(context, attrs);
-    }
+    public MaterialEditTextPreference(Context context) { super(context); init(context, null); }
+    public MaterialEditTextPreference(Context context, AttributeSet attrs) { super(context, attrs); init(context, attrs); }
+    public MaterialEditTextPreference(Context context, AttributeSet attrs, int defStyleAttr) { super(context, attrs, defStyleAttr); init(context, attrs); }
 
     private void init(Context context, AttributeSet attrs) {
-        setLayoutResource(context, this, attrs);
-        int fallback;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-            fallback = DialogUtils.resolveColor(context, android.R.attr.colorAccent);
-        else fallback = 0;
-        fallback = DialogUtils.resolveColor(context, com.afollestad.materialdialogs.commons.R.attr.colorAccent, fallback);
-        mColor = DialogUtils.resolveColor(context, com.afollestad.materialdialogs.commons.R.attr.md_widget_color, fallback);
-
-        mEditText = new AppCompatEditText(context, attrs);
-        
-        mEditText.setId(android.R.id.edit);
-        mEditText.setEnabled(true);
+        mEditText = new EditText(context, attrs);
     }
 
     @Override
-    protected void onAddEditTextToDialogView(@NonNull View dialogView, @NonNull EditText editText) {
-        ((ViewGroup) dialogView).addView(editText, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-    }
+    public EditText getEditText() { return mEditText; }
 
-    @SuppressLint("MissingSuperCall")
-    @Override
-    protected void onBindDialogView(@NonNull View view) {
-        EditText editText = mEditText;
-        editText.setText(getText());
-        
-        if (editText.getText().length() > 0)
-            editText.setSelection(editText.length());
-        ViewParent oldParent = editText.getParent();
-        if (oldParent != view) {
-            if (oldParent != null)
-                ((ViewGroup) oldParent).removeView(editText);
-            onAddEditTextToDialogView(view, editText);
-        }
-    }
+    protected void onPrepareDialogBuilder(ModernDialog.Builder builder) {}
 
     @Override
-    protected void onDialogClosed(boolean positiveResult) {
-        if (positiveResult) {
-            String value = mEditText.getText().toString();
-            if (callChangeListener(value))
-                setText(value);
-        }
-    }
-
-    @Override
-    public EditText getEditText() {
-        return mEditText;
-    }
-
-    @Override
-    public Dialog getDialog() {
-        return mDialog;
-    }
-
-    @Override
-    protected void showDialog(Bundle state) {
-        MaterialDialog.Builder mBuilder = new MaterialDialog.Builder(getContext())
+    protected void showDialog(android.os.Bundle state) {
+        mDialog = new ModernDialog.Builder(getContext())
                 .title(getDialogTitle())
-                .icon(getDialogIcon())
-                .positiveText(getPositiveButtonText())
-                .negativeText(getNegativeButtonText())
-                .dismissListener(this)
-                .onAny(new MaterialDialog.SingleButtonCallback() {
+                .input(null, getText(), new ModernDialog.InputCallback() {
                     @Override
-                    public void onClick(@NonNull MaterialDialog dialog, @NonNull DialogAction which) {
-                        switch (which) {
-                            default:
-                                MaterialEditTextPreference.this.onClick(dialog, DialogInterface.BUTTON_POSITIVE);
-                                break;
-                            case NEUTRAL:
-                                MaterialEditTextPreference.this.onClick(dialog, DialogInterface.BUTTON_NEUTRAL);
-                                break;
-                            case NEGATIVE:
-                                MaterialEditTextPreference.this.onClick(dialog, DialogInterface.BUTTON_NEGATIVE);
-                                break;
-                        }
+                    public void onInput(@NonNull ModernDialog dialog, CharSequence input) {
+                        String val = input != null ? input.toString() : "";
+                        if (callChangeListener(val)) setText(val);
                     }
                 })
-                .dismissListener(this);
-
-        onPrepareDialogBuilder(mBuilder);
-
-        @SuppressLint("InflateParams")
-        View layout = LayoutInflater.from(getContext()).inflate(com.afollestad.materialdialogs.commons.R.layout.md_stub_inputpref, null);
-        onBindDialogView(layout);
-
-        MDTintHelper.setTint(mEditText, mColor);
-
-        TextView message = (TextView) layout.findViewById(android.R.id.message);
-        if (getDialogMessage() != null && getDialogMessage().toString().length() > 0) {
-            message.setVisibility(View.VISIBLE);
-            message.setText(getDialogMessage());
-        } else {
-            message.setVisibility(View.GONE);
-        }
-        mBuilder.customView(layout, false);
-
-        registerOnActivityDestroyListener(this, this);
-
-        mDialog = mBuilder.build();
-        if (state != null)
-            mDialog.onRestoreInstanceState(state);
-        requestInputMethod(mDialog);
-
-        mDialog.show();
-    }
-
-    protected void onPrepareDialogBuilder(MaterialDialog.Builder builder) {
-
-    }
-
-    private void requestInputMethod(Dialog dialog) {
-        Window window = dialog.getWindow();
-        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
-    }
-
-    @Override
-    public void onActivityDestroy() {
-        super.onActivityDestroy();
-        if (mDialog != null && mDialog.isShowing())
-            mDialog.dismiss();
-    }
-
-    @Override
-    protected Parcelable onSaveInstanceState() {
-        final Parcelable superState = super.onSaveInstanceState();
-        Dialog dialog = getDialog();
-        if (dialog == null || !dialog.isShowing()) {
-            return superState;
-        }
-
-        final MaterialEditTextPreference.SavedState myState = new MaterialEditTextPreference.SavedState(superState);
-        myState.isDialogShowing = true;
-        myState.dialogBundle = dialog.onSaveInstanceState();
-        return myState;
-    }
-
-    @Override
-    protected void onRestoreInstanceState(Parcelable state) {
-        if (state == null || !state.getClass().equals(MaterialEditTextPreference.SavedState.class)) {
-            
-            super.onRestoreInstanceState(state);
-            return;
-        }
-
-        MaterialEditTextPreference.SavedState myState = (MaterialEditTextPreference.SavedState) state;
-        super.onRestoreInstanceState(myState.getSuperState());
-        if (myState.isDialogShowing) {
-            showDialog(myState.dialogBundle);
-        }
-    }
-
-    private static class SavedState extends BaseSavedState {
-        boolean isDialogShowing;
-        Bundle dialogBundle;
-
-        public SavedState(Parcel source) {
-            super(source);
-            isDialogShowing = source.readInt() == 1;
-            dialogBundle = source.readBundle();
-        }
-
-        @Override
-        public void writeToParcel(@NonNull Parcel dest, int flags) {
-            super.writeToParcel(dest, flags);
-            dest.writeInt(isDialogShowing ? 1 : 0);
-            dest.writeBundle(dialogBundle);
-        }
-
-        public SavedState(Parcelable superState) {
-            super(superState);
-        }
-
-        public static final Parcelable.Creator<MaterialEditTextPreference.SavedState> CREATOR =
-                new Parcelable.Creator<MaterialEditTextPreference.SavedState>() {
-                    public MaterialEditTextPreference.SavedState createFromParcel(Parcel in) {
-                        return new MaterialEditTextPreference.SavedState(in);
-                    }
-
-                    public MaterialEditTextPreference.SavedState[] newArray(int size) {
-                        return new MaterialEditTextPreference.SavedState[size];
-                    }
-                };
-    }
-
-    public static void setLayoutResource(@NonNull Context context, @NonNull Preference preference, @Nullable AttributeSet attrs) {
-        boolean foundLayout = false;
-        if (attrs != null) {
-            for (int i = 0; i < attrs.getAttributeCount(); i++) {
-                final String namespace = ((XmlResourceParser) attrs).getAttributeNamespace(0);
-                if (namespace.equals("http://schemas.android.com/apk/res/android") &&
-                        attrs.getAttributeName(i).equals("layout")) {
-                    foundLayout = true;
-                    break;
-                }
-            }
-        }
-
-        boolean useStockLayout = false;
-        if (attrs != null) {
-            TypedArray a = context.getTheme().obtainStyledAttributes(attrs, com.afollestad.materialdialogs.commons.R.styleable.Preference, 0, 0);
-            try {
-                useStockLayout = a.getBoolean(com.afollestad.materialdialogs.commons.R.styleable.Preference_useStockLayout, false);
-            } finally {
-                a.recycle();
-            }
-        }
-
-        if (!foundLayout && !useStockLayout)
-            preference.setLayoutResource(com.afollestad.materialdialogs.commons.R.layout.md_preference_custom);
-    }
-
-    public static void registerOnActivityDestroyListener(@NonNull Preference preference, @NonNull PreferenceManager.OnActivityDestroyListener listener) {
-        try {
-            PreferenceManager pm = preference.getPreferenceManager();
-            Method method = pm.getClass().getDeclaredMethod(
-                    "registerOnActivityDestroyListener",
-                    PreferenceManager.OnActivityDestroyListener.class);
-            method.setAccessible(true);
-            method.invoke(pm, listener);
-        } catch (Exception ignored) {
-        }
+                .inputType(mEditText != null ? mEditText.getInputType() : 0)
+                .positiveText(getPositiveButtonText() != null ? getPositiveButtonText() : getContext().getString(android.R.string.ok))
+                .negativeText(getNegativeButtonText() != null ? getNegativeButtonText() : getContext().getString(android.R.string.cancel))
+                .show();
     }
 }

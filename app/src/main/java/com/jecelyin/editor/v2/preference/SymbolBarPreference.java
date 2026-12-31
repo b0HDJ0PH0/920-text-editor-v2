@@ -5,7 +5,7 @@ import android.content.DialogInterface;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 
-import com.afollestad.materialdialogs.MaterialDialog;
+import com.jecelyin.common.widget.ModernDialog;
 import com.jecelyin.editor.v2.Pref;
 
 public class SymbolBarPreference extends MaterialEditTextPreference {
@@ -23,7 +23,7 @@ public class SymbolBarPreference extends MaterialEditTextPreference {
     }
 
     @Override
-    protected void onPrepareDialogBuilder(MaterialDialog.Builder builder) {
+    protected void onPrepareDialogBuilder(ModernDialog.Builder builder) {
         builder.autoDismiss(false);
     }
 

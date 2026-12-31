@@ -12,7 +12,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 
-import com.afollestad.materialdialogs.MaterialDialog;
+import com.jecelyin.common.widget.ModernDialog;
 import com.jecelyin.common.utils.UIUtils;
 import com.jecelyin.editor.v2.Pref;
 import com.jecelyin.editor.v2.R;
@@ -337,20 +337,20 @@ public class EditorDelegate implements OnVisibilityChangedListener, OnTextChange
             return;
         }
         if (document.isChanged()) {
-            new MaterialDialog.Builder(context)
+            new ModernDialog.Builder(context)
                     .title(R.string.document_changed)
                     .content(R.string.give_up_document_changed_message)
                     .positiveText(R.string.cancel)
                     .negativeText(R.string.ok)
-                    .callback(new MaterialDialog.ButtonCallback() {
+                    .callback(new ModernDialog.ButtonCallback() {
                         @Override
-                        public void onNegative(MaterialDialog dialog) {
+                        public void onNegative(ModernDialog dialog) {
                             dialog.dismiss();
                             document.loadFile(file, encoding);
                         }
 
                         @Override
-                        public void onPositive(MaterialDialog dialog) {
+                        public void onPositive(ModernDialog dialog) {
                             dialog.dismiss();
                         }
                     }).show();

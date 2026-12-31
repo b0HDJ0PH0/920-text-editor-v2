@@ -8,8 +8,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import com.afollestad.materialdialogs.DialogAction;
-import com.afollestad.materialdialogs.MaterialDialog;
+import com.jecelyin.common.widget.ModernDialog;
+import com.jecelyin.common.widget.ModernDialog;
 import com.jecelyin.common.adapter.ViewPagerAdapter;
 import com.jecelyin.editor.v2.R;
 import com.jecelyin.editor.v2.common.Command;
@@ -117,10 +117,10 @@ public class EditorAdapter extends ViewPagerAdapter {
         EditorDelegate f = list.get(position);
 
         if(f.isChanged()) {
-            new SaveConfirmDialog(context, f.getTitle(), new MaterialDialog.SingleButtonCallback() {
+            new SaveConfirmDialog(context, f.getTitle(), new ModernDialog.SingleButtonCallback() {
                 @Override
-                public void onClick(MaterialDialog dialog, DialogAction which) {
-                    if (which == DialogAction.POSITIVE) {
+                public void onClick(ModernDialog dialog, ModernDialog.Action which) {
+                    if (which == ModernDialog.Action.POSITIVE) {
                         Command command = new Command(Command.CommandEnum.SAVE);
                         command.object = new SaveListener() {
                             @Override
@@ -129,7 +129,7 @@ public class EditorAdapter extends ViewPagerAdapter {
                             }
                         };
                         ((MainActivity) context).doCommand(command);
-                    } else if (which == DialogAction.NEGATIVE) {
+                    } else if (which == ModernDialog.Action.NEGATIVE) {
                         doRemove(position, listener);
                     } else {
                         dialog.dismiss();

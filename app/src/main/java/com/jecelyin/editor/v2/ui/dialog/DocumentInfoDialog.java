@@ -5,7 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.TextView;
 
-import com.afollestad.materialdialogs.MaterialDialog;
+import com.jecelyin.common.widget.ModernDialog;
 import com.jecelyin.editor.v2.R;
 import com.jecelyin.editor.v2.ui.Document;
 
@@ -55,7 +55,7 @@ public class DocumentInfoDialog extends AbstractDialog {
         viewHolder.mEncodingTextView.setText(context.getString(R.string.encoding_x, document.getEncoding()));
         viewHolder.mLineCountTextView.setText(context.getString(R.string.line_number_x, lineNumber));
 
-        MaterialDialog dlg = getDialogBuilder().title(R.string.document_info)
+        ModernDialog dlg = getDialogBuilder().title(R.string.document_info)
                 .customView(view, false)
                 .positiveText(R.string.close)
                 .show();

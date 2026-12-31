@@ -1,7 +1,7 @@
 package com.jecelyin.editor.v2.ui.settings;
 
 import android.os.Bundle;
-import android.preference.CheckBoxPreference;
+import android.preference.TwoStatePreference;
 import android.preference.EditTextPreference;
 import android.preference.ListPreference;
 import android.preference.Preference;
@@ -22,8 +22,8 @@ public class SettingsFragment extends PreferenceFragment {
                 ListPreference listPreference = (ListPreference) preference;
                 int index = listPreference.findIndexOfValue(stringValue);
                 preference.setSummary(index >= 0 ? listPreference.getEntries()[index] : null);
-            } else if (preference instanceof CheckBoxPreference) {
-                ((CheckBoxPreference) preference).setChecked((boolean) value);
+            } else if (preference instanceof TwoStatePreference) {
+                ((TwoStatePreference) preference).setChecked((boolean) value);
             } else if ("pref_highlight_file_size_limit".equals(key)) {
                 preference.setSummary(stringValue + " KB");
             } else {
@@ -55,8 +55,8 @@ public class SettingsFragment extends PreferenceFragment {
             if (preference instanceof JecListPreference) {
             } else if (preference instanceof EditTextPreference) {
                 ((EditTextPreference) preference).setText(String.valueOf(value));
-            } else if (preference instanceof CheckBoxPreference) {
-                ((CheckBoxPreference) preference).setChecked((boolean) value);
+            } else if (preference instanceof TwoStatePreference) {
+                ((TwoStatePreference) preference).setChecked((boolean) value);
             }
             if (!Pref.KEY_SYMBOL.equals(key)) bindPreferenceSummaryToValue(preference);
         }

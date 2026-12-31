@@ -9,9 +9,12 @@ import android.view.View;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 
-import com.afollestad.materialdialogs.DialogAction;
-import com.afollestad.materialdialogs.MaterialDialog;
-import com.afollestad.materialdialogs.folderselector.FolderChooserDialog;
+import com.jecelyin.common.widget.ModernDialog;
+import com.jecelyin.common.widget.FolderChooserDialog;
+import com.jecelyin.common.widget.DialogUtils;
+import com.jecelyin.common.widget.ModernDialog;
+import com.jecelyin.common.widget.FolderChooserDialog;
+import com.jecelyin.common.widget.DialogUtils;
 import com.jecelyin.common.utils.SysUtils;
 import com.jecelyin.common.utils.UIUtils;
 import com.jecelyin.common.widget.DrawClickableEditText;
@@ -119,20 +122,20 @@ public class FinderDialog extends AbstractDialog implements DrawClickableEditTex
             }
         });
 
-        MaterialDialog dlg = getDialogBuilder().title(R.string.find_replace)
+        ModernDialog dlg = getDialogBuilder().title(R.string.find_replace)
                 .customView(view, false)
                 .negativeText(R.string.close)
                 .positiveText(R.string.find)
                 .autoDismiss(false)
-                .onNegative(new MaterialDialog.SingleButtonCallback() {
+                .onNegative(new ModernDialog.SingleButtonCallback() {
                     @Override
-                    public void onClick(@NonNull MaterialDialog dialog, @NonNull DialogAction which) {
+                    public void onClick(@NonNull ModernDialog dialog, @NonNull ModernDialog.Action which) {
                         dialog.dismiss();
                     }
                 })
-                .onPositive(new MaterialDialog.SingleButtonCallback() {
+                .onPositive(new ModernDialog.SingleButtonCallback() {
                     @Override
-                    public void onClick(@NonNull MaterialDialog dialog, @NonNull DialogAction which) {
+                    public void onClick(@NonNull ModernDialog dialog, @NonNull ModernDialog.Action which) {
                         if (onFindButtonClick(holder)) {
                             dialog.dismiss();
                         }

@@ -1,5 +1,8 @@
 package com.jecelyin.editor.v2.ui;
 
+import com.jecelyin.common.widget.DialogUtils;
+import com.jecelyin.common.widget.FolderChooserDialog;
+
 import android.Manifest;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -28,8 +31,6 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.afollestad.materialdialogs.folderselector.FolderChooserDialog;
-import com.afollestad.materialdialogs.util.DialogUtils;
 import com.azeesoft.lib.colorpicker.ColorPickerDialog;
 import com.azeesoft.lib.colorpicker.Stools;
 import com.jecelyin.android.file_explorer.FileExplorerActivity;

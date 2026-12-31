@@ -8,7 +8,7 @@ import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
 
-import com.afollestad.materialdialogs.MaterialDialog;
+import com.jecelyin.common.widget.ModernDialog;
 import com.jecelyin.editor.v2.R;
 
 import java.text.SimpleDateFormat;
@@ -47,7 +47,7 @@ public class InsertDateTimeDialog extends AbstractDialog implements AdapterView.
             "H时m分s秒",
             "K时m分s秒 a",
     };
-    private MaterialDialog dialog;
+    private ModernDialog dialog;
 
     public InsertDateTimeDialog(Context context) {
         super(context);

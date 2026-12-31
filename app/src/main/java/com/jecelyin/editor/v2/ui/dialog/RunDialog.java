@@ -10,7 +10,7 @@ import android.support.v7.widget.LinearLayoutManager;
 import android.text.TextUtils;
 import android.view.View;
 
-import com.afollestad.materialdialogs.MaterialDialog;
+import com.jecelyin.common.widget.ModernDialog;
 import com.jecelyin.android.file_explorer.util.MimeTypes;
 import com.jecelyin.common.utils.L;
 import com.jecelyin.common.utils.UIUtils;
@@ -57,12 +57,12 @@ public class RunDialog extends AbstractDialog {
             items[i] = list.get(i).name;
         }
         try {
-            MaterialDialog dlg = getDialogBuilder().items(items)
+            ModernDialog dlg = getDialogBuilder().items(items)
                     .title(R.string.call_external_app_or_share)
                     .positiveText(R.string.close)
-                    .itemsCallback(new MaterialDialog.ListCallback() {
+                    .itemsCallback(new ModernDialog.ListCallback() {
                         @Override
-                        public void onSelection(MaterialDialog materialDialog, View view, int i, CharSequence charSequence) {
+                        public void onSelection(ModernDialog materialDialog, View view, int i, CharSequence charSequence) {
                             onItemClick(i);
                         }
                     })

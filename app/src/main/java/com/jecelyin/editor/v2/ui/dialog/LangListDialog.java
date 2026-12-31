@@ -3,7 +3,7 @@ package com.jecelyin.editor.v2.ui.dialog;
 import android.content.Context;
 import android.view.View;
 
-import com.afollestad.materialdialogs.MaterialDialog;
+import com.jecelyin.common.widget.ModernDialog;
 import com.jecelyin.editor.v2.R;
 import com.jecelyin.editor.v2.common.Command;
 import com.jecelyin.editor.v2.ui.ModeList;
@@ -29,12 +29,12 @@ public class LangListDialog extends AbstractDialog {
 
     @Override
     public void show() {
-        MaterialDialog dlg = getDialogBuilder().items(langList)
+        ModernDialog dlg = getDialogBuilder().items(langList)
                 .title(R.string.select_lang_to_highlight)
-                .itemsCallbackSingleChoice(currentLangIndex, new MaterialDialog.ListCallbackSingleChoice() {
+                .itemsCallbackSingleChoice(currentLangIndex, new ModernDialog.ListCallbackSingleChoice() {
 
                     @Override
-                    public boolean onSelection(MaterialDialog materialDialog, View view, int i, CharSequence charSequence) {
+                    public boolean onSelection(ModernDialog materialDialog, View view, int i, CharSequence charSequence) {
                         Command command = new Command(Command.CommandEnum.CHANGE_MODE);
                         command.object = ModeList.modes[i].mode;
                         getMainActivity().doCommand(command);

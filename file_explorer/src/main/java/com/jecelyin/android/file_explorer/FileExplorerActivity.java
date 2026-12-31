@@ -2,7 +2,7 @@ package com.jecelyin.android.file_explorer;
 import android.app.Activity; import android.content.Intent; import android.os.Bundle;
 import android.support.annotation.*; import android.support.v4.view.ViewPager; import android.support.v7.widget.Toolbar;
 import android.text.TextUtils; import android.view.*; import android.widget.*;
-import com.afollestad.materialdialogs.MaterialDialog; import com.jecelyin.android.file_explorer.adapter.FileListPagerAdapter;
+import com.jecelyin.common.widget.ModernDialog; import com.jecelyin.android.file_explorer.adapter.FileListPagerAdapter;
 import com.jecelyin.android.file_explorer.io.*; import com.jecelyin.android.file_explorer.listener.OnClipboardDataChangedListener;
 import com.jecelyin.android.file_explorer.util.FileListSorter; import com.jecelyin.common.app.JecApp;
 import com.jecelyin.common.utils.*; import com.jecelyin.common.utils.command.ShellDaemon;
@@ -57,7 +57,7 @@ public class FileExplorerActivity extends FullScreenActivity implements View.OnC
     private void onShowEncodingList() {
         SortedMap m = Charset.availableCharsets(); int sel = 0, i = 1; String[] ns = new String[m.size() + 1]; ns[0] = getString(R.string.auto_detection_encoding);
         for (Object k : m.keySet()) { String n = (String) k; if (n.equals(fileEncoding)) sel = i; ns[i++] = n; }
-        try { new MaterialDialog.Builder(this).items(ns).itemsCallbackSingleChoice(sel, (d, v, idx, cs) -> { encTv.setText(cs); if (idx > 0) fileEncoding = cs.toString(); return true; }).show(); } catch (Exception e) {}
+        try { new ModernDialog.Builder(this).items(ns).itemsCallbackSingleChoice(sel, (d, v, idx, cs) -> { encTv.setText(cs); if (idx > 0) fileEncoding = cs.toString(); return true; }).show(); } catch (Exception e) {}
     }
     private void onSave() {
         String fn = fnEt.getText().toString().trim(); if (TextUtils.isEmpty(fn) || IOUtils.isInvalidFilename(fn) || TextUtils.isEmpty(lastPath)) return;

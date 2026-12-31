@@ -4,7 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.view.View;
 
-import com.afollestad.materialdialogs.MaterialDialog;
+import com.jecelyin.common.widget.ModernDialog;
 import com.jecelyin.common.utils.UIUtils;
 import com.jecelyin.editor.v2.Pref;
 import com.jecelyin.editor.v2.R;
@@ -28,13 +28,13 @@ public class ChangeThemeDialog extends AbstractDialog {
             names[i] = theme.title + (theme.isDark ? " (" + context.getString(R.string.dark) + ")" : "");
         }
 
-        MaterialDialog dlg = getDialogBuilder()
+        ModernDialog dlg = getDialogBuilder()
             .items(names)
             .title(R.string.change_theme)
-            .itemsCallbackSingleChoice(themeIndex, new MaterialDialog.ListCallbackSingleChoice() {
+            .itemsCallbackSingleChoice(themeIndex, new ModernDialog.ListCallbackSingleChoice() {
 
                 @Override
-                public boolean onSelection(MaterialDialog materialDialog, View view, final int i, CharSequence charSequence) {
+                public boolean onSelection(ModernDialog materialDialog, View view, final int i, CharSequence charSequence) {
                     materialDialog.dismiss();
                     UIUtils.showConfirmDialog(context, R.string.confirm_change_theme_message, new UIUtils.OnClickCallback() {
                         @Override

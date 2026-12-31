@@ -11,8 +11,8 @@ import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Toast;
 
-import com.afollestad.materialdialogs.DialogAction;
-import com.afollestad.materialdialogs.MaterialDialog;
+import com.jecelyin.common.widget.ModernDialog;
+import com.jecelyin.common.widget.ModernDialog;
 
 public class UIUtils {
     public static void alert(Context context, String message) {
@@ -20,7 +20,7 @@ public class UIUtils {
     }
 
     public static void alert(Context context, String title, String message) {
-        MaterialDialog.Builder builder = new MaterialDialog.Builder(context)
+        ModernDialog.Builder builder = new ModernDialog.Builder(context)
                 .content(message)
                 .positiveText(android.R.string.ok);
 
@@ -57,13 +57,13 @@ public class UIUtils {
     }
 
     public static void showInputDialog(Context context, CharSequence title, CharSequence hint, CharSequence value, int inputType, final OnShowInputCallback callback) {
-        MaterialDialog.Builder dialog = new MaterialDialog.Builder(context)
+        ModernDialog.Builder dialog = new ModernDialog.Builder(context)
                 .title(title)
                 .positiveText(android.R.string.ok)
                 .negativeText(android.R.string.cancel)
-                .input(hint, value, new MaterialDialog.InputCallback() {
+                .input(hint, value, new ModernDialog.InputCallback() {
                     @Override
-                    public void onInput(@NonNull MaterialDialog dialog, CharSequence input) {
+                    public void onInput(@NonNull ModernDialog dialog, CharSequence input) {
                         if(callback != null) {
                             callback.onConfirm(input);
                         }
@@ -72,7 +72,7 @@ public class UIUtils {
                 .inputType(inputType == 0 ? EditorInfo.TYPE_CLASS_TEXT : inputType);
 
         try {
-            MaterialDialog dlg = dialog.show();
+            ModernDialog dlg = dialog.show();
             dlg.setCanceledOnTouchOutside(false);
             dlg.setCancelable(true);
         } catch (Exception e) {}
@@ -94,29 +94,29 @@ public class UIUtils {
     }
 
     public static void showConfirmDialog(Context context, CharSequence title, CharSequence message, final OnClickCallback callback, String postiveStr, String negativeStr) {
-        MaterialDialog.Builder dialog = new MaterialDialog.Builder(context)
+        ModernDialog.Builder dialog = new ModernDialog.Builder(context)
                 .title(title)
                 .content(message)
                 .positiveText(postiveStr)
                 .negativeText(negativeStr)
-                .onPositive(new MaterialDialog.SingleButtonCallback() {
+                .onPositive(new ModernDialog.SingleButtonCallback() {
                     @Override
-                    public void onClick(@NonNull MaterialDialog dialog, @NonNull DialogAction which) {
+                    public void onClick(@NonNull ModernDialog dialog, @NonNull ModernDialog.Action which) {
                         if(callback == null)
                             return;
                         callback.onOkClick();
                     }
                 })
-                .onNegative(new MaterialDialog.SingleButtonCallback() {
+                .onNegative(new ModernDialog.SingleButtonCallback() {
                     @Override
-                    public void onClick(@NonNull MaterialDialog dialog, @NonNull DialogAction which) {
+                    public void onClick(@NonNull ModernDialog dialog, @NonNull ModernDialog.Action which) {
                         if(callback == null)
                             return;
                         callback.onCancelClick();
                     }
                 });
 
-        MaterialDialog dlg = dialog.show();
+        ModernDialog dlg = dialog.show();
         dlg.setCanceledOnTouchOutside(false);
         dlg.setCancelable(true);
     }

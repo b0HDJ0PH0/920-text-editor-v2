@@ -13,31 +13,31 @@
             android:summary="@string/default_value"
              />
 
-        <CheckBoxPreference
+        <SwitchPreference
             android:key="pref_touch_to_adjust_text_size"
             android:title="@string/touch_to_adjust_text_size" />
 
-        <CheckBoxPreference
+        <SwitchPreference
             android:key="pref_word_wrap"
             android:title="@string/word_wrap_in_editor" />
 
-        <CheckBoxPreference
+        <SwitchPreference
             android:key="pref_show_linenumber"
             android:title="@string/show_linenumber" />
 
-        <CheckBoxPreference
+        <SwitchPreference
             android:key="pref_show_whitespace"
             android:title="@string/show_whitespace" />
 
-        <CheckBoxPreference
+        <SwitchPreference
             android:key="pref_auto_indent"
             android:title="@string/auto_indent" />
 
-        <CheckBoxPreference
+        <SwitchPreference
             android:key="pref_insert_space_for_tab"
             android:title="@string/insert_space_for_tab" />
 
-        <com.afollestad.materialdialogs.prefs.MaterialEditTextPreference
+        <com.jecelyin.editor.v2.preference.MaterialEditTextPreference
             android:key="pref_tab_size"
             android:title="@string/tab_size"
             android:inputType="number"
@@ -45,7 +45,7 @@
             android:singleLine="true"
             android:summary="4"/>
 
-        <CheckBoxPreference
+        <SwitchPreference
             android:key="pref_auto_capitalize"
             android:title="@string/auto_capitalize" />
 
@@ -60,11 +60,11 @@
 
     <PreferenceCategory
         android:title="@string/highlight_and_theme">
-        <CheckBoxPreference
+        <SwitchPreference
             android:key="pref_enable_highlight"
             android:title="@string/enable_highlight" />
 
-        <com.afollestad.materialdialogs.prefs.MaterialEditTextPreference
+        <com.jecelyin.editor.v2.preference.MaterialEditTextPreference
             android:key="pref_highlight_file_size_limit"
             android:title="@string/highlight_the_file_size_limit"
             android:inputType="number"
@@ -76,16 +76,16 @@
     <PreferenceCategory
         android:title="@string/other">
 
-        <CheckBoxPreference
+        <SwitchPreference
             android:key="pref_auto_save"
             android:title="@string/auto_save" />
 
-        <CheckBoxPreference
+        <SwitchPreference
             android:key="pref_remember_last_opened_files"
             android:title="@string/remember_last_opened_files"
             android:summary="@string/remember_last_opened_files_summary"/>
 
-        <CheckBoxPreference
+        <SwitchPreference
             android:key="pref_keep_backup_file"
             android:title="@string/keep_backup_file"
             android:summary="@string/keep_backup_file_summary"/>
@@ -96,15 +96,15 @@
             android:entries="@array/screen_orientation"
             android:title="@string/screen_orientation" />
 
-        <CheckBoxPreference
+        <SwitchPreference
             android:key="pref_keep_screen_on"
             android:title="@string/keep_screen_on" />
 
-        <CheckBoxPreference
+        <SwitchPreference
             android:key="pref_enable_root"
             android:title="@string/enable_root" />
 
-        <CheckBoxPreference
+        <SwitchPreference
             android:key="pref_enable_drawers"
             android:title="@string/enable_drawers" />
 
