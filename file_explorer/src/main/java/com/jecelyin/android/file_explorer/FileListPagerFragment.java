@@ -370,7 +370,7 @@ public class FileListPagerFragment extends JecFragment implements SwipeRefreshLa
                         result = new JecFile[list.size()];
                         list.toArray(result);
                     }
-                    Arrays.sort(result, new FileListSorter(true, sortType, true));
+                    Arrays.sort(result, new FileListSorter(true, sortType, pref.isFileSortAsc()));
                     taskResult.setResult(result);
                 }
 

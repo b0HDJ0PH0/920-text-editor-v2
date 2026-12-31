@@ -33,20 +33,43 @@ public class FileExplorerActivity extends FullScreenActivity implements View.OnC
         findViewById(R.id.filename_layout).setVisibility(mode == MODE_PICK_FILE ? View.GONE : View.VISIBLE);
         getFileClipboard().setOnClipboardDataChangedListener(this);
     }
+    private void updateSortMenuTitles(Menu m, Pref p) {
+        if (m == null) return;
+        int cur = p.getFileSortType();
+        String arrow = p.isFileSortAsc() ? " ↑" : " ↓";
+        int[] ids = {R.id.sort_by_name_menu, R.id.sort_by_datetime_menu, R.id.sort_by_size_menu, R.id.sort_by_type_menu};
+        int[] types = {FileListSorter.SORT_NAME, FileListSorter.SORT_DATE, FileListSorter.SORT_SIZE, FileListSorter.SORT_TYPE};
+        int[] strs = {R.string.sort_by_name, R.string.sort_by_datetime, R.string.sort_by_size, R.string.sort_by_type};
+        for (int k = 0; k < ids.length; k++) {
+            MenuItem mi = m.findItem(ids[k]);
+            if (mi != null) {
+                boolean active = (cur == types[k]);
+                mi.setChecked(active);
+                mi.setTitle(getString(strs[k]) + (active ? arrow : ""));
+            }
+        }
+    }
+    private Menu optionsMenuRef;
     @Override public boolean onCreateOptionsMenu(Menu m) {
+        this.optionsMenuRef = m;
         getMenuInflater().inflate(R.menu.explorer_menu, m); Pref p = Pref.getInstance(this);
         m.findItem(R.id.show_hidden_files_menu).setChecked(p.isShowHiddenFiles()); pasteMenu = m.findItem(R.id.paste_menu);
-        int s = p.getFileSortType();
-        m.findItem(s == FileListSorter.SORT_DATE ? R.id.sort_by_datetime_menu : s == FileListSorter.SORT_SIZE ? R.id.sort_by_size_menu : s == FileListSorter.SORT_TYPE ? R.id.sort_by_type_menu : R.id.sort_by_name_menu).setChecked(true);
+        updateSortMenuTitles(m, p);
         return super.onCreateOptionsMenu(m);
     }
     @Override public boolean onOptionsItemSelected(MenuItem i) {
         Pref p = Pref.getInstance(this); int id = i.getItemId();
         if (id == R.id.show_hidden_files_menu) { i.setChecked(!i.isChecked()); p.setShowHiddenFiles(i.isChecked()); }
-        else if (id == R.id.sort_by_name_menu) { i.setChecked(true); p.setFileSortType(FileListSorter.SORT_NAME); }
-        else if (id == R.id.sort_by_datetime_menu) { i.setChecked(true); p.setFileSortType(FileListSorter.SORT_DATE); }
-        else if (id == R.id.sort_by_size_menu) { i.setChecked(true); p.setFileSortType(FileListSorter.SORT_SIZE); }
-        else if (id == R.id.sort_by_type_menu) { i.setChecked(true); p.setFileSortType(FileListSorter.SORT_TYPE); }
+        else if (id == R.id.sort_by_name_menu || id == R.id.sort_by_datetime_menu || id == R.id.sort_by_size_menu || id == R.id.sort_by_type_menu) {
+            int targetType = id == R.id.sort_by_datetime_menu ? FileListSorter.SORT_DATE : id == R.id.sort_by_size_menu ? FileListSorter.SORT_SIZE : id == R.id.sort_by_type_menu ? FileListSorter.SORT_TYPE : FileListSorter.SORT_NAME;
+            if (p.getFileSortType() == targetType) {
+                p.setFileSortAsc(!p.isFileSortAsc());
+            } else {
+                p.setFileSortType(targetType);
+                p.setFileSortAsc(true);
+            }
+            updateSortMenuTitles(optionsMenuRef, p);
+        }
         return super.onOptionsItemSelected(i);
     }
     boolean onSelectFile(JecFile f) {
@@ -55,9 +78,10 @@ public class FileExplorerActivity extends FullScreenActivity implements View.OnC
     }
     @Override public void onClick(View v) { if (v.getId() == R.id.save_btn) onSave(); else if (v.getId() == R.id.file_encoding_textView) onShowEncodingList(); }
     private void onShowEncodingList() {
-        SortedMap m = Charset.availableCharsets(); int sel = 0, i = 1; String[] ns = new String[m.size() + 1]; ns[0] = getString(R.string.auto_detection_encoding);
-        for (Object k : m.keySet()) { String n = (String) k; if (n.equals(fileEncoding)) sel = i; ns[i++] = n; }
-        try { new ModernDialog.Builder(this).items(ns).itemsCallbackSingleChoice(sel, (d, v, idx, cs) -> { encTv.setText(cs); if (idx > 0) fileEncoding = cs.toString(); return true; }).show(); } catch (Exception e) {}
+        String[] modern = {"UTF-8", "UTF-16LE", "UTF-16BE", "Windows-1251", "KOI8-R", "ISO-8859-1"};
+        int sel = 0, i = 1; String[] ns = new String[modern.length + 1]; ns[0] = getString(R.string.auto_detection_encoding);
+        for (String n : modern) { if (n.equalsIgnoreCase(fileEncoding)) sel = i; ns[i++] = n; }
+        try { new ModernDialog.Builder(this).title(R.string.file_encoding).items(ns).itemsCallbackSingleChoice(sel, (d, v, idx, cs) -> { encTv.setText(cs); fileEncoding = idx > 0 ? cs.toString() : null; return true; }).show(); } catch (Exception e) {}
     }
     private void onSave() {
         String fn = fnEt.getText().toString().trim(); if (TextUtils.isEmpty(fn) || IOUtils.isInvalidFilename(fn) || TextUtils.isEmpty(lastPath)) return;

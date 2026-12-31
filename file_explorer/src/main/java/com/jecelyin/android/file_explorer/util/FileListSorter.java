@@ -61,7 +61,7 @@ public class FileListSorter implements Comparator<JecFile> {
         if(res == 0)
             return 0;
 
-        return asc && res < 0 ? -1 : 1;
+        return asc ? (res < 0 ? -1 : 1) : (res > 0 ? -1 : 1);
 
     }
 

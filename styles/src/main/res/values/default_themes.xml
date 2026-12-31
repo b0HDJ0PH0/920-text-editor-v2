@@ -60,9 +60,14 @@
         <item name="md_neutral_color">#0284C7</item>
         <item name="md_widget_color">#0284C7</item>
         <item name="md_divider_color">#E2E8F0</item>
+        <item name="popupMenuStyle">@style/ModernLightPopup</item>
+        <item name="listPopupWindowStyle">@style/ModernLightListPopup</item>
+        <item name="android:popupBackground">@drawable/bg_dialog_glass_light</item>
     </style>
 
     <style name="DefaultToolbarPopupTheme" parent="@style/ThemeOverlay.AppCompat.Light">
+        <item name="android:colorBackground">#FFFFFF</item>
+        <item name="android:popupBackground">@drawable/bg_dialog_glass_light</item>
         <item name="colorControlNormal">#0284C7</item>
     </style>
     <style name="ModernLightDialog" parent="Theme.AppCompat.Light.Dialog.Alert">
@@ -70,5 +75,11 @@
         <item name="colorAccent">#0284C7</item>
         <item name="android:textColorPrimary">#0F172A</item>
         <item name="android:textColorSecondary">#475569</item>
+    </style>
+    <style name="ModernLightPopup" parent="Widget.AppCompat.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_dialog_glass_light</item>
+    </style>
+    <style name="ModernLightListPopup" parent="Widget.AppCompat.ListPopupWindow">
+        <item name="android:popupBackground">@drawable/bg_dialog_glass_light</item>
     </style>
 </resources>

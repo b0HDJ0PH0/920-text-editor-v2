@@ -67,6 +67,9 @@
         <item name="md_neutral_color">#38BDF8</item>
         <item name="md_widget_color">#38BDF8</item>
         <item name="md_divider_color">#222938</item>
+        <item name="popupMenuStyle">@style/ModernDarkPopup</item>
+        <item name="listPopupWindowStyle">@style/ModernDarkListPopup</item>
+        <item name="android:popupBackground">@drawable/bg_dialog_glass_dark</item>
     </style>
 
     <style name="DarkToolbarTheme" parent="@style/ToolbarTheme">
@@ -74,6 +77,8 @@
     </style>
 
     <style name="DarkToolbarPopupTheme" parent="@style/ThemeOverlay.AppCompat.Dark">
+        <item name="android:colorBackground">#131722</item>
+        <item name="android:popupBackground">@drawable/bg_dialog_glass_dark</item>
         <item name="colorControlNormal">@color/darkColorControlNormal</item>
     </style>
 
@@ -91,5 +96,11 @@
         <item name="colorAccent">#38BDF8</item>
         <item name="android:textColorPrimary">#F8FAFC</item>
         <item name="android:textColorSecondary">#94A3B8</item>
+    </style>
+    <style name="ModernDarkPopup" parent="Widget.AppCompat.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_dialog_glass_dark</item>
+    </style>
+    <style name="ModernDarkListPopup" parent="Widget.AppCompat.ListPopupWindow">
+        <item name="android:popupBackground">@drawable/bg_dialog_glass_dark</item>
     </style>
 </resources>

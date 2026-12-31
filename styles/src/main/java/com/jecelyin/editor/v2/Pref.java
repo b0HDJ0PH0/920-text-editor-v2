@@ -345,6 +345,14 @@ public class Pref implements SharedPreferences.OnSharedPreferenceChangeListener 
         map.put(KEY_SHOW_HIDDEN_FILES, b);
     }
 
+    public boolean isFileSortAsc() {
+        return pm.getBoolean("pref_file_sort_asc", true);
+    }
+
+    public void setFileSortAsc(boolean asc) {
+        pm.edit().putBoolean("pref_file_sort_asc", asc).apply();
+    }
+
     public int getFileSortType() {
         return (int) map.get(KEY_FILE_SORT_TYPE);
     }

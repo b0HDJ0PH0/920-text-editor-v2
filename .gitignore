@@ -1,3 +1,7 @@
 fast_build/
 *.apk
 *.log
+# Local AI memory dumps
+.dumps/
+DUMPS/
+dumps/
